@@ -93,8 +93,12 @@
     menuToggle: $('menu-toggle'),
     menuClose: $('menu-close'),
     search: $('search'),
-    viewToggle: $('view-toggle'),
-    themeToggle: $('theme-toggle'),
+    appearanceBtn: $('appearance-btn'),
+    appearanceMenu: $('appearance-menu'),
+    toolsBtn: $('tools-btn'),
+    toolsMenu: $('tools-menu'),
+    filterOblast: $('filter-oblast'),
+    filterForma: $('filter-forma'),
     progressText: $('progress-text'),
     progressBar: $('progress-bar'),
     progressFill: $('progress-fill'),
@@ -302,7 +306,7 @@
     });
 
     if (els.maturitaFilter) {
-      els.maturitaFilter.textContent = `Pouze maturita SPŠ Sokolská (${details.size} děl)`;
+      els.maturitaFilter.textContent = `Jen maturita (${details.size})`;
     }
   }
 
@@ -1254,17 +1258,52 @@
   function applyTheme(theme) {
     const t = THEMES.includes(theme) ? theme : 'dark';
     els.root.setAttribute('data-theme', t);
-    els.themeToggle.textContent = THEME_LABELS[t];
-    els.themeToggle.setAttribute('aria-label', `Barevný motiv: ${THEME_LABELS[t]} (kliknutím přepnete)`);
     if (els.themeMeta) els.themeMeta.setAttribute('content', THEME_COLORS[t]);
+    if (els.appearanceMenu) {
+      els.appearanceMenu.querySelectorAll('[data-set-theme]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.setTheme === t);
+      });
+    }
   }
 
   function applyView(view) {
     const v = VIEWS.includes(view) ? view : 'default';
     if (v === 'default') els.root.removeAttribute('data-view');
     else els.root.setAttribute('data-view', v);
-    els.viewToggle.textContent = VIEW_LABELS[v];
-    els.viewToggle.setAttribute('aria-label', `Režim zobrazení: ${VIEW_LABELS[v]} (kliknutím přepnete)`);
+    if (els.appearanceMenu) {
+      els.appearanceMenu.querySelectorAll('[data-set-view]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.setView === v);
+      });
+    }
+  }
+
+  function closeAllDropdowns() {
+    [
+      [els.appearanceBtn, els.appearanceMenu],
+      [els.toolsBtn, els.toolsMenu]
+    ].forEach(([btn, menu]) => {
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (menu) menu.hidden = true;
+    });
+  }
+
+  function toggleDropdown(btn, menu) {
+    const willOpen = menu.hidden;
+    closeAllDropdowns();
+    if (willOpen) {
+      menu.style.left = '';
+      menu.style.right = '';
+      menu.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      const r = menu.getBoundingClientRect();
+      if (r.left < 8) {
+        menu.style.left = '0';
+        menu.style.right = 'auto';
+      } else if (r.right > window.innerWidth - 8) {
+        menu.style.right = '0';
+        menu.style.left = 'auto';
+      }
+    }
   }
 
   /* --- Mobilní menu ------------------------------------------------------ */
@@ -1355,6 +1394,14 @@
     els.filters.querySelectorAll(`.pill-group[data-filter="${name}"] .pill`).forEach((p) => {
       p.setAttribute('aria-pressed', String(p.dataset.value === value));
     });
+    if (name === 'oblast' && els.filterOblast) {
+      els.filterOblast.value = value;
+      els.filterOblast.classList.toggle('is-filtered', value !== 'vse');
+    }
+    if (name === 'forma' && els.filterForma) {
+      els.filterForma.value = value;
+      els.filterForma.classList.toggle('is-filtered', value !== 'vse');
+    }
   }
 
   function resetAll() {
@@ -1381,6 +1428,10 @@
     els.search.addEventListener('input', onSearchInput);
 
     els.filters.addEventListener('click', (e) => {
+      if (e.target.closest('#tools-btn')) {
+        toggleDropdown(els.toolsBtn, els.toolsMenu);
+        return;
+      }
       const pill = e.target.closest('.pill');
       if (!pill) return;
       if (pill === els.maturitaFilter) {
@@ -1389,28 +1440,64 @@
         render();
         return;
       }
-      if (pill === els.undoneFilter) {
-        state.undoneOnly = !state.undoneOnly;
-        els.undoneFilter.setAttribute('aria-pressed', String(state.undoneOnly));
-        render();
-        return;
-      }
       if (pill === els.openListBtn) {
+        closeAllDropdowns();
         openListModal();
-        return;
-      }
-      if (pill === els.openQuizBtn) {
-        openQuizModal();
-        return;
-      }
-      if (pill === els.openTimelineBtn) {
-        openTimelineModal();
         return;
       }
       const group = pill.closest('.pill-group[data-filter]');
       if (!group) return;
       setFilter(group.dataset.filter, pill.dataset.value);
       render();
+    });
+
+    els.filterOblast.addEventListener('change', () => {
+      setFilter('oblast', els.filterOblast.value);
+      render();
+    });
+
+    els.filterForma.addEventListener('change', () => {
+      setFilter('forma', els.filterForma.value);
+      render();
+    });
+
+    els.appearanceBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleDropdown(els.appearanceBtn, els.appearanceMenu);
+    });
+
+    els.appearanceMenu.addEventListener('click', (e) => {
+      const themeBtn = e.target.closest('[data-set-theme]');
+      if (themeBtn) {
+        const next = themeBtn.dataset.setTheme;
+        applyTheme(next);
+        storage.set(KEY_THEME, next);
+        return;
+      }
+      const viewBtn = e.target.closest('[data-set-view]');
+      if (viewBtn) {
+        const next = viewBtn.dataset.setView;
+        applyView(next);
+        storage.set(KEY_VIEW, next);
+      }
+    });
+
+    els.toolsMenu.addEventListener('click', (e) => {
+      if (e.target.closest('#open-quiz-btn')) {
+        closeAllDropdowns();
+        openQuizModal();
+      } else if (e.target.closest('#open-timeline-btn')) {
+        closeAllDropdowns();
+        openTimelineModal();
+      } else if (e.target.closest('#undone-filter')) {
+        state.undoneOnly = !state.undoneOnly;
+        els.undoneFilter.setAttribute('aria-pressed', String(state.undoneOnly));
+        render();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.dropdown')) closeAllDropdowns();
     });
 
     els.resultInfo.addEventListener('click', (e) => {
@@ -1459,20 +1546,6 @@
         if (isMobile()) setMenu(false);
         scrollToChapter(id, true);
       }
-    });
-
-    els.themeToggle.addEventListener('click', () => {
-      const cur = els.root.getAttribute('data-theme') || 'dark';
-      const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
-      applyTheme(next);
-      storage.set(KEY_THEME, next);
-    });
-
-    els.viewToggle.addEventListener('click', () => {
-      const cur = els.root.getAttribute('data-view') || 'default';
-      const next = VIEWS[(VIEWS.indexOf(cur) + 1) % VIEWS.length];
-      applyView(next);
-      storage.set(KEY_VIEW, next);
     });
 
     els.menuToggle.addEventListener('click', () => setMenu(!els.sidebar.classList.contains('is-open')));
@@ -1630,6 +1703,7 @@
         return;
       }
       if (e.key === 'Escape') {
+        closeAllDropdowns();
         if (els.sidebar.classList.contains('is-open')) {
           setMenu(false);
         } else if (t === els.search && els.search.value) {

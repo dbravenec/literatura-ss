@@ -1476,11 +1476,138 @@ mark {
   color: var(--err);
 }
 
-.topbar-controls {
+/* --- Dropdown menu a kompaktní filtry ----------------------------------- */
+
+.dropdown {
+  position: relative;
+  display: inline-flex;
+}
+
+.dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dropdown-trigger .caret {
+  font-size: 0.72em;
+  color: var(--muted);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  min-width: 210px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+}
+
+.dropdown-menu-right {
+  left: auto;
+  right: 0;
+}
+
+.dropdown-section + .dropdown-section {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.dropdown-label {
+  padding: 3px 8px 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dropdown-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex: none;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text);
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: var(--surface-2);
+}
+
+.dropdown-item.is-active,
+.dropdown-item[aria-pressed="true"] {
+  color: var(--accent-text);
+  background: var(--accent-bg);
+  font-weight: 600;
+}
+
+.dropdown-item.is-active::after,
+.dropdown-item[aria-pressed="true"]::after {
+  content: "✓";
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.filter-selects,
+.filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-actions {
+  margin-left: auto;
+}
+
+.filter-select {
+  height: 30px;
+  padding: 0 26px 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.filter-select:hover,
+.filter-select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.filter-select.is-filtered {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+@media (max-width: 899px) {
+  #appearance-dropdown {
+    order: 3;
+  }
+  .filter-actions {
+    margin-left: 0;
+  }
+  #tools-menu {
+    left: 0;
+    right: auto;
+  }
 }
 
 .group-toggle {

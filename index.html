@@ -39,9 +39,22 @@
       </div>
     </div>
 
-    <div class="topbar-controls">
-      <button type="button" class="btn view-toggle" id="view-toggle" title="Přepnout zobrazení: Výchozí / Kompaktní / Čtecí (patkové písmo)">Výchozí</button>
-      <button type="button" class="btn theme-toggle" id="theme-toggle" title="Přepnout barevný režim: Tmavý / Světlý / Sépie">Tmavý</button>
+    <div class="dropdown" id="appearance-dropdown">
+      <button type="button" class="btn dropdown-trigger" id="appearance-btn" aria-haspopup="true" aria-expanded="false" aria-controls="appearance-menu">Vzhled <span class="caret" aria-hidden="true">▾</span></button>
+      <div class="dropdown-menu dropdown-menu-right" id="appearance-menu" hidden>
+        <div class="dropdown-section">
+          <div class="dropdown-label">Barevný motiv</div>
+          <button type="button" class="dropdown-item" data-set-theme="dark">Tmavý</button>
+          <button type="button" class="dropdown-item" data-set-theme="light">Světlý</button>
+          <button type="button" class="dropdown-item" data-set-theme="sepia">Sépie</button>
+        </div>
+        <div class="dropdown-section">
+          <div class="dropdown-label">Režim čtení</div>
+          <button type="button" class="dropdown-item" data-set-view="default">Výchozí</button>
+          <button type="button" class="dropdown-item" data-set-view="compact">Kompaktní</button>
+          <button type="button" class="dropdown-item" data-set-view="reading">Čtecí (patkové)</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -65,30 +78,49 @@
 
         <div class="filters" id="filters">
           <div class="pill-group" role="group" aria-label="Filtr podle ročníku" data-filter="rocnik">
-            <button type="button" class="pill" data-value="vse" aria-pressed="true">Všechny ročníky</button>
-            <button type="button" class="pill" data-value="1" aria-pressed="false">1. ročník</button>
-            <button type="button" class="pill" data-value="2" aria-pressed="false">2. ročník</button>
-            <button type="button" class="pill" data-value="3" aria-pressed="false">3. ročník</button>
-            <button type="button" class="pill" data-value="4" aria-pressed="false">4. ročník</button>
+            <button type="button" class="pill" data-value="vse" aria-pressed="true">Všechny</button>
+            <button type="button" class="pill" data-value="1" aria-pressed="false">1. roč.</button>
+            <button type="button" class="pill" data-value="2" aria-pressed="false">2. roč.</button>
+            <button type="button" class="pill" data-value="3" aria-pressed="false">3. roč.</button>
+            <button type="button" class="pill" data-value="4" aria-pressed="false">4. roč.</button>
           </div>
-          <div class="pill-group" role="group" aria-label="Filtr podle oblasti" data-filter="oblast">
-            <button type="button" class="pill" data-value="vse" aria-pressed="true">Vše</button>
-            <button type="button" class="pill" data-value="ceska" aria-pressed="false">Česká</button>
-            <button type="button" class="pill" data-value="svetova" aria-pressed="false">Světová</button>
-            <button type="button" class="pill" data-value="teorie" aria-pressed="false">Teorie</button>
+
+          <div class="filter-selects">
+            <label class="sr-only" for="filter-oblast">Oblast</label>
+            <select id="filter-oblast" class="filter-select" aria-label="Filtr podle oblasti">
+              <option value="vse">Oblast: Vše</option>
+              <option value="ceska">Česká literatura</option>
+              <option value="svetova">Světová literatura</option>
+              <option value="teorie">Literární teorie</option>
+            </select>
+
+            <label class="sr-only" for="filter-forma">Literární forma</label>
+            <select id="filter-forma" class="filter-select" aria-label="Filtr podle formy">
+              <option value="vse">Forma: Vše</option>
+              <option value="proza">Próza</option>
+              <option value="poezie">Poezie [P]</option>
+              <option value="drama">Drama [D]</option>
+            </select>
           </div>
-          <div class="pill-group" role="group" aria-label="Filtr podle formy" data-filter="forma">
-            <button type="button" class="pill" data-value="vse" aria-pressed="true">Všechny formy</button>
-            <button type="button" class="pill" data-value="proza" aria-pressed="false">Próza</button>
-            <button type="button" class="pill" data-value="poezie" aria-pressed="false">Poezie [P]</button>
-            <button type="button" class="pill" data-value="drama" aria-pressed="false">Drama [D]</button>
-          </div>
-          <div class="pill-group maturita-bar" role="group" aria-label="Maturitní nástroje a studijní režimy">
-            <button type="button" class="pill pill-maturita" id="maturita-filter" aria-pressed="false">Pouze maturita SPŠ Sokolská</button>
-            <button type="button" class="pill" id="undone-filter" aria-pressed="false">Jen neprobrané</button>
+
+          <div class="filter-actions">
+            <button type="button" class="pill pill-maturita" id="maturita-filter" aria-pressed="false">Jen maturita</button>
             <button type="button" class="pill pill-my-list" id="open-list-btn" aria-haspopup="dialog">Můj seznam (<span id="my-list-count">0</span> / 20)</button>
-            <button type="button" class="pill pill-tool" id="open-quiz-btn" aria-haspopup="dialog">Kartičky / Kvíz</button>
-            <button type="button" class="pill pill-tool" id="open-timeline-btn" aria-haspopup="dialog">Časová osa</button>
+
+            <div class="dropdown" id="tools-dropdown">
+              <button type="button" class="pill dropdown-trigger" id="tools-btn" aria-haspopup="true" aria-expanded="false" aria-controls="tools-menu">Nástroje <span class="caret" aria-hidden="true">▾</span></button>
+              <div class="dropdown-menu dropdown-menu-right" id="tools-menu" hidden>
+                <div class="dropdown-section">
+                  <div class="dropdown-label">Studijní režimy</div>
+                  <button type="button" class="dropdown-item" id="open-quiz-btn">Kartičky / Kvíz</button>
+                  <button type="button" class="dropdown-item" id="open-timeline-btn">Časová osa</button>
+                </div>
+                <div class="dropdown-section">
+                  <div class="dropdown-label">Zobrazení</div>
+                  <button type="button" class="dropdown-item" id="undone-filter" aria-pressed="false">Jen neprobrané kapitoly</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
