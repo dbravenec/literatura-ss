@@ -1,6 +1,6 @@
 # Literatura SŠ – Přehled učiva
 
-Přehledný statický studijní průvodce středoškolskou literaturou od 1. do 4. ročníku SŠ určený k přípravě na maturitní zkoušku z českého jazyka a literatury.
+Přehledný statický studijní průvodce středoškolskou literaturou od 1. do 4. ročníku SŠ určený k přípravě na maturitní zkoušku z českého jazyka a literatury. Osnova odpovídá edici **Literatura pro 1.–4. ročník středních škol – zkrácená verze (Didaktis)**.
 
 ## Funkce
 
