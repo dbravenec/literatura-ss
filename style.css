@@ -1164,6 +1164,14 @@ mark {
   font-weight: 600;
 }
 
+.work-add.is-limit-error,
+.modal-list-btn.is-limit-error {
+  border-color: var(--err);
+  background: var(--err-bg);
+  color: var(--err);
+  font-weight: 600;
+}
+
 .modal-wide {
   width: min(820px, calc(100% - 32px));
 }
@@ -1201,7 +1209,42 @@ mark {
   padding-top: 14px;
   border-top: 1px solid var(--border);
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-end;
+  gap: 10px 14px;
+}
+
+.modal-limit-msg {
+  margin-right: auto;
+  font-size: 0.85rem;
+  color: var(--err);
+  font-weight: 500;
+}
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 80;
+  max-width: min(380px, calc(100vw - 32px));
+  padding: 12px 16px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--err);
+  border-left: 4px solid var(--err);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 899px) {
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
 }
 
 .modal-list-btn.is-selected {

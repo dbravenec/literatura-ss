@@ -54,6 +54,8 @@
     modalBody: $('modal-body'),
     modalClose: $('modal-close'),
     modalListToggle: $('modal-list-toggle'),
+    modalLimitMsg: $('modal-limit-msg'),
+    toast: $('toast'),
     listModal: $('list-modal'),
     listModalCount: $('list-modal-count'),
     listModalClose: $('list-modal-close'),
@@ -207,7 +209,7 @@
       const parsed = JSON.parse(storage.get(KEY_LIST) || '[]');
       if (!Array.isArray(parsed)) return [];
       const seen = new Set();
-      return parsed.filter((id) => details.has(id) && !seen.has(id) && (seen.add(id), true));
+      return parsed.filter((id) => details.has(id) && !seen.has(id) && (seen.add(id), true)).slice(0, 20);
     } catch (e) {
       return [];
     }
@@ -517,6 +519,11 @@
     });
     if (currentModalId === id) {
       updateModalListButton(id);
+    els.modalListToggle.classList.remove('is-limit-error');
+    if (els.modalLimitMsg) {
+      els.modalLimitMsg.hidden = true;
+      els.modalLimitMsg.textContent = '';
+    }
     }
   }
 
@@ -527,11 +534,47 @@
     els.modalListToggle.textContent = inList ? '✓ V maturitním seznamu (odebrat)' : '+ Přidat do maturitního seznamu';
   }
 
-  function toggleInMyList(id) {
+  let toastTimer = null;
+  let modalLimitTimer = null;
+
+  function showLimitWarning(btn) {
+    const msg = 'Už máte vybrané maximum (20 / 20 knih). Nejdřív nějakou knihu ze seznamu odeberte.';
+    if (btn) {
+      btn.classList.add('is-limit-error');
+      clearTimeout(btn._errTimer);
+      btn._errTimer = setTimeout(() => btn.classList.remove('is-limit-error'), 3000);
+    }
+
+    if (els.modal.open && els.modalLimitMsg) {
+      els.modalLimitMsg.textContent = msg;
+      els.modalLimitMsg.hidden = false;
+      clearTimeout(modalLimitTimer);
+      modalLimitTimer = setTimeout(() => {
+        els.modalLimitMsg.hidden = true;
+        els.modalLimitMsg.textContent = '';
+      }, 3000);
+    } else if (els.toast) {
+      els.toast.textContent = msg;
+      els.toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        els.toast.hidden = true;
+      }, 3000);
+    }
+  }
+
+  function toggleInMyList(id, triggerBtn) {
     if (!details.has(id)) return;
     const idx = myList.indexOf(id);
-    if (idx === -1) myList.push(id);
-    else myList.splice(idx, 1);
+    if (idx === -1) {
+      if (myList.length >= 20) {
+        showLimitWarning(triggerBtn);
+        return;
+      }
+      myList.push(id);
+    } else {
+      myList.splice(idx, 1);
+    }
     saveMyList();
     updateListCounters();
     syncWorkButtons(id);
@@ -792,6 +835,11 @@
       `<div class="rozbor-row"><dt>${esc(t)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
 
     updateModalListButton(id);
+    els.modalListToggle.classList.remove('is-limit-error');
+    if (els.modalLimitMsg) {
+      els.modalLimitMsg.hidden = true;
+      els.modalLimitMsg.textContent = '';
+    }
 
     if (typeof els.modal.showModal === 'function') els.modal.showModal();
     else els.modal.setAttribute('open', '');
@@ -880,7 +928,7 @@
     els.chapters.addEventListener('click', (e) => {
       const toggleBtn = e.target.closest('.work-add[data-toggle-list]');
       if (toggleBtn) {
-        toggleInMyList(toggleBtn.dataset.toggleList);
+        toggleInMyList(toggleBtn.dataset.toggleList, toggleBtn);
         return;
       }
       const link = e.target.closest('.work-link[data-detail]');
@@ -922,7 +970,7 @@
       if (!els.listModal.open) els.root.classList.remove('modal-open');
     });
     els.modalListToggle.addEventListener('click', () => {
-      if (currentModalId) toggleInMyList(currentModalId);
+      if (currentModalId) toggleInMyList(currentModalId, els.modalListToggle);
     });
 
     els.listModalClose.addEventListener('click', closeListModal);
