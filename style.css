@@ -535,7 +535,8 @@ mark {
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 20px;
+  align-items: center;
+  gap: 8px 10px;
   padding: 12px 0;
   margin-bottom: 8px;
   border-top: 1px solid var(--border);
@@ -1566,10 +1567,6 @@ mark {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-}
-
-.filter-actions {
-  margin-left: auto;
 }
 
 .filter-select {
