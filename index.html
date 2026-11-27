@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Literatura SŠ – Přehled učiva</title>
+  <meta name="description" content="Přehledný studijní průvodce středoškolskou literaturou od 1. do 4. ročníku SŠ – literární období, směry, autoři, díla a maturitní rozbory.">
+  <meta name="theme-color" content="#111315">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('literatura-ss:tema');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* localStorage nemusí být dostupné */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+  <header class="topbar" id="topbar">
+    <button type="button" class="btn menu-toggle" id="menu-toggle" aria-controls="sidebar" aria-expanded="false">Obsah / Menu</button>
+    <a class="brand" href="#obsah">Literatura SŠ <span class="brand-sub">– Přehled učiva</span></a>
+
+    <div class="search" role="search">
+      <label for="search" class="sr-only">Hledat v učivu</label>
+      <input type="search" id="search" placeholder="Hledat autora, dílo, směr…" autocomplete="off" spellcheck="false">
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </div>
+
+    <div class="progress" title="Kapitoly označené jako probrané">
+      <span class="progress-text" id="progress-text">Probráno: 0 / 0</span>
+      <div class="progress-bar" id="progress-bar" role="progressbar" aria-label="Pokrok ve studiu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <button type="button" class="btn theme-toggle" id="theme-toggle" aria-label="Přepnout na světlý režim">Světlý režim</button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="Obsah učiva">
+      <div class="sidebar-head">
+        <span class="sidebar-title">Obsah</span>
+        <button type="button" class="btn menu-close" id="menu-close" aria-label="Zavřít menu">Zavřít</button>
+      </div>
+      <div id="nav-tree" class="nav-tree"></div>
+    </nav>
+    <div class="backdrop" id="backdrop" hidden></div>
+
+    <main class="content" id="obsah" tabindex="-1">
+      <div class="content-inner">
+        <section class="intro" aria-labelledby="intro-title">
+          <h1 id="intro-title">Přehled učiva literatury pro 1.–4. ročník SŠ</h1>
+          <p>Stručný studijní průvodce k maturitě: literární teorie, období a směry, autoři a jejich stěžejní díla od starověku po současnost. Kapitoly si můžete označovat jako probrané – stav se ukládá ve vašem prohlížeči.</p>
+          <p class="legend">Díla s <button type="button" class="work-link legend-sample" tabindex="-1" aria-hidden="true"><cite>tečkovaným podtržením</cite></button> mají připravený maturitní rozbor – otevřete jej kliknutím. Vyhledávání fokusujete klávesou <kbd>/</kbd> nebo <kbd>Ctrl</kbd>+<kbd>K</kbd>.</p>
+        </section>
+
+        <div class="filters" id="filters">
+          <div class="pill-group" role="group" aria-label="Filtr podle ročníku" data-filter="rocnik">
+            <button type="button" class="pill" data-value="vse" aria-pressed="true">Všechny ročníky</button>
+            <button type="button" class="pill" data-value="1" aria-pressed="false">1. ročník</button>
+            <button type="button" class="pill" data-value="2" aria-pressed="false">2. ročník</button>
+            <button type="button" class="pill" data-value="3" aria-pressed="false">3. ročník</button>
+            <button type="button" class="pill" data-value="4" aria-pressed="false">4. ročník</button>
+          </div>
+          <div class="pill-group" role="group" aria-label="Filtr podle oblasti" data-filter="oblast">
+            <button type="button" class="pill" data-value="vse" aria-pressed="true">Vše</button>
+            <button type="button" class="pill" data-value="ceska" aria-pressed="false">Česká literatura</button>
+            <button type="button" class="pill" data-value="svetova" aria-pressed="false">Světová literatura</button>
+            <button type="button" class="pill" data-value="teorie" aria-pressed="false">Teorie</button>
+          </div>
+        </div>
+
+        <div class="result-info" id="result-info" aria-live="polite" hidden></div>
+
+        <div id="chapters" class="chapters"></div>
+
+        <p class="empty-state" id="empty-state" hidden>Hledání ani filtrům neodpovídá žádná položka. Zkuste jiný výraz nebo filtry zrušte.</p>
+
+        <footer class="site-footer">
+          <p>Literatura SŠ – Přehled učiva. Studijní pomůcka k přípravě na maturitní zkoušku z českého jazyka a literatury.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="modal" id="detail-modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <header class="modal-head">
+        <div class="modal-heading">
+          <p class="modal-kicker" id="modal-kicker"></p>
+          <h2 class="modal-title" id="modal-title"></h2>
+          <p class="modal-genre" id="modal-genre"></p>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Zavřít rozbor">&times;</button>
+      </header>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </dialog>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
