@@ -571,10 +571,22 @@
 
     const targetAuthor = target.autor.jmeno;
     const byAuthor = new Map();
+    const okruh = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    let o2Svet = 0;
+    let o2Cesk = 0;
+    const forma = { proza: 0, poezie: 0, drama: 0 };
+
     myList.forEach((existingId) => {
       const info = details.get(existingId);
       if (!info) return;
+      const m = info.dilo.maturita;
       byAuthor.set(info.autor.jmeno, (byAuthor.get(info.autor.jmeno) || 0) + 1);
+      okruh[m.okruh]++;
+      if (m.okruh === 2) {
+        if (m.oblast === 'svetova') o2Svet++;
+        else if (m.oblast === 'ceska') o2Cesk++;
+      }
+      forma[m.forma]++;
     });
 
     const currentAuthorCount = byAuthor.get(targetAuthor) || 0;
@@ -588,6 +600,51 @@
       if (authorsWithTwo >= 3) {
         return 'Nejvýše 3 autoři mohou mít v seznamu po 2 dílech (limit 3 / 3 je naplněn).';
       }
+    }
+
+    // Simulace stavu po přidání vybrané knihy:
+    const tm = target.dilo.maturita;
+    okruh[tm.okruh]++;
+    if (tm.okruh === 2) {
+      if (tm.oblast === 'svetova') o2Svet++;
+      else if (tm.oblast === 'ceska') o2Cesk++;
+    }
+    forma[tm.forma]++;
+    const remainingSlots = 20 - (myList.length + 1);
+
+    // 1) Rezervace míst pro povinná minima okruhů
+    const need1 = Math.max(0, 2 - okruh[1]);
+    const need2 = Math.max(0, 3 - okruh[2], (o2Svet < 1 ? 1 : 0) + (o2Cesk < 1 ? 1 : 0));
+    const need3 = Math.max(0, 4 - okruh[3]);
+    const need4 = Math.max(0, 5 - okruh[4]);
+    const totalOkruhNeed = need1 + need2 + need3 + need4;
+
+    if (totalOkruhNeed > remainingSlots) {
+      const missing = [];
+      if (need1) missing.push(`do 18. stol. (${need1})`);
+      if (need2) {
+        const sub = [];
+        if (o2Svet < 1) sub.push('svět.');
+        if (o2Cesk < 1) sub.push('čes.');
+        missing.push(`19. stol. (${need2}${sub.length ? ' – ' + sub.join(', ') : ''})`);
+      }
+      if (need3) missing.push(`svět. 20.–21. stol. (${need3})`);
+      if (need4) missing.push(`čes. 20.–21. stol. (${need4})`);
+      return `Nelze přidat – zbývající místa do 20 knih musíte nechat pro chybějící okruhy: ${missing.join(', ')}.`;
+    }
+
+    // 2) Rezervace míst pro povinná minima literárních forem
+    const needProza = Math.max(0, 2 - forma.proza);
+    const needPoezie = Math.max(0, 2 - forma.poezie);
+    const needDrama = Math.max(0, 2 - forma.drama);
+    const totalFormNeed = needProza + needPoezie + needDrama;
+
+    if (totalFormNeed > remainingSlots) {
+      const missingF = [];
+      if (needProza) missingF.push(`próza (${needProza})`);
+      if (needPoezie) missingF.push(`poezie [P] (${needPoezie})`);
+      if (needDrama) missingF.push(`drama [D] (${needDrama})`);
+      return `Nelze přidat – zbývající místa do 20 knih musíte nechat pro chybějící formy: ${missingF.join(', ')}.`;
     }
 
     return null;
