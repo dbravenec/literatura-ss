@@ -9,8 +9,11 @@
   <script>
     (function () {
       try {
+        var r = document.documentElement;
         var t = localStorage.getItem('literatura-ss:tema');
-        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        if (t === 'light' || t === 'dark' || t === 'sepia') r.setAttribute('data-theme', t);
+        var v = localStorage.getItem('literatura-ss:vzhled');
+        if (v === 'compact' || v === 'reading') r.setAttribute('data-view', v);
       } catch (e) { /* localStorage nemusí být dostupné */ }
     })();
   </script>
@@ -36,7 +39,10 @@
       </div>
     </div>
 
-    <button type="button" class="btn theme-toggle" id="theme-toggle" aria-label="Přepnout na světlý režim">Světlý režim</button>
+    <div class="topbar-controls">
+      <button type="button" class="btn view-toggle" id="view-toggle" title="Přepnout zobrazení: Výchozí / Kompaktní / Čtecí (patkové písmo)">Výchozí</button>
+      <button type="button" class="btn theme-toggle" id="theme-toggle" title="Přepnout barevný režim: Tmavý / Světlý / Sépie">Tmavý</button>
+    </div>
   </header>
 
   <div class="layout">
@@ -54,7 +60,7 @@
         <section class="intro" aria-labelledby="intro-title">
           <h1 id="intro-title">Přehled učiva literatury pro 1.–4. ročník SŠ</h1>
           <p>Stručný studijní průvodce k maturitě: literární teorie, období a směry, autoři a jejich stěžejní díla od starověku po současnost. Osnova podle edice <em>Literatura pro 1.–4. ročník SŠ – zkrácená verze (Didaktis)</em>; maturitní rozbory odpovídají <em>Školnímu seznamu literárních děl 2026/2027 (SPŠ a VOŠ Brno, Sokolská, p. o.)</em>.</p>
-          <p class="legend">Díla s <button type="button" class="work-link legend-sample" tabindex="-1" aria-hidden="true"><cite>tečkovaným podtržením</cite></button> jsou v maturitním seznamu SPŠ Sokolská a obsahují maturitní rozbor. Tlačítkem <code>+ Do seznamu</code> si sestavíte vlastních 20 maturitních knih. Vyhledávání fokusujete klávesou <kbd>/</kbd> nebo <kbd>Ctrl</kbd>+<kbd>K</kbd>.</p>
+          <p class="legend">Díla s <button type="button" class="work-link legend-sample" tabindex="-1" aria-hidden="true"><cite>tečkovaným podtržením</cite></button> jsou v maturitním seznamu SPŠ Sokolská a obsahují rozbor i prostor pro vlastní poznámky. Tlačítkem <code>+ Do seznamu</code> si sestavíte vlastních 20 knih. Hledání: <kbd>/</kbd> nebo <kbd>Ctrl</kbd>+<kbd>K</kbd>.</p>
         </section>
 
         <div class="filters" id="filters">
@@ -67,13 +73,22 @@
           </div>
           <div class="pill-group" role="group" aria-label="Filtr podle oblasti" data-filter="oblast">
             <button type="button" class="pill" data-value="vse" aria-pressed="true">Vše</button>
-            <button type="button" class="pill" data-value="ceska" aria-pressed="false">Česká literatura</button>
-            <button type="button" class="pill" data-value="svetova" aria-pressed="false">Světová literatura</button>
+            <button type="button" class="pill" data-value="ceska" aria-pressed="false">Česká</button>
+            <button type="button" class="pill" data-value="svetova" aria-pressed="false">Světová</button>
             <button type="button" class="pill" data-value="teorie" aria-pressed="false">Teorie</button>
           </div>
-          <div class="pill-group maturita-bar" role="group" aria-label="Maturitní seznam SPŠ Sokolská">
+          <div class="pill-group" role="group" aria-label="Filtr podle formy" data-filter="forma">
+            <button type="button" class="pill" data-value="vse" aria-pressed="true">Všechny formy</button>
+            <button type="button" class="pill" data-value="proza" aria-pressed="false">Próza</button>
+            <button type="button" class="pill" data-value="poezie" aria-pressed="false">Poezie [P]</button>
+            <button type="button" class="pill" data-value="drama" aria-pressed="false">Drama [D]</button>
+          </div>
+          <div class="pill-group maturita-bar" role="group" aria-label="Maturitní nástroje a studijní režimy">
             <button type="button" class="pill pill-maturita" id="maturita-filter" aria-pressed="false">Pouze maturita SPŠ Sokolská</button>
-            <button type="button" class="pill pill-my-list" id="open-list-btn" aria-haspopup="dialog">Můj maturitní seznam (<span id="my-list-count">0</span> / 20)</button>
+            <button type="button" class="pill" id="undone-filter" aria-pressed="false">Jen neprobrané</button>
+            <button type="button" class="pill pill-my-list" id="open-list-btn" aria-haspopup="dialog">Můj seznam (<span id="my-list-count">0</span> / 20)</button>
+            <button type="button" class="pill pill-tool" id="open-quiz-btn" aria-haspopup="dialog">Kartičky / Kvíz</button>
+            <button type="button" class="pill pill-tool" id="open-timeline-btn" aria-haspopup="dialog">Časová osa</button>
           </div>
         </div>
 
@@ -90,6 +105,7 @@
     </main>
   </div>
 
+  <!-- Modál: Detailní rozbor díla + vlastní poznámky -->
   <dialog class="modal" id="detail-modal" aria-labelledby="modal-title">
     <div class="modal-inner">
       <header class="modal-head">
@@ -102,6 +118,15 @@
         <button type="button" class="modal-close" id="modal-close" aria-label="Zavřít rozbor">&times;</button>
       </header>
       <div class="modal-body" id="modal-body"></div>
+
+      <section class="modal-notes" aria-label="Vlastní poznámky k dílu">
+        <div class="modal-notes-head">
+          <label for="modal-note-input" class="box-title">Moje poznámky k dílu</label>
+          <span class="note-saved" id="note-saved" aria-live="polite"></span>
+        </div>
+        <textarea id="modal-note-input" class="note-textarea" rows="3" placeholder="Zapište si vlastní postřehy z hodiny, citát, postavy nebo otázky k maturitě… (ukládá se automaticky)"></textarea>
+      </section>
+
       <footer class="modal-foot" id="modal-foot">
         <span class="modal-limit-msg" id="modal-limit-msg" role="alert" aria-live="assertive" hidden></span>
         <button type="button" class="btn modal-list-btn" id="modal-list-toggle">+ Do maturitního seznamu</button>
@@ -109,6 +134,7 @@
     </div>
   </dialog>
 
+  <!-- Modál: Sestavovač 20 maturitních knih -->
   <dialog class="modal modal-wide" id="list-modal" aria-labelledby="list-modal-title">
     <div class="modal-inner">
       <header class="modal-head">
@@ -120,10 +146,28 @@
       </header>
 
       <div class="list-actions">
-        <button type="button" class="btn" id="list-copy-btn">Zkopírovat seznam</button>
-        <button type="button" class="btn" id="list-print-btn">Vytisknout</button>
+        <button type="button" class="btn" id="list-copy-btn">Zkopírovat text</button>
+        <button type="button" class="btn" id="list-share-btn">Sdílet odkazem</button>
+        <button type="button" class="btn" id="list-print-btn">Vytisknout formulář</button>
         <button type="button" class="btn btn-danger" id="list-clear-btn">Vymazat seznam</button>
         <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+      </div>
+
+      <div class="student-fields">
+        <label class="field">
+          <span>Jméno a příjmení (pro tisk)</span>
+          <input type="text" id="student-name" placeholder="Jan Novák" autocomplete="name">
+        </label>
+        <label class="field field-sm">
+          <span>Třída</span>
+          <input type="text" id="student-class" placeholder="4.A" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="presets-row">
+        <span class="presets-label">Předvolby (20 knih splňujících všechna kritéria):</span>
+        <button type="button" class="btn btn-sm" data-preset="ctive">Kratší a čtivé</button>
+        <button type="button" class="btn btn-sm" data-preset="klasika">Maturitní klasika</button>
       </div>
 
       <section class="criteria-box" aria-label="Kontrola maturitních kritérií">
@@ -132,6 +176,58 @@
       </section>
 
       <div class="selected-works" id="selected-works"></div>
+    </div>
+  </dialog>
+
+  <!-- Modál: Kartičky / Kvíz -->
+  <dialog class="modal modal-wide" id="quiz-modal" aria-labelledby="quiz-modal-title">
+    <div class="modal-inner">
+      <header class="modal-head">
+        <div class="modal-heading">
+          <p class="modal-kicker">Rychlé opakování k maturitě</p>
+          <h2 class="modal-title modal-title-plain" id="quiz-modal-title">Kartičky / Kvíz</h2>
+        </div>
+        <button type="button" class="modal-close" id="quiz-modal-close" aria-label="Zavřít kartičky">&times;</button>
+      </header>
+
+      <div class="quiz-controls">
+        <label class="field">
+          <span>Okruh děl</span>
+          <select id="quiz-source">
+            <option value="mylist">Můj maturitní seznam</option>
+            <option value="all">Všech 114 děl SPŠ Sokolská</option>
+            <option value="1">1. ročník (SPŠ Sokolská)</option>
+            <option value="2">2. ročník (SPŠ Sokolská)</option>
+            <option value="3">3. ročník (SPŠ Sokolská)</option>
+            <option value="4">4. ročník (SPŠ Sokolská)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Směr zkoušení</span>
+          <select id="quiz-mode">
+            <option value="title">Podle názvu díla → autor, období, téma</option>
+            <option value="tema">Podle tématu → autor a název díla</option>
+          </select>
+        </label>
+        <button type="button" class="btn" id="quiz-restart-btn">Zamíchat znovu</button>
+      </div>
+
+      <div class="quiz-status" id="quiz-status"></div>
+      <div class="quiz-stage" id="quiz-stage"></div>
+    </div>
+  </dialog>
+
+  <!-- Modál: Časová osa -->
+  <dialog class="modal modal-wide" id="timeline-modal" aria-labelledby="timeline-modal-title">
+    <div class="modal-inner">
+      <header class="modal-head">
+        <div class="modal-heading">
+          <p class="modal-kicker">Přehled 1.–4. ročníku SŠ (Didaktis)</p>
+          <h2 class="modal-title modal-title-plain" id="timeline-modal-title">Časová osa literárních období</h2>
+        </div>
+        <button type="button" class="modal-close" id="timeline-modal-close" aria-label="Zavřít časovou osu">&times;</button>
+      </header>
+      <div class="timeline" id="timeline-body"></div>
     </div>
   </dialog>
 

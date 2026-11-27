@@ -51,6 +51,70 @@
   color-scheme: light;
 }
 
+[data-theme="sepia"] {
+  --bg: #f4efe6;
+  --surface: #fbf8f2;
+  --surface-2: #ece4d5;
+  --border: #ddd3c0;
+  --border-strong: #c6b9a2;
+  --text: #2b241c;
+  --muted: #695d4e;
+  --accent: #3d7563;
+  --accent-text: #2e5f50;
+  --accent-bg: #e4ede8;
+  --err: #a8322d;
+  --err-bg: #f7e4e2;
+  --mark-bg: #efd79c;
+  --mark-text: #2b241c;
+  --backdrop: rgba(35, 28, 20, 0.48);
+
+  color-scheme: light;
+}
+
+/* Režimy zobrazení: Kompaktní a Čtecí (patkový font) */
+[data-view="reading"] body {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.72;
+}
+
+[data-view="reading"] .topbar,
+[data-view="reading"] .sidebar,
+[data-view="reading"] .filters,
+[data-view="reading"] .btn,
+[data-view="reading"] .pill {
+  font-family: var(--font);
+}
+
+[data-view="compact"] .chapter {
+  padding: 16px 20px 14px;
+  margin-bottom: 14px;
+}
+
+[data-view="compact"] .chapter-head {
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+[data-view="compact"] .traits {
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+}
+
+[data-view="compact"] .author {
+  padding: 7px 0;
+}
+
+[data-view="compact"] .author-desc {
+  font-size: 0.875rem;
+}
+
+[data-view="compact"] .works {
+  margin-top: 3px;
+  font-size: 0.875rem;
+}
+
 /* --- Základ ------------------------------------------------------------- */
 
 *,
@@ -994,8 +1058,14 @@ mark {
     width: auto;
   }
 
-  .theme-toggle {
+  .topbar-controls {
     order: 3;
+    gap: 6px;
+  }
+
+  .view-toggle {
+    padding: 0 8px;
+    font-size: 0.8rem;
   }
 
   .search {
@@ -1406,6 +1476,367 @@ mark {
   color: var(--err);
 }
 
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.group-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  width: 100%;
+  padding: 0 0 6px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+
+.group-toggle:hover .group-toggle-name {
+  color: var(--accent-text);
+}
+
+.group-toggle-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.group-caret {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 4.5px 0 4.5px 5.5px;
+  border-color: transparent transparent transparent var(--muted);
+  transform: rotate(90deg);
+  transition: transform 0.15s ease;
+}
+
+.group-toggle[aria-expanded="false"] .group-caret {
+  transform: rotate(0deg);
+}
+
+.work-note-dot {
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 0.78rem;
+  color: var(--accent-text);
+}
+
+.pill-tool {
+  color: var(--text);
+}
+
+.btn-sm {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 0.8rem;
+}
+
+/* Poznámky v modálu detailu */
+.modal-notes {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.modal-notes-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.note-saved {
+  font-size: 0.78rem;
+  color: var(--accent-text);
+}
+
+.note-textarea {
+  width: 100%;
+  min-height: 76px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.note-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Pole pro tisk formuláře + šablony */
+.student-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 200px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.field-sm {
+  flex: 0 1 120px;
+}
+
+.field input,
+.field select {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.presets-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.presets-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+/* Kartičky / Kvíz */
+.quiz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.quiz-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 12px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.quiz-card {
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface-2);
+  padding: 24px 22px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+}
+
+.quiz-card-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.quiz-card-prompt {
+  font-size: 1.35rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.quiz-card-prompt.is-quote {
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.quiz-card-hint {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.quiz-answer {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9375rem;
+}
+
+.quiz-answer-main {
+  font-size: 1.1rem;
+  font-weight: 650;
+  color: var(--accent-text);
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.quiz-btn-know {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.quiz-summary {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-2);
+  text-align: center;
+}
+
+.quiz-summary h3 {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.quiz-summary p {
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.quiz-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Časová osa */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tl-year-heading {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-top: 6px;
+}
+
+.tl-item {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  padding: 12px 14px;
+}
+
+.tl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 8px;
+}
+
+.tl-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.tl-link:hover {
+  color: var(--accent-text);
+  text-decoration-color: var(--accent);
+}
+
+.tl-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+  font-size: 0.84rem;
+}
+
+.tl-col-single {
+  grid-template-columns: 1fr;
+}
+
+.tl-col-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.tl-col p {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .tl-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
 .print-sheet {
   display: none;
 }
@@ -1417,7 +1848,8 @@ mark {
   .result-info,
   .done-toggle,
   .work-add,
-  .backdrop {
+  .backdrop,
+  .toast {
     display: none !important;
   }
   .content {
@@ -1438,32 +1870,54 @@ mark {
     color: #000;
     background: #fff;
     padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   .print-sheet h1 {
-    font-size: 1.4rem;
-    margin-bottom: 4px;
+    font-size: 1.25rem;
+    margin-bottom: 2px;
   }
-  .print-sheet .ps-sub {
+  .print-sheet .ps-school {
     font-size: 0.9rem;
-    color: #444;
-    margin-bottom: 16px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .print-sheet .ps-student {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding: 8px 0;
+    margin-bottom: 12px;
+    border-top: 1px solid #888;
+    border-bottom: 1px solid #888;
+    font-size: 0.9rem;
   }
   .print-sheet h2 {
-    font-size: 1rem;
-    margin: 14px 0 6px;
-    border-bottom: 1px solid #ccc;
-    padding-bottom: 2px;
-  }
-  .print-sheet ol {
-    margin: 0 0 8px;
-    padding-left: 22px;
-  }
-  .print-sheet li {
-    margin: 3px 0;
     font-size: 0.92rem;
+    margin: 12px 0 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
   }
-  .print-sheet .ps-meta {
-    color: #555;
+  .print-sheet table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+  }
+  .print-sheet th,
+  .print-sheet td {
+    border: 1px solid #999;
+    padding: 4px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .print-sheet th {
+    background: #eee;
+    font-weight: 600;
+  }
+  .print-sheet .ps-sign {
+    margin-top: 22px;
+    display: flex;
+    justify-content: space-between;
     font-size: 0.85rem;
   }
 }

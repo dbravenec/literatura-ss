@@ -7,8 +7,18 @@
 (function () {
   const DATA = Array.isArray(window.LITERATURA_DATA) ? window.LITERATURA_DATA : [];
   const KEY_THEME = 'literatura-ss:tema';
+  const KEY_VIEW = 'literatura-ss:vzhled';
   const KEY_DONE = 'literatura-ss:probrano';
   const KEY_LIST = 'literatura-ss:maturitni-seznam';
+  const KEY_NOTES = 'literatura-ss:poznamky';
+  const KEY_STUDENT = 'literatura-ss:student';
+
+  const THEMES = ['dark', 'light', 'sepia'];
+  const THEME_LABELS = { dark: 'Tmavý', light: 'Světlý', sepia: 'Sépie' };
+  const THEME_COLORS = { dark: '#111315', light: '#f8f9fa', sepia: '#f4efe6' };
+
+  const VIEWS = ['default', 'compact', 'reading'];
+  const VIEW_LABELS = { default: 'Výchozí', compact: 'Kompaktní', reading: 'Čtecí' };
 
   const OBLASTI = { ceska: 'Česká literatura', svetova: 'Světová literatura', teorie: 'Teorie' };
   const OKRUHY = {
@@ -23,6 +33,54 @@
     drama: { label: 'Drama [D]', tag: '[D]' }
   };
 
+  // Předvolby 20 knih (100 % splňují všech 7 kritérií SPŠ Sokolská 2026/2027)
+  const PRESETS = {
+    ctive: [
+      ['Ezop', 'Bajky'],
+      ['Molière', 'Lakomec'],
+      ['William Shakespeare', 'Romeo a Julie'],
+      ['Guy de Maupassant', 'Kulička'],
+      ['Edgar Allan Poe', 'Havran'],
+      ['Karel Havlíček Borovský', 'Král Lávra'],
+      ['Karel Jaromír Erben', 'Kytice z pověstí národních'],
+      ['Antoine de Saint-Exupéry', 'Malý princ'],
+      ['George Orwell', 'Farma zvířat'],
+      ['John Steinbeck', 'O myších a lidech'],
+      ['Jean Giono', 'Muž, který sázel stromy'],
+      ['Ernest Hemingway', 'Stařec a moře'],
+      ['Franz Kafka', 'Proměna'],
+      ['Viktor Dyk', 'Krysař'],
+      ['Karel Čapek', 'R.U.R. (Rossum\'s Universal Robots)'],
+      ['Václav Havel', 'Audience'],
+      ['Bohumil Hrabal', 'Ostře sledované vlaky'],
+      ['Ota Pavel', 'Smrt krásných srnců'],
+      ['Ladislav Fuks', 'Spalovač mrtvol'],
+      ['Karel Kryl', 'Kníška Karla Kryla']
+    ],
+    klasika: [
+      ['Homér', 'Odyssea'],
+      ['Sofoklés', 'Král Oidipus'],
+      ['William Shakespeare', 'Hamlet'],
+      ['Fjodor Michajlovič Dostojevskij', 'Zločin a trest'],
+      ['Nikolaj Vasiljevič Gogol', 'Revizor'],
+      ['Karel Hynek Mácha', 'Máj'],
+      ['Jan Neruda', 'Povídky malostranské'],
+      ['Erich Maria Remarque', 'Na západní frontě klid'],
+      ['George Orwell', '1984'],
+      ['Ray Bradbury', '451 stupňů Fahrenheita'],
+      ['Francis Scott Fitzgerald', 'Velký Gatsby'],
+      ['Romain Rolland', 'Petr a Lucie'],
+      ['John Ronald Reuel Tolkien', 'Hobit aneb Cesta tam a zase zpátky'],
+      ['Karel Čapek', 'Bílá nemoc'],
+      ['Karel Čapek', 'Válka s mloky'],
+      ['Jaroslav Hašek', 'Osudy dobrého vojáka Švejka za světové války'],
+      ['Vladislav Vančura', 'Rozmarné léto'],
+      ['Milan Kundera', 'Žert'],
+      ['Jiří Wolker', 'Těžká hodina'],
+      ['Kateřina Tučková', 'Žítkovské bohyně']
+    ]
+  };
+
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const $ = (id) => document.getElementById(id);
 
@@ -35,13 +93,17 @@
     menuToggle: $('menu-toggle'),
     menuClose: $('menu-close'),
     search: $('search'),
+    viewToggle: $('view-toggle'),
     themeToggle: $('theme-toggle'),
     progressText: $('progress-text'),
     progressBar: $('progress-bar'),
     progressFill: $('progress-fill'),
     filters: $('filters'),
     maturitaFilter: $('maturita-filter'),
+    undoneFilter: $('undone-filter'),
     openListBtn: $('open-list-btn'),
+    openQuizBtn: $('open-quiz-btn'),
+    openTimelineBtn: $('open-timeline-btn'),
     myListCount: $('my-list-count'),
     resultInfo: $('result-info'),
     chapters: $('chapters'),
@@ -52,6 +114,8 @@
     modalGenre: $('modal-genre'),
     modalMaturitaMeta: $('modal-maturita-meta'),
     modalBody: $('modal-body'),
+    modalNoteInput: $('modal-note-input'),
+    noteSaved: $('note-saved'),
     modalClose: $('modal-close'),
     modalListToggle: $('modal-list-toggle'),
     modalLimitMsg: $('modal-limit-msg'),
@@ -60,24 +124,59 @@
     listModalCount: $('list-modal-count'),
     listModalClose: $('list-modal-close'),
     listCopyBtn: $('list-copy-btn'),
+    listShareBtn: $('list-share-btn'),
     listPrintBtn: $('list-print-btn'),
     listClearBtn: $('list-clear-btn'),
+    studentName: $('student-name'),
+    studentClass: $('student-class'),
     copyFeedback: $('copy-feedback'),
     criteriaList: $('criteria-list'),
     selectedWorks: $('selected-works'),
+    quizModal: $('quiz-modal'),
+    quizModalClose: $('quiz-modal-close'),
+    quizSource: $('quiz-source'),
+    quizMode: $('quiz-mode'),
+    quizRestartBtn: $('quiz-restart-btn'),
+    quizStatus: $('quiz-status'),
+    quizStage: $('quiz-stage'),
+    timelineModal: $('timeline-modal'),
+    timelineModalClose: $('timeline-modal-close'),
+    timelineBody: $('timeline-body'),
     printSheet: $('print-sheet'),
     themeMeta: document.querySelector('meta[name="theme-color"]')
   };
 
-  const state = { rocnik: 'vse', oblast: 'vse', maturitaOnly: false, query: '', tokens: [] };
+  const state = {
+    rocnik: 'vse',
+    oblast: 'vse',
+    forma: 'vse',
+    maturitaOnly: false,
+    undoneOnly: false,
+    query: '',
+    tokens: []
+  };
+
   const details = new Map();
+  const maturitaOrder = [];
   const allChapters = [];
+  const collapsedGroups = new Set();
+
   let done = new Set();
   let myList = [];
+  let notes = {};
   let currentModalId = null;
   let observer = null;
   let activeId = null;
   const intersecting = new Set();
+
+  // Stav kvízu / kartiček
+  const quiz = {
+    deck: [],
+    index: 0,
+    flipped: false,
+    known: 0,
+    retryIds: []
+  };
 
   /* --- Pomocné funkce ---------------------------------------------------- */
 
@@ -162,6 +261,17 @@
     return norm(autor) + '::' + norm(dilo);
   }
 
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i];
+      a[i] = a[j];
+      a[j] = tmp;
+    }
+    return a;
+  }
+
   /* --- Příprava dat ------------------------------------------------------ */
 
   function prepareData() {
@@ -170,7 +280,8 @@
         kap.rocnik = rocnik.rocnik;
         allChapters.push(kap);
         kap._head = norm([kap.nazev, kap.obdobi].concat(kap.znaky || []).join(' '));
-        kap.skupiny.forEach((sk) => {
+        kap.skupiny.forEach((sk, si) => {
+          sk._key = kap.id + '::' + si;
           sk._text = norm([sk.nazev, sk.poznamka].filter(Boolean).join(' '));
           itemsOf(sk).forEach((item) => {
             item._ownText = authorOwnText(item);
@@ -181,6 +292,7 @@
               if (dilo.detail && dilo.maturita) {
                 dilo._id = slugKey(item.jmeno, dilo.nazev);
                 details.set(dilo._id, { dilo, autor: item, kapitola: kap });
+                maturitaOrder.push(dilo._id);
               }
             });
             item._text = item._ownText + ' ' + worksParts.join(' ');
@@ -219,6 +331,36 @@
     storage.set(KEY_LIST, JSON.stringify(myList));
   }
 
+  function loadNotes() {
+    try {
+      const parsed = JSON.parse(storage.get(KEY_NOTES) || '{}');
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveNotes() {
+    storage.set(KEY_NOTES, JSON.stringify(notes));
+  }
+
+  function loadStudent() {
+    try {
+      const parsed = JSON.parse(storage.get(KEY_STUDENT) || '{}');
+      if (parsed && typeof parsed === 'object') {
+        if (parsed.name) els.studentName.value = parsed.name;
+        if (parsed.cls) els.studentClass.value = parsed.cls;
+      }
+    } catch (e) { /* ignorovat */ }
+  }
+
+  function saveStudent() {
+    storage.set(KEY_STUDENT, JSON.stringify({
+      name: els.studentName.value.trim(),
+      cls: els.studentClass.value.trim()
+    }));
+  }
+
   /* --- Filtrování -------------------------------------------------------- */
 
   function computeView() {
@@ -230,12 +372,14 @@
       if (state.rocnik !== 'vse' && String(rocnik.rocnik) !== state.rocnik) return;
 
       rocnik.kapitoly.forEach((kap) => {
+        if (state.undoneOnly && done.has(kap.id)) return;
+
         const groups = kap.skupiny.filter((sk) => state.oblast === 'vse' || sk.oblast === state.oblast);
         if (!groups.length) return;
 
         const visibleGroups = [];
         groups.forEach((sk) => {
-          if (state.maturitaOnly && sk.pojmy) return;
+          if ((state.maturitaOnly || state.forma !== 'vse') && sk.pojmy) return;
 
           const items = itemsOf(sk);
           const filtered = [];
@@ -252,6 +396,10 @@
             let dila = item.dila || [];
             if (state.maturitaOnly) {
               dila = dila.filter((d) => Boolean(d.maturita));
+              if (!dila.length) return;
+            }
+            if (state.forma !== 'vse') {
+              dila = dila.filter((d) => d.maturita && d.maturita.forma === state.forma);
               if (!dila.length) return;
             }
 
@@ -303,18 +451,20 @@
   function renderWork(d) {
     const isMat = Boolean(d._id && d.maturita);
     const inList = isMat && myList.includes(d._id);
+    const hasNote = isMat && Boolean(notes[d._id] && notes[d._id].trim());
     const title = isMat
       ? `<button type="button" class="work-link" data-detail="${esc(d._id)}" aria-haspopup="dialog" title="Otevřít maturitní rozbor"><cite>${hl(d.nazev)}</cite></button>`
       : `<cite>${hl(d.nazev)}</cite>`;
     const formaTag = isMat && FORMY[d.maturita.forma] && FORMY[d.maturita.forma].tag
       ? ` <span class="work-form-tag" title="${esc(FORMY[d.maturita.forma].label)}">${esc(FORMY[d.maturita.forma].tag)}</span>`
       : '';
+    const noteDot = hasNote ? ' <span class="work-note-dot" title="Obsahuje vlastní poznámku">✎</span>' : '';
     const genre = d.zanr ? ` <span class="work-genre">– ${hl(d.zanr)}</span>` : '';
     const note = d.poznamka ? ` <span class="work-note">(${hl(d.poznamka)})</span>` : '';
     const addBtn = isMat
       ? ` <button type="button" class="work-add${inList ? ' is-selected' : ''}" data-toggle-list="${esc(d._id)}" aria-pressed="${inList}">${inList ? '✓ V seznamu' : '+ Do seznamu'}</button>`
       : '';
-    return `<li>${title}${formaTag}${genre}${note}${addBtn}</li>`;
+    return `<li>${title}${formaTag}${noteDot}${genre}${note}${addBtn}</li>`;
   }
 
   function renderAuthor({ item, dila }) {
@@ -330,15 +480,23 @@
   }
 
   function renderGroup({ sk, entries }) {
+    const collapsed = collapsedGroups.has(sk._key) && !state.tokens.length;
     const body = sk.pojmy
       ? `<dl class="terms">${entries.map(renderTerm).join('')}</dl>`
       : `<ul class="authors">${entries.map(renderAuthor).join('')}</ul>`;
     const note = sk.poznamka ? `<p class="group-note">${hl(sk.poznamka)}</p>` : '';
     return `
       <section class="group">
-        <h3 class="group-title"><span>${hl(sk.nazev)}</span><span class="tag tag-${esc(sk.oblast)}">${esc(OBLASTI[sk.oblast] || '')}</span></h3>
-        ${note}
-        ${body}
+        <h3>
+          <button type="button" class="group-toggle" data-group-key="${esc(sk._key)}" aria-expanded="${!collapsed}">
+            <span class="group-toggle-left"><span class="group-caret" aria-hidden="true"></span><span class="group-toggle-name">${hl(sk.nazev)}</span></span>
+            <span class="tag tag-${esc(sk.oblast)}">${esc(OBLASTI[sk.oblast] || '')}</span>
+          </button>
+        </h3>
+        <div class="group-body"${collapsed ? ' hidden' : ''}>
+          ${note}
+          ${body}
+        </div>
       </section>`;
   }
 
@@ -368,7 +526,7 @@
   }
 
   function renderResultInfo(view) {
-    const filtersActive = state.rocnik !== 'vse' || state.oblast !== 'vse' || state.maturitaOnly;
+    const filtersActive = state.rocnik !== 'vse' || state.oblast !== 'vse' || state.forma !== 'vse' || state.maturitaOnly || state.undoneOnly;
     if (!state.tokens.length && !filtersActive) {
       els.resultInfo.hidden = true;
       els.resultInfo.innerHTML = '';
@@ -377,10 +535,10 @@
     const parts = [];
     if (state.tokens.length) {
       parts.push(`<span>Hledání „${esc(state.query.trim())}“ – nalezené položky: <strong>${view.itemCount}</strong>, kapitoly: <strong>${view.chapters.length}</strong></span>`);
-    } else if (state.maturitaOnly) {
+    } else if (state.maturitaOnly || state.forma !== 'vse') {
       const workCount = view.chapters.reduce((sum, ch) =>
         sum + ch.groups.reduce((gs, g) => gs + g.entries.reduce((es, e) => es + (e.dila ? e.dila.length : 0), 0), 0), 0);
-      parts.push(`<span>Maturitní seznam SPŠ Sokolská – zobrazeno <strong>${workCount}</strong> děl v <strong>${view.chapters.length}</strong> kapitolách</span>`);
+      parts.push(`<span>Zobrazeno <strong>${workCount}</strong> děl v <strong>${view.chapters.length}</strong> kapitolách</span>`);
     } else {
       parts.push(`<span>Zobrazené kapitoly: <strong>${view.chapters.length}</strong> z ${allChapters.length}</span>`);
     }
@@ -426,6 +584,7 @@
     const link = els.navTree.querySelector(`.nav-link[data-id="${CSS.escape(id)}"]`);
     if (link) link.classList.toggle('is-done', value);
     updateProgress();
+    if (state.undoneOnly) render();
   }
 
   /* --- Sestavovač 20 maturitních knih ------------------------------------ */
@@ -519,11 +678,11 @@
     });
     if (currentModalId === id) {
       updateModalListButton(id);
-    els.modalListToggle.classList.remove('is-limit-error');
-    if (els.modalLimitMsg) {
-      els.modalLimitMsg.hidden = true;
-      els.modalLimitMsg.textContent = '';
-    }
+      els.modalListToggle.classList.remove('is-limit-error');
+      if (els.modalLimitMsg) {
+        els.modalLimitMsg.hidden = true;
+        els.modalLimitMsg.textContent = '';
+      }
     }
   }
 
@@ -536,6 +695,16 @@
 
   let toastTimer = null;
   let modalLimitTimer = null;
+
+  function showToast(msg, isError) {
+    if (!els.toast) return;
+    els.toast.textContent = msg;
+    els.toast.style.borderColor = isError ? 'var(--err)' : 'var(--accent)';
+    els.toast.style.borderLeftColor = isError ? 'var(--err)' : 'var(--accent)';
+    els.toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { els.toast.hidden = true; }, 3000);
+  }
 
   function showLimitWarning(btn, msg) {
     if (btn) {
@@ -552,13 +721,8 @@
         els.modalLimitMsg.hidden = true;
         els.modalLimitMsg.textContent = '';
       }, 3000);
-    } else if (els.toast) {
-      els.toast.textContent = msg;
-      els.toast.hidden = false;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        els.toast.hidden = true;
-      }, 3000);
+    } else {
+      showToast(msg, true);
     }
   }
 
@@ -602,7 +766,6 @@
       }
     }
 
-    // Simulace stavu po přidání vybrané knihy:
     const tm = target.dilo.maturita;
     okruh[tm.okruh]++;
     if (tm.okruh === 2) {
@@ -612,7 +775,6 @@
     forma[tm.forma]++;
     const remainingSlots = 20 - (myList.length + 1);
 
-    // 1) Rezervace míst pro povinná minima okruhů
     const need1 = Math.max(0, 2 - okruh[1]);
     const need2 = Math.max(0, 3 - okruh[2], (o2Svet < 1 ? 1 : 0) + (o2Cesk < 1 ? 1 : 0));
     const need3 = Math.max(0, 4 - okruh[3]);
@@ -633,7 +795,6 @@
       return `Nelze přidat – zbývající místa do 20 knih musíte nechat pro chybějící okruhy: ${missing.join(', ')}.`;
     }
 
-    // 2) Rezervace míst pro povinná minima literárních forem
     const needProza = Math.max(0, 2 - forma.proza);
     const needPoezie = Math.max(0, 2 - forma.poezie);
     const needDrama = Math.max(0, 2 - forma.drama);
@@ -669,6 +830,24 @@
     if (els.listModal.open) renderListModal();
   }
 
+  function applyPreset(name) {
+    const pairs = PRESETS[name];
+    if (!pairs) return;
+    const oldIds = myList.slice();
+    const nextIds = pairs.map(([a, d]) => slugKey(a, d)).filter((id) => details.has(id));
+    myList = nextIds;
+    saveMyList();
+    updateListCounters();
+    new Set(oldIds.concat(nextIds)).forEach(syncWorkButtons);
+    renderListModal();
+    showCopyMsg(`Načtena šablona (${myList.length} / 20 knih).`);
+  }
+
+  function showCopyMsg(msg) {
+    els.copyFeedback.textContent = msg;
+    setTimeout(() => { if (els.copyFeedback.textContent === msg) els.copyFeedback.textContent = ''; }, 3000);
+  }
+
   function renderListModal() {
     const { entries, criteria } = evaluateList();
     els.listModalCount.textContent = String(entries.length);
@@ -679,7 +858,7 @@
     }).join('');
 
     if (!entries.length) {
-      els.selectedWorks.innerHTML = '<p class="empty-list">Zatím jste nevybrali žádnou knihu. U děl ze seznamu SPŠ Sokolská klikněte na <code>+ Do seznamu</code> (nebo v detailu díla).</p>';
+      els.selectedWorks.innerHTML = '<p class="empty-list">Zatím jste nevybrali žádnou knihu. U děl ze seznamu SPŠ Sokolská klikněte na <code>+ Do seznamu</code>, nebo zkuste některou z předvoleb výše.</p>';
       return;
     }
 
@@ -711,11 +890,15 @@
 
   function buildPlainTextList() {
     const { entries } = evaluateList();
+    const sName = els.studentName.value.trim();
+    const sClass = els.studentClass.value.trim();
     const lines = [
-      'Můj maturitní seznam literárních děl (SPŠ a VOŠ Brno, Sokolská, p. o. – 2026/2027)',
-      `Počet děl: ${entries.length} / 20`,
-      ''
+      'Maturitní seznam literárních děl (SPŠ a VOŠ Brno, Sokolská, p. o. – 2026/2027)'
     ];
+    if (sName || sClass) {
+      lines.push(`Žák: ${sName || '—'} · Třída: ${sClass || '—'}`);
+    }
+    lines.push(`Počet děl: ${entries.length} / 20`, '');
     let n = 1;
     [1, 2, 3, 4].forEach((o) => {
       const group = entries.filter((e) => e.dilo.maturita.okruh === o);
@@ -732,20 +915,15 @@
     return lines.join('\n').trim();
   }
 
-  function copyListToClipboard() {
-    const text = buildPlainTextList();
-    const showMsg = (msg) => {
-      els.copyFeedback.textContent = msg;
-      setTimeout(() => { if (els.copyFeedback.textContent === msg) els.copyFeedback.textContent = ''; }, 2500);
-    };
+  function copyToClipboard(text, successMsg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showMsg('Seznam zkopírován do schránky.')).catch(() => fallbackCopy(text, showMsg));
+      navigator.clipboard.writeText(text).then(() => showCopyMsg(successMsg)).catch(() => fallbackCopy(text, successMsg));
     } else {
-      fallbackCopy(text, showMsg);
+      fallbackCopy(text, successMsg);
     }
   }
 
-  function fallbackCopy(text, cb) {
+  function fallbackCopy(text, successMsg) {
     const ta = document.createElement('textarea');
     ta.value = text;
     ta.style.position = 'fixed';
@@ -754,36 +932,101 @@
     ta.select();
     try {
       document.execCommand('copy');
-      cb('Seznam zkopírován do schránky.');
+      showCopyMsg(successMsg);
     } catch (e) {
-      cb('Kopírování se nezdařilo.');
+      showCopyMsg('Kopírování se nezdařilo.');
     }
     document.body.removeChild(ta);
   }
 
+  function shareListUrl() {
+    if (!myList.length) {
+      showCopyMsg('Seznam je prázdný – nejdřív vyberte knihy.');
+      return;
+    }
+    const indices = myList.map((id) => maturitaOrder.indexOf(id)).filter((i) => i >= 0);
+    const code = indices.map((i) => i.toString(36)).join('.');
+    const url = `${location.origin}${location.pathname}?seznam=${code}`;
+    copyToClipboard(url, 'Odkaz na váš seznam zkopírován do schránky.');
+  }
+
+  function importListFromUrl() {
+    const params = new URLSearchParams(location.search);
+    const code = params.get('seznam');
+    if (!code) return;
+    const ids = [];
+    const seen = new Set();
+    code.split('.').forEach((part) => {
+      const idx = parseInt(part, 36);
+      if (!Number.isNaN(idx) && idx >= 0 && idx < maturitaOrder.length) {
+        const id = maturitaOrder[idx];
+        if (!seen.has(id)) {
+          seen.add(id);
+          ids.push(id);
+        }
+      }
+    });
+    if (!ids.length) return;
+    myList = ids.slice(0, 20);
+    saveMyList();
+    if (history.replaceState) {
+      history.replaceState(null, '', location.pathname + location.hash);
+    }
+    showToast(`Načten sdílený maturitní seznam (${myList.length} / 20 knih).`, false);
+    requestAnimationFrame(() => openListModal());
+  }
+
   function printMyList() {
     const { entries } = evaluateList();
+    const sName = els.studentName.value.trim() || '__________________________';
+    const sClass = els.studentClass.value.trim() || '________';
+    const today = new Date().toLocaleDateString('cs-CZ');
+
     let n = 1;
-    const sections = [1, 2, 3, 4].map((o) => {
+    const tables = [1, 2, 3, 4].map((o) => {
       const group = entries.filter((e) => e.dilo.maturita.okruh === o);
       if (!group.length) return '';
       return `
         <h2>${esc(OKRUHY[o])}</h2>
-        <ol start="${n}">
-          ${group.map(({ dilo, autor }) => {
-            n++;
-            const f = FORMY[dilo.maturita.forma];
-            const tag = f.tag ? ` <strong>${esc(f.tag)}</strong>` : '';
-            const preklad = dilo.maturita.preklad ? ` <span class="ps-meta">(překlad ${esc(dilo.maturita.preklad)})</span>` : '';
-            return `<li><strong>${esc(autor.jmeno)}:</strong> <em>${esc(dilo.nazev)}</em>${tag}${preklad}</li>`;
-          }).join('')}
-        </ol>`;
+        <table>
+          <thead>
+            <tr>
+              <th style="width:36px">Č.</th>
+              <th style="width:28%">Autor</th>
+              <th>Název literárního díla</th>
+              <th style="width:92px">Forma</th>
+              <th style="width:18%">Překlad</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${group.map(({ dilo, autor }) => {
+              const f = FORMY[dilo.maturita.forma];
+              return `
+                <tr>
+                  <td>${n++}.</td>
+                  <td>${esc(autor.jmeno)}</td>
+                  <td><em>${esc(dilo.nazev)}</em></td>
+                  <td>${esc(f.label)}</td>
+                  <td>${esc(dilo.maturita.preklad || '—')}</td>
+                </tr>`;
+            }).join('')}
+          </tbody>
+        </table>`;
     }).join('');
 
     els.printSheet.innerHTML = `
-      <h1>Maturitní seznam literárních děl</h1>
-      <p class="ps-sub">SPŠ a VOŠ Brno, Sokolská, p. o. · 2026/2027 · Vybráno děl: ${entries.length} / 20</p>
-      ${sections || '<p>Seznam je prázdný.</p>'}`;
+      <h1>Seznam literárních děl k maturitní zkoušce (2026/2027)</h1>
+      <p class="ps-school">Střední průmyslová škola a Vyšší odborná škola Brno, Sokolská, příspěvková organizace</p>
+      <div class="ps-student">
+        <span><strong>Jméno a příjmení:</strong> ${esc(sName)}</span>
+        <span><strong>Třída:</strong> ${esc(sClass)}</span>
+        <span><strong>Vybráno děl:</strong> ${entries.length} / 20</span>
+      </div>
+      ${tables || '<p>Seznam je prázdný.</p>'}
+      <div class="ps-sign">
+        <span>Datum: ${esc(today)}</span>
+        <span>Podpis žáka: ________________________</span>
+      </div>`;
 
     document.body.classList.add('print-maturita-list');
     const cleanup = () => document.body.classList.remove('print-maturita-list');
@@ -792,20 +1035,165 @@
     setTimeout(cleanup, 1000);
   }
 
-  function openListModal() {
-    renderListModal();
-    if (typeof els.listModal.showModal === 'function') els.listModal.showModal();
-    else els.listModal.setAttribute('open', '');
-    els.listModal.scrollTop = 0;
+  /* --- Kartičky / Kvíz --------------------------------------------------- */
+
+  function getQuizPool(source) {
+    if (source === 'mylist') return myList.slice();
+    if (source === 'all') return maturitaOrder.slice();
+    const yr = Number(source);
+    return maturitaOrder.filter((id) => {
+      const info = details.get(id);
+      return info && info.kapitola.rocnik === yr;
+    });
+  }
+
+  function startQuiz(customIds) {
+    const source = els.quizSource.value;
+    const pool = Array.isArray(customIds) ? customIds : getQuizPool(source);
+    quiz.deck = shuffle(pool);
+    quiz.index = 0;
+    quiz.flipped = false;
+    quiz.known = 0;
+    quiz.retryIds = [];
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    if (!quiz.deck.length) {
+      els.quizStatus.innerHTML = '';
+      els.quizStage.innerHTML = '<p class="empty-list">Pro zvolený okruh nejsou vybrány žádné knihy. Vyberte si díla do vlastního seznamu nebo přepněte zdroj na „Všech 114 děl SPŠ Sokolská“.</p>';
+      return;
+    }
+
+    const total = quiz.deck.length;
+    if (quiz.index >= total) {
+      els.quizStatus.innerHTML = `<span>Dokončeno: ${total} / ${total}</span><span>Umím: ${quiz.known} · K opakování: ${quiz.retryIds.length}</span>`;
+      const retryBtn = quiz.retryIds.length
+        ? `<button type="button" class="btn quiz-btn-know" data-quiz-action="retry-missed">Procvičit jen neznámé (${quiz.retryIds.length})</button>`
+        : '';
+      els.quizStage.innerHTML = `
+        <div class="quiz-summary">
+          <h3>Opakování dokončeno</h3>
+          <p>Správně jste znali <strong>${quiz.known}</strong> z <strong>${total}</strong> kartiček${quiz.retryIds.length ? `, k zopakování zbývá ${quiz.retryIds.length}` : ' – skvělá práce!'}.</p>
+          <div class="quiz-summary-actions">
+            ${retryBtn}
+            <button type="button" class="btn" data-quiz-action="restart">Spustit znovu</button>
+          </div>
+        </div>`;
+      return;
+    }
+
+    const id = quiz.deck[quiz.index];
+    const info = details.get(id);
+    const { dilo, autor, kapitola } = info;
+    const mode = els.quizMode.value;
+    const f = FORMY[dilo.maturita.forma];
+
+    els.quizStatus.innerHTML = `<span>Karta <strong>${quiz.index + 1}</strong> / ${total}</span><span>Umím: ${quiz.known} · K opakování: ${quiz.retryIds.length}</span>`;
+
+    const frontKicker = mode === 'title' ? 'Dílo ze seznamu SPŠ Sokolská' : 'Poznejte autora a název díla podle tématu';
+    const frontText = mode === 'title' ? dilo.nazev : dilo.detail.tema;
+    const answerHtml = quiz.flipped
+      ? `
+        <div class="quiz-answer">
+          <div class="quiz-answer-main">${esc(autor.jmeno)} – <em>${esc(dilo.nazev)}</em></div>
+          <div><strong>Období:</strong> ${kapitola.rocnik}. ročník · ${esc(kapitola.nazev)} (${esc(kapitola.obdobi)})</div>
+          <div><strong>Druh a žánr:</strong> ${esc(f.label)} · ${esc(dilo.detail.druh)}</div>
+          ${mode === 'title' ? `<div><strong>Téma a motivy:</strong> ${esc(dilo.detail.tema)}</div>` : ''}
+          ${dilo.maturita.preklad ? `<div><strong>Překlad:</strong> ${esc(dilo.maturita.preklad)}</div>` : ''}
+        </div>`
+      : '<div class="quiz-card-hint">Klikněte na kartu nebo stiskněte <kbd>Mezerník</kbd> pro zobrazení odpovědi.</div>';
+
+    els.quizStage.innerHTML = `
+      <div class="quiz-card" data-quiz-action="flip" tabindex="0" role="button" aria-pressed="${quiz.flipped}">
+        <div>
+          <div class="quiz-card-kicker">${esc(frontKicker)}</div>
+          <div class="quiz-card-prompt${mode === 'tema' ? ' is-quote' : ''}">${esc(frontText)}</div>
+        </div>
+        ${answerHtml}
+      </div>
+      <div class="quiz-actions">
+        ${quiz.flipped
+          ? `<button type="button" class="btn quiz-btn-know" data-quiz-action="know">Umím ✓ (1)</button>
+             <button type="button" class="btn" data-quiz-action="again">Zopakovat ↻ (2)</button>
+             <button type="button" class="btn" data-quiz-open-detail="${esc(id)}">Celý rozbor</button>`
+          : `<button type="button" class="btn" data-quiz-action="flip">Otočit kartu (Mezerník)</button>`}
+      </div>`;
+  }
+
+  function quizMark(knew) {
+    if (!quiz.flipped || quiz.index >= quiz.deck.length) return;
+    if (knew) quiz.known++;
+    else quiz.retryIds.push(quiz.deck[quiz.index]);
+    quiz.index++;
+    quiz.flipped = false;
+    renderQuiz();
+  }
+
+  function openQuizModal() {
+    if (!myList.length && els.quizSource.value === 'mylist') {
+      els.quizSource.value = 'all';
+    } else if (myList.length && els.quizSource.value === 'all' && !quiz.deck.length) {
+      els.quizSource.value = 'mylist';
+    }
+    startQuiz();
+    openDialog(els.quizModal);
+  }
+
+  /* --- Časová osa -------------------------------------------------------- */
+
+  function renderTimeline() {
+    els.timelineBody.innerHTML = DATA.map((r) => {
+      const items = r.kapitoly.filter((k) => k.id !== 'r1-teorie').map((kap) => {
+        const svet = [];
+        const cesk = [];
+        kap.skupiny.forEach((sk) => {
+          const names = (sk.autori || []).slice(0, 6).map((a) => a.jmeno);
+          if (!names.length) return;
+          if (sk.oblast === 'svetova') svet.push(...names);
+          else if (sk.oblast === 'ceska') cesk.push(...names);
+        });
+        const both = svet.length && cesk.length;
+        return `
+          <article class="tl-item">
+            <div class="tl-head">
+              <button type="button" class="tl-link" data-tl-jump="${esc(kap.id)}">${esc(kap.nazev)}</button>
+              <span class="badge">${esc(kap.obdobi)}</span>
+            </div>
+            <div class="tl-cols${both ? '' : ' tl-col-single'}">
+              ${svet.length ? `<div class="tl-col"><div class="tl-col-title">Světová literatura</div><p>${esc(svet.slice(0, 8).join(', '))}${svet.length > 8 ? '…' : ''}</p></div>` : ''}
+              ${cesk.length ? `<div class="tl-col"><div class="tl-col-title">Česká literatura</div><p>${esc(cesk.slice(0, 8).join(', '))}${cesk.length > 8 ? '…' : ''}</p></div>` : ''}
+            </div>
+          </article>`;
+      }).join('');
+      return `<div class="tl-year-heading">${r.rocnik}. ročník – ${esc(r.nazev)}</div>${items}`;
+    }).join('');
+  }
+
+  function openTimelineModal() {
+    if (!els.timelineBody.innerHTML) renderTimeline();
+    openDialog(els.timelineModal);
+  }
+
+  /* --- Pomocné otevírání a zavírání dialogů ------------------------------ */
+
+  function openDialog(dlg) {
+    if (typeof dlg.showModal === 'function') dlg.showModal();
+    else dlg.setAttribute('open', '');
+    dlg.scrollTop = 0;
     els.root.classList.add('modal-open');
   }
 
-  function closeListModal() {
-    if (typeof els.listModal.close === 'function') els.listModal.close();
-    else {
-      els.listModal.removeAttribute('open');
-      if (!els.modal.open) els.root.classList.remove('modal-open');
-    }
+  function closeDialog(dlg) {
+    if (typeof dlg.close === 'function') dlg.close();
+    else dlg.removeAttribute('open');
+    const anyOpen = [els.modal, els.listModal, els.quizModal, els.timelineModal].some((d) => d && d.open);
+    if (!anyOpen) els.root.classList.remove('modal-open');
+  }
+
+  function openListModal() {
+    renderListModal();
+    openDialog(els.listModal);
   }
 
   /* --- Aktivní kapitola (IntersectionObserver) --------------------------- */
@@ -861,14 +1249,22 @@
     setActive(id);
   }
 
-  /* --- Motiv ------------------------------------------------------------- */
+  /* --- Motiv a režim zobrazení ------------------------------------------- */
 
   function applyTheme(theme) {
-    const dark = theme !== 'light';
-    els.root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    els.themeToggle.textContent = dark ? 'Světlý režim' : 'Tmavý režim';
-    els.themeToggle.setAttribute('aria-label', dark ? 'Přepnout na světlý režim' : 'Přepnout na tmavý režim');
-    if (els.themeMeta) els.themeMeta.setAttribute('content', dark ? '#111315' : '#f8f9fa');
+    const t = THEMES.includes(theme) ? theme : 'dark';
+    els.root.setAttribute('data-theme', t);
+    els.themeToggle.textContent = THEME_LABELS[t];
+    els.themeToggle.setAttribute('aria-label', `Barevný motiv: ${THEME_LABELS[t]} (kliknutím přepnete)`);
+    if (els.themeMeta) els.themeMeta.setAttribute('content', THEME_COLORS[t]);
+  }
+
+  function applyView(view) {
+    const v = VIEWS.includes(view) ? view : 'default';
+    if (v === 'default') els.root.removeAttribute('data-view');
+    else els.root.setAttribute('data-view', v);
+    els.viewToggle.textContent = VIEW_LABELS[v];
+    els.viewToggle.setAttribute('aria-label', `Režim zobrazení: ${VIEW_LABELS[v]} (kliknutím přepnete)`);
   }
 
   /* --- Mobilní menu ------------------------------------------------------ */
@@ -922,6 +1318,9 @@
     els.modalBody.innerHTML = `<dl class="rozbor">${rows.map(([t, v]) =>
       `<div class="rozbor-row"><dt>${esc(t)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
 
+    els.modalNoteInput.value = notes[id] || '';
+    els.noteSaved.textContent = '';
+
     updateModalListButton(id);
     els.modalListToggle.classList.remove('is-limit-error');
     if (els.modalLimitMsg) {
@@ -929,19 +1328,12 @@
       els.modalLimitMsg.textContent = '';
     }
 
-    if (typeof els.modal.showModal === 'function') els.modal.showModal();
-    else els.modal.setAttribute('open', '');
-    els.modal.scrollTop = 0;
-    els.root.classList.add('modal-open');
+    openDialog(els.modal);
   }
 
   function closeDetail() {
     currentModalId = null;
-    if (typeof els.modal.close === 'function') els.modal.close();
-    else {
-      els.modal.removeAttribute('open');
-      if (!els.listModal.open) els.root.classList.remove('modal-open');
-    }
+    closeDialog(els.modal);
   }
 
   /* --- Události ---------------------------------------------------------- */
@@ -970,9 +1362,12 @@
     state.query = '';
     state.tokens = [];
     state.maturitaOnly = false;
+    state.undoneOnly = false;
     els.maturitaFilter.setAttribute('aria-pressed', 'false');
+    els.undoneFilter.setAttribute('aria-pressed', 'false');
     setFilter('rocnik', 'vse');
     setFilter('oblast', 'vse');
+    setFilter('forma', 'vse');
     render();
   }
 
@@ -994,8 +1389,22 @@
         render();
         return;
       }
+      if (pill === els.undoneFilter) {
+        state.undoneOnly = !state.undoneOnly;
+        els.undoneFilter.setAttribute('aria-pressed', String(state.undoneOnly));
+        render();
+        return;
+      }
       if (pill === els.openListBtn) {
         openListModal();
+        return;
+      }
+      if (pill === els.openQuizBtn) {
+        openQuizModal();
+        return;
+      }
+      if (pill === els.openTimelineBtn) {
+        openTimelineModal();
         return;
       }
       const group = pill.closest('.pill-group[data-filter]');
@@ -1014,6 +1423,17 @@
     });
 
     els.chapters.addEventListener('click', (e) => {
+      const grpToggle = e.target.closest('.group-toggle[data-group-key]');
+      if (grpToggle) {
+        const key = grpToggle.dataset.groupKey;
+        const expanded = grpToggle.getAttribute('aria-expanded') === 'true';
+        grpToggle.setAttribute('aria-expanded', String(!expanded));
+        if (expanded) collapsedGroups.add(key);
+        else collapsedGroups.delete(key);
+        const body = grpToggle.closest('.group').querySelector('.group-body');
+        if (body) body.hidden = expanded;
+        return;
+      }
       const toggleBtn = e.target.closest('.work-add[data-toggle-list]');
       if (toggleBtn) {
         toggleInMyList(toggleBtn.dataset.toggleList, toggleBtn);
@@ -1042,29 +1462,63 @@
     });
 
     els.themeToggle.addEventListener('click', () => {
-      const next = els.root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      const cur = els.root.getAttribute('data-theme') || 'dark';
+      const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
       applyTheme(next);
       storage.set(KEY_THEME, next);
+    });
+
+    els.viewToggle.addEventListener('click', () => {
+      const cur = els.root.getAttribute('data-view') || 'default';
+      const next = VIEWS[(VIEWS.indexOf(cur) + 1) % VIEWS.length];
+      applyView(next);
+      storage.set(KEY_VIEW, next);
     });
 
     els.menuToggle.addEventListener('click', () => setMenu(!els.sidebar.classList.contains('is-open')));
     els.menuClose.addEventListener('click', () => setMenu(false));
     els.backdrop.addEventListener('click', () => setMenu(false));
 
+    // Detail modal
     els.modalClose.addEventListener('click', closeDetail);
     els.modal.addEventListener('click', (e) => { if (e.target === els.modal) closeDetail(); });
     els.modal.addEventListener('close', () => {
       currentModalId = null;
-      if (!els.listModal.open) els.root.classList.remove('modal-open');
+      const anyOpen = [els.listModal, els.quizModal, els.timelineModal].some((d) => d && d.open);
+      if (!anyOpen) els.root.classList.remove('modal-open');
     });
     els.modalListToggle.addEventListener('click', () => {
       if (currentModalId) toggleInMyList(currentModalId, els.modalListToggle);
     });
 
-    els.listModalClose.addEventListener('click', closeListModal);
-    els.listModal.addEventListener('click', (e) => { if (e.target === els.listModal) closeListModal(); });
-    els.listModal.addEventListener('close', () => {
-      if (!els.modal.open) els.root.classList.remove('modal-open');
+    let noteTimer = null;
+    els.modalNoteInput.addEventListener('input', () => {
+      if (!currentModalId) return;
+      const id = currentModalId;
+      const val = els.modalNoteInput.value;
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => {
+        const had = Boolean(notes[id] && notes[id].trim());
+        const has = Boolean(val.trim());
+        if (has) notes[id] = val;
+        else delete notes[id];
+        saveNotes();
+        els.noteSaved.textContent = has ? 'Uloženo' : 'Poznámka smazána';
+        if (had !== has) render();
+      }, 220);
+    });
+
+    // List modal
+    els.listModalClose.addEventListener('click', () => closeDialog(els.listModal));
+    els.listModal.addEventListener('click', (e) => { if (e.target === els.listModal) closeDialog(els.listModal); });
+    els.listModal.addEventListener('close', () => closeDialog(els.listModal));
+
+    els.studentName.addEventListener('input', saveStudent);
+    els.studentClass.addEventListener('input', saveStudent);
+
+    els.listModal.addEventListener('click', (e) => {
+      const preset = e.target.closest('[data-preset]');
+      if (preset) applyPreset(preset.dataset.preset);
     });
 
     els.selectedWorks.addEventListener('click', (e) => {
@@ -1076,12 +1530,13 @@
       const openLink = e.target.closest('[data-open-from-list]');
       if (openLink) {
         const id = openLink.dataset.openFromList;
-        closeListModal();
+        closeDialog(els.listModal);
         openDetail(id);
       }
     });
 
-    els.listCopyBtn.addEventListener('click', copyListToClipboard);
+    els.listCopyBtn.addEventListener('click', () => copyToClipboard(buildPlainTextList(), 'Seznam zkopírován do schránky.'));
+    els.listShareBtn.addEventListener('click', shareListUrl);
     els.listPrintBtn.addEventListener('click', printMyList);
     els.listClearBtn.addEventListener('click', () => {
       if (!myList.length) return;
@@ -1093,10 +1548,76 @@
       renderListModal();
     });
 
+    // Quiz modal
+    els.quizModalClose.addEventListener('click', () => closeDialog(els.quizModal));
+    els.quizModal.addEventListener('click', (e) => { if (e.target === els.quizModal) closeDialog(els.quizModal); });
+    els.quizModal.addEventListener('close', () => closeDialog(els.quizModal));
+    els.quizSource.addEventListener('change', () => startQuiz());
+    els.quizMode.addEventListener('change', () => { quiz.flipped = false; renderQuiz(); });
+    els.quizRestartBtn.addEventListener('click', () => startQuiz());
+
+    els.quizStage.addEventListener('click', (e) => {
+      const detailBtn = e.target.closest('[data-quiz-open-detail]');
+      if (detailBtn) {
+        const id = detailBtn.dataset.quizOpenDetail;
+        closeDialog(els.quizModal);
+        openDetail(id);
+        return;
+      }
+      const act = e.target.closest('[data-quiz-action]');
+      if (!act) return;
+      const a = act.dataset.quizAction;
+      if (a === 'flip') {
+        quiz.flipped = !quiz.flipped;
+        renderQuiz();
+      } else if (a === 'know') {
+        quizMark(true);
+      } else if (a === 'again') {
+        quizMark(false);
+      } else if (a === 'retry-missed') {
+        startQuiz(quiz.retryIds.slice());
+      } else if (a === 'restart') {
+        startQuiz();
+      }
+    });
+
+    // Timeline modal
+    els.timelineModalClose.addEventListener('click', () => closeDialog(els.timelineModal));
+    els.timelineModal.addEventListener('click', (e) => { if (e.target === els.timelineModal) closeDialog(els.timelineModal); });
+    els.timelineModal.addEventListener('close', () => closeDialog(els.timelineModal));
+    els.timelineBody.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-tl-jump]');
+      if (!btn) return;
+      const id = btn.dataset.tlJump;
+      closeDialog(els.timelineModal);
+      if (!document.getElementById(id)) resetAll();
+      requestAnimationFrame(() => scrollToChapter(id, true));
+    });
+
+    // Klávesové zkratky
     document.addEventListener('keydown', (e) => {
       const t = e.target;
       const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
-      const anyModalOpen = els.modal.open || els.listModal.open;
+      const anyModalOpen = [els.modal, els.listModal, els.quizModal, els.timelineModal].some((d) => d && d.open);
+
+      if (els.quizModal.open && !typing) {
+        if (e.code === 'Space' && quiz.index < quiz.deck.length) {
+          e.preventDefault();
+          quiz.flipped = !quiz.flipped;
+          renderQuiz();
+          return;
+        }
+        if (quiz.flipped && e.key === '1') {
+          e.preventDefault();
+          quizMark(true);
+          return;
+        }
+        if (quiz.flipped && e.key === '2') {
+          e.preventDefault();
+          quizMark(false);
+          return;
+        }
+      }
 
       if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey) && !e.altKey) {
         e.preventDefault();
@@ -1109,14 +1630,6 @@
         return;
       }
       if (e.key === 'Escape') {
-        if (els.modal.open) {
-          if (!els.modal.showModal) closeDetail();
-          return;
-        }
-        if (els.listModal.open) {
-          if (!els.listModal.showModal) closeListModal();
-          return;
-        }
         if (els.sidebar.classList.contains('is-open')) {
           setMenu(false);
         } else if (t === els.search && els.search.value) {
@@ -1139,7 +1652,8 @@
   /* --- Start ------------------------------------------------------------- */
 
   function init() {
-    applyTheme(storage.get(KEY_THEME) === 'light' ? 'light' : 'dark');
+    applyTheme(storage.get(KEY_THEME) || 'dark');
+    applyView(storage.get(KEY_VIEW) || 'default');
     if (!DATA.length) {
       els.chapters.innerHTML = '<p class="empty-state">Data učiva se nepodařilo načíst (soubor data.js).</p>';
       return;
@@ -1147,11 +1661,14 @@
     prepareData();
     done = loadDone();
     myList = loadMyList();
+    notes = loadNotes();
+    loadStudent();
     renderNav();
     render();
     updateProgress();
     updateListCounters();
     bindEvents();
+    importListFromUrl();
 
     const hash = decodeURIComponent(location.hash.slice(1));
     if (hash && document.getElementById(hash)) {
