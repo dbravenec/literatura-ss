@@ -123,6 +123,7 @@
     modalClose: $('modal-close'),
     modalListToggle: $('modal-list-toggle'),
     modalLimitMsg: $('modal-limit-msg'),
+    backToTop: $('back-to-top'),
     toast: $('toast'),
     listModal: $('list-modal'),
     listModalCount: $('list-modal-count'),
@@ -1712,6 +1713,17 @@
         }
       }
     });
+
+    if (els.backToTop) {
+      const updateBackToTop = () => {
+        els.backToTop.hidden = window.scrollY < 420;
+      };
+      window.addEventListener('scroll', updateBackToTop, { passive: true });
+      updateBackToTop();
+      els.backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      });
+    }
 
     let resizeTimer = null;
     window.addEventListener('resize', () => {

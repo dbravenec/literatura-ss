@@ -1293,6 +1293,28 @@ mark {
   font-weight: 500;
 }
 
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 35;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.back-to-top:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
 .toast {
   position: fixed;
   right: 20px;
@@ -1310,6 +1332,10 @@ mark {
 }
 
 @media (max-width: 899px) {
+  .back-to-top {
+    right: 14px;
+    bottom: 14px;
+  }
   .toast {
     left: 16px;
     right: 16px;
@@ -1973,6 +1999,7 @@ mark {
   .done-toggle,
   .work-add,
   .backdrop,
+  .back-to-top,
   .toast {
     display: none !important;
   }
