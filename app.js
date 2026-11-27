@@ -537,8 +537,7 @@
   let toastTimer = null;
   let modalLimitTimer = null;
 
-  function showLimitWarning(btn) {
-    const msg = 'Už máte vybrané maximum (20 / 20 knih). Nejdřív nějakou knihu ze seznamu odeberte.';
+  function showLimitWarning(btn, msg) {
     if (btn) {
       btn.classList.add('is-limit-error');
       clearTimeout(btn._errTimer);
@@ -563,12 +562,44 @@
     }
   }
 
+  function checkAddLimit(id) {
+    if (myList.length >= 20) {
+      return 'Už máte vybrané maximum (20 / 20 knih). Nejdřív nějakou knihu ze seznamu odeberte.';
+    }
+    const target = details.get(id);
+    if (!target) return null;
+
+    const targetAuthor = target.autor.jmeno;
+    const byAuthor = new Map();
+    myList.forEach((existingId) => {
+      const info = details.get(existingId);
+      if (!info) return;
+      byAuthor.set(info.autor.jmeno, (byAuthor.get(info.autor.jmeno) || 0) + 1);
+    });
+
+    const currentAuthorCount = byAuthor.get(targetAuthor) || 0;
+    if (currentAuthorCount >= 2) {
+      return `Od jednoho autora můžete vybrat maximálně 2 díla (${targetAuthor}: 2 / 2).`;
+    }
+
+    if (currentAuthorCount === 1) {
+      let authorsWithTwo = 0;
+      byAuthor.forEach((cnt) => { if (cnt >= 2) authorsWithTwo++; });
+      if (authorsWithTwo >= 3) {
+        return 'Nejvýše 3 autoři mohou mít v seznamu po 2 dílech (limit 3 / 3 je naplněn).';
+      }
+    }
+
+    return null;
+  }
+
   function toggleInMyList(id, triggerBtn) {
     if (!details.has(id)) return;
     const idx = myList.indexOf(id);
     if (idx === -1) {
-      if (myList.length >= 20) {
-        showLimitWarning(triggerBtn);
+      const limitErr = checkAddLimit(id);
+      if (limitErr) {
+        showLimitWarning(triggerBtn, limitErr);
         return;
       }
       myList.push(id);
