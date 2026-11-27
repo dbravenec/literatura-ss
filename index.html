@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Literatura SŠ – Přehled učiva</title>
-  <meta name="description" content="Přehledný studijní průvodce středoškolskou literaturou od 1. do 4. ročníku SŠ – literární období, směry, autoři, díla a maturitní rozbory.">
+  <meta name="description" content="Přehledný studijní průvodce středoškolskou literaturou od 1. do 4. ročníku SŠ – osnova Didaktis a maturitní seznam SPŠ a VOŠ Brno, Sokolská 2026/2027.">
   <meta name="theme-color" content="#111315">
   <script>
     (function () {
@@ -53,8 +53,8 @@
       <div class="content-inner">
         <section class="intro" aria-labelledby="intro-title">
           <h1 id="intro-title">Přehled učiva literatury pro 1.–4. ročník SŠ</h1>
-          <p>Stručný studijní průvodce k maturitě: literární teorie, období a směry, autoři a jejich stěžejní díla od starověku po současnost. Osnova podle edice <em>Literatura pro 1.–4. ročník SŠ – zkrácená verze (Didaktis)</em>. Kapitoly si můžete označovat jako probrané – stav se ukládá ve vašem prohlížeči.</p>
-          <p class="legend">Díla s <button type="button" class="work-link legend-sample" tabindex="-1" aria-hidden="true"><cite>tečkovaným podtržením</cite></button> mají připravený maturitní rozbor – otevřete jej kliknutím. Vyhledávání fokusujete klávesou <kbd>/</kbd> nebo <kbd>Ctrl</kbd>+<kbd>K</kbd>.</p>
+          <p>Stručný studijní průvodce k maturitě: literární teorie, období a směry, autoři a jejich stěžejní díla od starověku po současnost. Osnova podle edice <em>Literatura pro 1.–4. ročník SŠ – zkrácená verze (Didaktis)</em>; maturitní rozbory odpovídají <em>Školnímu seznamu literárních děl 2026/2027 (SPŠ a VOŠ Brno, Sokolská, p. o.)</em>.</p>
+          <p class="legend">Díla s <button type="button" class="work-link legend-sample" tabindex="-1" aria-hidden="true"><cite>tečkovaným podtržením</cite></button> jsou v maturitním seznamu SPŠ Sokolská a obsahují maturitní rozbor. Tlačítkem <code>+ Do seznamu</code> si sestavíte vlastních 20 maturitních knih. Vyhledávání fokusujete klávesou <kbd>/</kbd> nebo <kbd>Ctrl</kbd>+<kbd>K</kbd>.</p>
         </section>
 
         <div class="filters" id="filters">
@@ -71,6 +71,10 @@
             <button type="button" class="pill" data-value="svetova" aria-pressed="false">Světová literatura</button>
             <button type="button" class="pill" data-value="teorie" aria-pressed="false">Teorie</button>
           </div>
+          <div class="pill-group maturita-bar" role="group" aria-label="Maturitní seznam SPŠ Sokolská">
+            <button type="button" class="pill pill-maturita" id="maturita-filter" aria-pressed="false">Pouze maturita SPŠ Sokolská</button>
+            <button type="button" class="pill pill-my-list" id="open-list-btn" aria-haspopup="dialog">Můj maturitní seznam (<span id="my-list-count">0</span> / 20)</button>
+          </div>
         </div>
 
         <div class="result-info" id="result-info" aria-live="polite" hidden></div>
@@ -80,7 +84,7 @@
         <p class="empty-state" id="empty-state" hidden>Hledání ani filtrům neodpovídá žádná položka. Zkuste jiný výraz nebo filtry zrušte.</p>
 
         <footer class="site-footer">
-          <p>Literatura SŠ – Přehled učiva. Osnova podle edice Literatura pro 1.–4. ročník SŠ – zkrácená verze (Didaktis).</p>
+          <p>Literatura SŠ – Přehled učiva. Osnova podle edice Literatura pro 1.–4. ročník SŠ – zkrácená verze (Didaktis). Maturitní seznam a rozbory: SPŠ a VOŠ Brno, Sokolská, p. o. (2026/2027).</p>
         </footer>
       </div>
     </main>
@@ -93,12 +97,44 @@
           <p class="modal-kicker" id="modal-kicker"></p>
           <h2 class="modal-title" id="modal-title"></h2>
           <p class="modal-genre" id="modal-genre"></p>
+          <div class="modal-maturita-meta" id="modal-maturita-meta"></div>
         </div>
         <button type="button" class="modal-close" id="modal-close" aria-label="Zavřít rozbor">&times;</button>
       </header>
       <div class="modal-body" id="modal-body"></div>
+      <footer class="modal-foot" id="modal-foot">
+        <button type="button" class="btn modal-list-btn" id="modal-list-toggle">+ Do maturitního seznamu</button>
+      </footer>
     </div>
   </dialog>
+
+  <dialog class="modal modal-wide" id="list-modal" aria-labelledby="list-modal-title">
+    <div class="modal-inner">
+      <header class="modal-head">
+        <div class="modal-heading">
+          <p class="modal-kicker">SPŠ a VOŠ Brno, Sokolská, p. o. · 2026/2027</p>
+          <h2 class="modal-title modal-title-plain" id="list-modal-title">Můj maturitní seznam (<span id="list-modal-count">0</span> / 20)</h2>
+        </div>
+        <button type="button" class="modal-close" id="list-modal-close" aria-label="Zavřít seznam">&times;</button>
+      </header>
+
+      <div class="list-actions">
+        <button type="button" class="btn" id="list-copy-btn">Zkopírovat seznam</button>
+        <button type="button" class="btn" id="list-print-btn">Vytisknout</button>
+        <button type="button" class="btn btn-danger" id="list-clear-btn">Vymazat seznam</button>
+        <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+      </div>
+
+      <section class="criteria-box" aria-label="Kontrola maturitních kritérií">
+        <h3 class="box-title">Kontrola kritérií SPŠ Sokolská 2026/2027</h3>
+        <ul class="criteria-list" id="criteria-list"></ul>
+      </section>
+
+      <div class="selected-works" id="selected-works"></div>
+    </div>
+  </dialog>
+
+  <section class="print-sheet" id="print-sheet" aria-hidden="true"></section>
 
   <script src="./data.js"></script>
   <script src="./app.js"></script>

@@ -1,13 +1,15 @@
 /* ==========================================================================
    Literatura SŠ – Přehled učiva
    Osnova podle edice Literatura pro 1.–4. ročník SŠ – zkrácená verze (Didaktis).
+   Maturitní seznam a rozbory podle Školního seznamu literárních děl 2026/2027
+   (SPŠ a VOŠ Brno, Sokolská, p. o.).
 
    Struktura:
    ročník { rocnik, nazev, kapitoly[] }
    kapitola { id, nazev, obdobi, znaky[], skupiny[] }
    skupina { nazev, oblast: "ceska" | "svetova" | "teorie", poznamka?, autori[] | pojmy[] }
    autor { jmeno, zivot, popis, dila[] }
-   dílo { nazev, zanr, poznamka?, detail? { druh, tema, dej, prostredky } }
+   dílo { nazev, zanr, poznamka?, maturita? { okruh, oblast, forma, preklad? }, detail? { druh, tema, dej, prostredky } }
    pojem { nazev, popis, priklad? }
    ========================================================================== */
 
@@ -317,13 +319,7 @@ window.LITERATURA_DATA = [
                 "dila": [
                   {
                     "nazev": "Epos o Gilgamešovi",
-                    "zanr": "hrdinský epos",
-                    "detail": {
-                      "druh": "Epika; hrdinský epos – nejstarší dochované literární dílo, zapsané klínovým písmem na 12 hliněných tabulkách (akkadská verze z knihovny krále Aššurbanipala v Ninive).",
-                      "tema": "Hledání nesmrtelnosti a smyslu lidského života; motivy přátelství (Gilgameš a Enkidu), smrti a pomíjivosti, moci a pokory, potopy světa.",
-                      "dej": "Krutý urucký král Gilgameš (ze dvou třetin bůh) se spřátelí s divochem Enkiduem, kterého stvořili bohové. Společně zabijí obra Chumbabu a nebeského býka, za což bohové nechají Enkidua zemřít. Zdrcený Gilgameš hledá nesmrtelnost u Utnapištima, jediného přeživšího potopy. Bylinu věčného mládí, kterou získá, mu však ukradne had. Gilgameš se vrací do Uruku smířen se smrtelností – trvalou hodnotou je dílo, které člověk vykoná.",
-                      "prostredky": "Volný verš, opakování celých pasáží a formulí, paralelismus, hyperboly a epiteta; vložený příběh o potopě (předobraz biblické potopy); chronologická kompozice s cestou hrdiny."
-                    }
+                    "zanr": "hrdinský epos"
                   }
                 ]
               },
@@ -333,9 +329,21 @@ window.LITERATURA_DATA = [
                 "popis": "Soubor posvátných textů judaismu a křesťanství; nejpřekládanější kniha světa a zdroj námětů pro evropské umění.",
                 "dila": [
                   {
-                    "nazev": "Starý zákon",
+                    "nazev": "Starý zákon (5 knih Mojžíšových)",
                     "zanr": "soubor hebrejských knih (mýty, kroniky, zákony, proroctví, poezie)",
-                    "poznamka": "Genesis – stvoření světa, Adam a Eva, Kain a Ábel, potopa; Exodus – Mojžíš, Desatero; Píseň písní"
+                    "poznamka": "Genesis – stvoření světa, Adam a Eva, Kain a Ábel, potopa; Exodus – Mojžíš, Desatero; Píseň písní",
+                    "maturita": {
+                      "okruh": 1,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "český ekumenický překlad"
+                    },
+                    "detail": {
+                      "druh": "Epika (s prvky lyriky a naučné literatury); pět základních knih Starého zákona (Pentateuch / Tóra: Genesis, Exodus, Leviticus, Numeri, Deuteronomium).",
+                      "tema": "Stvoření světa a člověka, prvotní hřích, smlouva Boha s vyvoleným izraelským národem, vyvedení z egyptského otroctví a předání Božího zákona (Desatera).",
+                      "dej": "Genesis líčí stvoření světa za šest dní, vyhnání Adama a Evy z ráje, bratrovraždu Kaina, potopu světa a Noemovu archu, stavbu Babylonské věže a příběhy patriarchů Abraháma, Izáka, Jákoba a Josefa. Exodus vypráví o Mojžíšovi, deseti ranách egyptských, přechodu přes Rudé moře, čtyřicetiletém putování pouští a přijetí Desatera přikázání na hoře Sinaj. Další tři knihy obsahují náboženské předpisy, dějiny putování a Mojžíšovy řeči před vstupem do země zaslíbené.",
+                      "prostredky": "Vznešený, slavnostní a obrazný styl, časté paralely a opakování, symbolika čísel (7, 40), alegorie, mravní ponaučení, archetypální příběhy a přímé promluvy Boha."
+                    }
                   },
                   {
                     "nazev": "Žalmy",
@@ -382,8 +390,14 @@ window.LITERATURA_DATA = [
                     "poznamka": "51 dní desátého roku trojské války; hněv Achilleův, souboj s Hektorem"
                   },
                   {
-                    "nazev": "Odysseia",
+                    "nazev": "Odyssea",
                     "zanr": "hrdinský epos",
+                    "maturita": {
+                      "okruh": 1,
+                      "oblast": "svetova",
+                      "forma": "poezie",
+                      "preklad": "O. Vaňorný"
+                    },
                     "detail": {
                       "druh": "Epika; hrdinský epos o 24 zpěvech psaný daktylským hexametrem.",
                       "tema": "Návrat Odyssea z trojské války na rodnou Ithaku; motivy lsti a důvtipu, věrnosti (Pénelopé), touhy po domově, odplaty a zásahů bohů do lidských osudů.",
@@ -401,7 +415,19 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Bajky",
                     "zanr": "bajka",
-                    "poznamka": "např. Liška a čáp, Želva a zajíc, Vlk a beránek"
+                    "poznamka": "např. Liška a čáp, Želva a zajíc, Vlk a beránek",
+                    "maturita": {
+                      "okruh": 1,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "J. Žáček"
+                    },
+                    "detail": {
+                      "druh": "Epika; soubor krátkých prozaických (i veršovaných) bajek s mravním ponaučením (6. stol. př. n. l.).",
+                      "tema": "Kritika lidských neřestí a vlastností – hlouposti, pýchy, lakoty, závisti, přetvářky i práva silnějšího; oslava důvtipu, píle a skromnosti.",
+                      "dej": "Krátké alegorické příběhy, v nichž zvířata jednají a mluví jako lidé (např. Liška a vrána – lichotky připraví vránu o sýr; Želva a zajíc – vytrvalost porazí namyšlenost; Vlk a beránek – silnější si vždy najde záminku; Liška a hrozny – co nemůžeme mít, to zlehčujeme). Každý příběh vrcholí jasným mravním ponaučením.",
+                      "prostredky": "Alegorie a personifikace (zvířata jako ustálené typy lidských vlastností), stručnost a jasná pointa, dialogy, satira a ironie, didaktické (výchovné) zakončení."
+                    }
                   }
                 ]
               },
@@ -440,6 +466,12 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Král Oidipus",
                     "zanr": "tragédie",
+                    "maturita": {
+                      "okruh": 1,
+                      "oblast": "svetova",
+                      "forma": "drama",
+                      "preklad": "R. Mertlík"
+                    },
                     "detail": {
                       "druh": "Drama; antická tragédie (součást thébského cyklu spolu s Antigonou a Oidipem na Kolónu).",
                       "tema": "Marný boj člověka proti osudu; motivy viny a trestu, hledání pravdy, slepoty a prozření, věštby.",
@@ -449,13 +481,7 @@ window.LITERATURA_DATA = [
                   },
                   {
                     "nazev": "Antigona",
-                    "zanr": "tragédie",
-                    "detail": {
-                      "druh": "Drama; antická tragédie.",
-                      "tema": "Střet nepsaných božských (mravních) zákonů se státní mocí; motivy rodinné povinnosti, svědomí, pýchy vládce a odvahy jednotlivce.",
-                      "dej": "Po bratrovražedném souboji Eteokla a Polyneika zakáže nový thébský vládce Kreón pohřbít Polyneika jako zrádce. Antigona zákaz poruší a bratra symbolicky pohřbí. Kreón ji dá zaživa zazdít do skalní hrobky, kde se oběsí. Její snoubenec Haimón, Kreónův syn, se nad jejím tělem probodne a sebevraždu spáchá i Kreónova žena Eurydika. Kreón pozdě pochopí svou vinu.",
-                      "prostredky": "Dialogy založené na protikladu postav (Antigona × Kreón, Antigona × Isména), chór, posel líčící události mimo scénu, dodržení tří jednot, vznešený styl, katarze."
-                    }
+                    "zanr": "tragédie"
                   },
                   {
                     "nazev": "Élektra",
@@ -469,9 +495,21 @@ window.LITERATURA_DATA = [
                 "popis": "Nejmladší z velké trojice tragédů; zaměřil se na psychologii postav, zejména silných ženských hrdinek.",
                 "dila": [
                   {
-                    "nazev": "Médeia",
+                    "nazev": "Médea",
                     "zanr": "tragédie",
-                    "poznamka": "pomsta opuštěné ženy, která zabije vlastní děti"
+                    "poznamka": "pomsta opuštěné ženy, která zabije vlastní děti",
+                    "maturita": {
+                      "okruh": 1,
+                      "oblast": "svetova",
+                      "forma": "drama",
+                      "preklad": "R. Mertlík"
+                    },
+                    "detail": {
+                      "druh": "Drama; antická řecká tragédie (431 př. n. l.).",
+                      "tema": "Zrazená láska, žárlivost a krutá pomsta silné, hrdé ženy; střet vášně s rozumem a postavení cizinky v řecké společnosti.",
+                      "dej": "Kolchidská princezna a kouzelnice Médea pomohla Iásonovi získat zlaté rouno a odešla s ním do Korintu. Iáson ji však opustí, aby si z vypočítavosti vzal dceru korintského krále Kreonta. Král vyžene Médeu i s dětmi. Médea předstírá smíření a pošle nevěstě otrávené roucho a čelenku, které zabijí ji i Kreonta. Aby Iásonovi zasadila nejhlubší ránu, zabije vlastní dva syny a odletí na voze taženém draky.",
+                      "prostredky": "Dodržení jednoty místa, času a děje, hluboká psychologická kresba titulní hrdinky, dramatické monology a vnitřní boj matky, chór korintských žen komentující děj, vznešený veršovaný jazyk."
+                    }
                   },
                   {
                     "nazev": "Trójanky",
@@ -775,6 +813,28 @@ window.LITERATURA_DATA = [
                     "poznamka": "od praotce Čecha po rok 1125"
                   }
                 ]
+              },
+              {
+                "jmeno": "Karel IV.",
+                "zivot": "1316–1378",
+                "popis": "Český král a římský císař, zakladatel pražské univerzity (1348) a mecenáš umění; autor prvního středověkého panovnického vlastního životopisu.",
+                "dila": [
+                  {
+                    "nazev": "Vita Caroli (Život Karlův)",
+                    "zanr": "vlastní životopis (latinsky)",
+                    "maturita": {
+                      "okruh": 1,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; středověký vlastní životopis (autobiografie), původně psaný latinsky (polovina 14. stol.), brzy přeložený do staročeštiny.",
+                      "tema": "Výchova, politické zrání a mravní zásady ideálního křesťanského panovníka; vděčnost Bohu a poučení pro následníky trůnu.",
+                      "dej": "Karel IV. v prvních 14 kapitolách sám popisuje své dětství na francouzském dvoře, pobyty v Itálii (včetně zázračného snu v Terenzu), návrat do zpustošených Čech a první státnické kroky po boku otce Jana Lucemburského. Závěrečné kapitoly (15.–20.) dopsal jiný autor ve 3. osobě až po Karlovu zvolení římským králem roku 1346.",
+                      "prostredky": "Přechod z ich-formy do er-formy v závěru, mravoučné a biblické vsuvky (výklady evangelií), věcný kronikářský styl, kontrast světské politiky a hluboké středověké zbožnosti."
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -826,7 +886,18 @@ window.LITERATURA_DATA = [
                 "dila": [
                   {
                     "nazev": "Mastičkář",
-                    "zanr": "fraška (duchovní drama s komickými prvky)"
+                    "zanr": "fraška (duchovní drama s komickými prvky)",
+                    "maturita": {
+                      "okruh": 1,
+                      "oblast": "ceska",
+                      "forma": "drama"
+                    },
+                    "detail": {
+                      "druh": "Drama; zlomek nejstaršího českého dramatu (polovina 14. stol.) – světská fraška vložená do latinské velikonoční hry.",
+                      "tema": "Satirický obraz středověkého tržiště, lidského šarlatánství, chvástavosti a každodenního života obyčejných lidí.",
+                      "dej": "Tři Marie přicházejí na trh koupit vonné masti k balzamování Kristova těla. Dostanou se ke krámu podvodného mastičkáře Severína a jeho přidrzlých pacholků Rubína a Pustrpalka, kteří vychvalují nesmyslné a nechutné lektvary, handrkují se a zesměšňují zákazníky. Závěr scény se vrací k vážnému náboženskému ději.",
+                      "prostredky": "Staročeský osmislabičný verš se sdruženým rýmem, drsný lidový humor, vulgarismy, slovní hříčky, živé dialogy, kontrast posvátného biblického rámce a profánní tržištní frašky."
+                    }
                   }
                 ]
               },
@@ -837,7 +908,18 @@ window.LITERATURA_DATA = [
                 "dila": [
                   {
                     "nazev": "Podkoní a žák",
-                    "zanr": "satirická skladba (spor, disputace)"
+                    "zanr": "satirická skladba (spor, disputace)",
+                    "maturita": {
+                      "okruh": 1,
+                      "oblast": "ceska",
+                      "forma": "poezie"
+                    },
+                    "detail": {
+                      "druh": "Lyrika a epika; staročeská satirická veršovaná skladba – žánr sporu (disputace), konec 14. století.",
+                      "tema": "Stavovská satira na chudobu a těžký úděl dvou společenských vrstev – šlechtického podkoního a chudého studenta (žáka).",
+                      "dej": "Vypravěč v hospodě vyslechne hádku mezi podkoním a žákem o to, čí povolání je lepší a vznešenější. Oba se nejdříve chlubí a vzájemně si posmívají, ale postupně odhalují jen vlastní bídu, hlad, bití a ponižování – podkoní spí u koní a snáší vrtochy pána, žák žebrá o jídlo a mrzne ve škole. Spor se vyhrotí ve rvačku a končí nerozhodně.",
+                      "prostredky": "Osmislabičný sylabický verš se sdruženým rýmem, dialogická stavba, drsný humor, ironie, satira, hovorová a expresivní staročeština, realistické detaily středověkého života."
+                    }
                   }
                 ]
               },
@@ -939,13 +1021,7 @@ window.LITERATURA_DATA = [
                 "dila": [
                   {
                     "nazev": "Božská komedie",
-                    "zanr": "alegorická epická skladba",
-                    "detail": {
-                      "druh": "Epika; alegorická veršovaná skladba (epos) o třech částech – Peklo, Očistec, Ráj – psaná terzínami.",
-                      "tema": "Duchovní pouť člověka od hříchu ke spáse; motivy viny a trestu, lásky (Beatrice), víry, kritiky soudobé společnosti a církve.",
-                      "dej": "Básník se ve 35 letech ztratí v temném lese hříchu. Provází ho římský básník Vergilius nejprve devíti kruhy Pekla, kde potkává hříšníky trestané podle jejich provinění, a poté horou Očistce. Rájem ho již vede jeho zemřelá láska Beatrice až k pohledu na Boha. Dílo je souhrnem středověkého vědění, ale s renesančním zájmem o lidské osudy.",
-                      "prostredky": "Přísná kompozice založená na symbolice čísla 3 (3 části, 33 zpěvů v každé části + úvodní = 100, terzíny – trojverší), alegorie, symboly, ich-forma, množství historických i současných postav, psáno italsky místo latiny."
-                    }
+                    "zanr": "alegorická epická skladba"
                   },
                   {
                     "nazev": "Nový život",
@@ -973,13 +1049,7 @@ window.LITERATURA_DATA = [
                 "dila": [
                   {
                     "nazev": "Dekameron",
-                    "zanr": "soubor novel s rámcovou kompozicí",
-                    "detail": {
-                      "druh": "Epika; próza – soubor 100 novel spojených rámcovým příběhem.",
-                      "tema": "Oslava pozemského života, lásky, důvtipu a lidské přirozenosti; kritika pokrytectví duchovních a měšťanských předsudků.",
-                      "dej": "V roce 1348 uprchne před morovou epidemií z Florencie deset mladých lidí (sedm žen a tři muži) na venkovské sídlo. Aby si krátili čas, vypráví každý z nich po deset dní jeden příběh denně – vznikne tak sto novel s milostnými, humornými, erotickými i tragickými náměty. Hrdiny jsou chytří měšťané, nevěrné manželky, hloupí mniši či šlechetní milenci.",
-                      "prostredky": "Rámcová kompozice (příběhy v příběhu), novela s pointou a nečekaným obratem, živý hovorový jazyk, humor, ironie a satira, realistické zobrazení postav všech vrstev."
-                    }
+                    "zanr": "soubor novel s rámcovou kompozicí"
                   }
                 ]
               },
@@ -1003,6 +1073,12 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Důmyslný rytíř Don Quijote de la Mancha",
                     "zanr": "román (parodie na rytířské romány)",
+                    "maturita": {
+                      "okruh": 1,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "V. Černý"
+                    },
                     "detail": {
                       "druh": "Epika; román – parodie na rytířské romány, považovaný za první moderní román.",
                       "tema": "Střet ideálu a skutečnosti; motivy snu a iluze, cti, šílenství a moudrosti, přátelství pána a sluhy.",
@@ -1020,6 +1096,12 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Romeo a Julie",
                     "zanr": "tragédie",
+                    "maturita": {
+                      "okruh": 1,
+                      "oblast": "svetova",
+                      "forma": "drama",
+                      "preklad": "E. A. Saudek"
+                    },
                     "detail": {
                       "druh": "Drama; tragédie o pěti dějstvích (psána převážně blankversem, s prozaickými pasážemi).",
                       "tema": "Osudová láska mladých lidí zmařená nenávistí jejich rodů; motivy lásky a smrti, nenávisti, osudu a náhody.",
@@ -1030,6 +1112,12 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Hamlet",
                     "zanr": "tragédie",
+                    "maturita": {
+                      "okruh": 1,
+                      "oblast": "svetova",
+                      "forma": "drama",
+                      "preklad": "E. A. Saudek"
+                    },
                     "detail": {
                       "druh": "Drama; tragédie o pěti dějstvích.",
                       "tema": "Pomsta za vraždu otce a mravní dilema jednání; motivy zrady, pochybností, šílenství (skutečného i předstíraného), smrti a smyslu bytí.",
@@ -1054,7 +1142,19 @@ window.LITERATURA_DATA = [
                   },
                   {
                     "nazev": "Zkrocení zlé ženy",
-                    "zanr": "komedie"
+                    "zanr": "komedie",
+                    "maturita": {
+                      "okruh": 1,
+                      "oblast": "svetova",
+                      "forma": "drama",
+                      "preklad": "M. Hilský"
+                    },
+                    "detail": {
+                      "druh": "Drama; renesanční komedie o předehře a pěti dějstvích (kolem 1594).",
+                      "tema": "Vztah muže a ženy, boj o nadvládu v manželství, přetvářka a pravá láska, sňatky z rozumu versus vášeň.",
+                      "dej": "Padovský kupec Baptista odmítá provdat mladší, mírnou dceru Bianku dříve, než se vdá její starší, popudlivá a ostrá sestra Kateřina. O Kateřinu se uchází sebevědomý veronský šlechtic Petruccio, který ji po svatbě „krotí“ tím, že jedná ještě svéhlavěji než ona – odpírá jí jídlo, spánek i nové šaty, vše pod záminkou péče o ni. Nakonec Kateřina přijme jeho hru a na hostině se ukáže jako nejposlušnější ze všech novomanželek.",
+                      "prostredky": "Rámcová kompozice (předehra s opilým kotlářem Christopherem Slyem – divadlo na divadle), blankvers střídaný prózou, jiskřivé slovní přestřelky, slovní hříčky, situační komika a převleky."
+                    }
                   },
                   {
                     "nazev": "Sen noci svatojánské",
@@ -1248,6 +1348,11 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Labyrint světa a ráj srdce",
                     "zanr": "alegorický filozofický román",
+                    "maturita": {
+                      "okruh": 1,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
                     "detail": {
                       "druh": "Epika; alegorická próza (filozoficko-náboženský román), napsáno 1623, vydáno 1631.",
                       "tema": "Hledání smyslu života a pravých hodnot; marnost a zmatek světa oproti vnitřnímu míru ve víře; kritika společnosti.",
@@ -1390,6 +1495,12 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Lakomec",
                     "zanr": "komedie",
+                    "maturita": {
+                      "okruh": 1,
+                      "oblast": "svetova",
+                      "forma": "drama",
+                      "preklad": "E. A. Saudek"
+                    },
                     "detail": {
                       "druh": "Drama; klasicistní komedie (komedie charakterů) o pěti dějstvích, psaná prózou (1668).",
                       "tema": "Zesměšnění chamtivosti a lakoty, která ničí rodinné vztahy; motivy peněz, lásky, generačního konfliktu a lsti.",
@@ -1455,7 +1566,19 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Robinson Crusoe",
                     "zanr": "dobrodružný román",
-                    "poznamka": "28 let na pustém ostrově, sluha Pátek; oslava lidské práce a rozumu"
+                    "poznamka": "28 let na pustém ostrově, sluha Pátek; oslava lidské práce a rozumu",
+                    "maturita": {
+                      "okruh": 1,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "J. V. Pleva"
+                    },
+                    "detail": {
+                      "druh": "Epika; osvícenský dobrodružný román (1719) s prvky deníku.",
+                      "tema": "Oslava lidského rozumu, pracovitosti, vytrvalosti a vynalézavosti; soužití člověka s přírodou, samota, víra a přátelství (vztah Robinsona a Pátka).",
+                      "dej": "Mladý Angličan Robinson Crusoe proti vůli rodičů uteče na moře. Po bouři ztroskotá a jako jediný se zachrání na pustém ostrově. Z vraku lodi zachrání nářadí, zbraně a zásoby, postaví si obydlí, začne pěstovat obilí a chovat kozy. Po letech zachrání domorodce před lidojedy, pojmenuje ho Pátek a naučí ho anglicky. Po 28 letech na ostrově pomůže kapitánovi anglické lodi potlačit vzpouru posádky a vrátí se domů do Anglie.",
+                      "prostredky": "Ich-forma, chronologická kompozice s vloženými deníkovými záznamy, detailní realistický popis každodenní práce a výroby předmětů, osvícenská víra v pokrok a rozum."
+                    }
                   }
                 ]
               },
@@ -1467,7 +1590,19 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Gulliverovy cesty",
                     "zanr": "satirický fantastický román",
-                    "poznamka": "cesty do Liliputu, Brobdingnagu, Laputy a země Hvajninů"
+                    "poznamka": "cesty do Liliputu, Brobdingnagu, Laputy a země Hvajninů",
+                    "maturita": {
+                      "okruh": 1,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "A. Skoumal"
+                    },
+                    "detail": {
+                      "druh": "Epika; osvícenský satirický a utopický cestopisný román (1726).",
+                      "tema": "Ostrá satira na anglickou společnost, politiku, vědu, války i lidskou povahu; relativita velikosti a lidské pýchy.",
+                      "dej": "Lodní lékař Lemuel Gulliver podnikne čtyři fantastické výpravy: 1. do Liliputu (země trpaslíků – parodie malicherných politických a náboženských sporů o to, z kterého konce rozbíjet vejce), 2. do Brobdingnagu (země obrů – z jejich perspektivy vypadají evropské války odpudivě), 3. na létající ostrov Laputa (výsměch odtržené vědě) a 4. do země ušlechtilých koní Hvajninů, kterým slouží zdivočelí lidé Jahuové. Gulliver po návratu cítí k lidstvu odpor.",
+                      "prostredky": "Ich-forma, věcný cestopisný styl vytvářející iluzi pravdivosti, alegorie, hyperbola, ironie, parodie dobových cestopisů a politických poměrů, čtyři samostatné díly."
+                    }
                   }
                 ]
               },
@@ -1511,7 +1646,19 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Sluha dvou pánů",
                     "zanr": "komedie",
-                    "poznamka": "sluha Truffaldino slouží současně dvěma pánům"
+                    "poznamka": "sluha Truffaldino slouží současně dvěma pánům",
+                    "maturita": {
+                      "okruh": 1,
+                      "oblast": "svetova",
+                      "forma": "drama",
+                      "preklad": "E. Bezděková"
+                    },
+                    "detail": {
+                      "druh": "Drama; klasicistní komedie o třech dějstvích (1745), reforma italské commedie dell'arte.",
+                      "tema": "Důvtip prostého člověka, touha po lásce a penězích, komické zmatky a záměny v benátské měšťanské společnosti.",
+                      "dej": "Vychytralý a věčně hladový sluha Truffaldino se v Benátkách nechá najmout ke dvěma pánům najednou, aby měl dvojí plat i jídlo – k Beatrici (přestrojené za jejího zabitého bratra Federiga) a k jejímu milému Florindovi, kteří se navzájem hledají. Truffaldino plete dopisy, zavazadla i obědy, ale vždy se z průšvihu dokáže vtipně vylhat. Nakonec se Beatrice a Florindo shledají, Clarice si vezme Silvia a Truffaldino získá ruku služky Smeraldiny.",
+                      "prostredky": "Situační i jazyková komika, rychlý spád a řetězení nedorozumění, typy postav převzaté z commedie dell'arte (chytrý sluha, lakomý otec Pantalone, učený doktor), živé dialogy, šťastný konec."
+                    }
                   },
                   {
                     "nazev": "Poprask na laguně",
@@ -1794,7 +1941,18 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Strakonický dudák aneb Hody divých žen",
                     "zanr": "dramatická báchorka",
-                    "poznamka": "dudák Švanda hledá štěstí ve světě, kouzelné dudy od matky – víly"
+                    "poznamka": "dudák Švanda hledá štěstí ve světě, kouzelné dudy od matky – víly",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "ceska",
+                      "forma": "drama"
+                    },
+                    "detail": {
+                      "druh": "Drama; romantická dramatická báchorka se zpěvy o třech jednáních (1847).",
+                      "tema": "Láska k rodné zemi a domovu, varování před zaslepenou touhou po penězích a slávě, síla věrné lásky (Dorotka) a mateřské obětavosti (Rosava).",
+                      "dej": "Chudý dudák Švanda se chce oženit s Dorotkou, ale její otec Trnka mu ji nedá bez jmění. Švanda se vydá do světa; jeho matka – lesní panna Rosava – mu očaruje dudy, aby jejich hudba každého okouzlila. Ve světě se Švanda dostane pod vliv podvodníka Vocílky, zpychne a zapomene na Dorotku, až se málem ožení s princeznou Zulikou. Dorotka s věrným Kalafunou ho však najdou a Rosava za cenu vlastního trestu zachrání syna před polednicemi. Švanda se vrací domů, poznává cenu vlasti a bere si Dorotku.",
+                      "prostredky": "Prolínání reálného světa českého venkova a pohádkového světa víl a polednic, písňové vložky, lidový jazyk a humor (komické postavy Kalafuny a Vocílky), vlastenecké a mravní poselství."
+                    }
                   },
                   {
                     "nazev": "Paličova dcera",
@@ -1814,6 +1972,11 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Máj",
                     "zanr": "lyricko-epická skladba",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "ceska",
+                      "forma": "poezie"
+                    },
                     "detail": {
                       "druh": "Lyrika a epika; lyricko-epická básnická skladba (romantická poema), vydaná 1836 – 4 zpěvy a 2 intermezza.",
                       "tema": "Vztah člověka a smrti, nesmyslnost lidského osudu, láska a zrada; kontrast krásné jarní přírody a tragického lidského údělu; motivy vlasti, otcovraždy a pomíjivosti.",
@@ -1844,6 +2007,11 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Kytice z pověstí národních",
                     "zanr": "sbírka balad",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "ceska",
+                      "forma": "poezie"
+                    },
                     "detail": {
                       "druh": "Lyrika a epika; sbírka 13 lyricko-epických balad (1. vydání 1853, rozšířené 1861).",
                       "tema": "Vina a trest – porušení řádu (mravního či přírodního) je potrestáno nadpřirozenou silou; motivy vztahu matky a dítěte, viny, pokání, osudu, smrti a víry.",
@@ -1869,18 +2037,23 @@ window.LITERATURA_DATA = [
                 "dila": [
                   {
                     "nazev": "Babička",
-                    "zanr": "próza – obrazy venkovského života",
-                    "detail": {
-                      "druh": "Epika; próza s prvky idyly a romantismu i počátků realismu, podtitul Obrazy venkovského života (1855).",
-                      "tema": "Život na venkově v ročním cyklu, lidové zvyky a tradice; ideál moudrého, laskavého a zbožného člověka; vzpomínka na šťastné dětství.",
-                      "dej": "Babička Magdalena Novotná přijíždí z horské vesnice za dcerou Terezkou a jejími dětmi (Barunka, Jan, Vilém, Adélka) na Staré bělidlo v Ratibořickém údolí. Učí děti modlitby, pohádky a lidové zvyky, pomáhá sousedům a těší se úctě mlynáře i paní kněžny. Do idylického vyprávění v ročním cyklu (Vánoce, masopust, dožínky) jsou vloženy smutné příběhy – osud pomatené Viktorky svedené myslivcem a láska Kristly a Mily, které babička pomůže. Kniha končí babiččinou smrtí a větou kněžny: „Šťastná to žena!“",
-                      "prostredky": "Volná epizodická kompozice podle ročních období, er-forma, vložené příběhy (Viktorka), idealizace postav, lidová přísloví a pořekadla, nářeční výrazy, archaismy, přímá řeč, autobiografické prvky (babička = Magdalena Novotná, Barunka = autorka)."
-                    }
+                    "zanr": "próza – obrazy venkovského života"
                   },
                   {
                     "nazev": "Divá Bára",
                     "zanr": "povídka",
-                    "poznamka": "nespoutaná dívka bojující s předsudky vesnice"
+                    "poznamka": "nespoutaná dívka bojující s předsudky vesnice",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; povídka z venkovského prostředí (1856).",
+                      "tema": "Střet svobodomyslného, přirozeného člověka s vesnickými předsudky a pověrami; téma přátelství, odvahy a ženské nezávislosti.",
+                      "dej": "Bára, dcera obecního pastýře Jakuba, je urostlá, divoká a nebojácná dívka, o níž pověrčiví vesničané tvrdí, že ji matce podstrčila polednice. Její jedinou blízkou přítelkyní je jemná farářova neteř Eliška. Když se má Eliška proti své vůli provdat za namyšleného správce Slámu, Bára se v noci převleče za strašidlo a správce v lese vystraší, takže ze zásnub sejde. Za trest musí Bára strávit noc v kostnici, odkud ji ale vysvobodí statečný myslivec, který ji miluje a vezme si ji za ženu.",
+                      "prostredky": "Er-forma, kontrast dvou ženských postav (silná, samostatná Bára × něžná Eliška), realistické vykreslení vesnických zvyků a pověr spojené s romantickou idealizací hlavní hrdinky, lidová mluva."
+                    }
                   },
                   {
                     "nazev": "V zámku a v podzámčí",
@@ -1998,18 +2171,24 @@ window.LITERATURA_DATA = [
                 "dila": [
                   {
                     "nazev": "Chrám Matky Boží v Paříži",
-                    "zanr": "historický román",
-                    "detail": {
-                      "druh": "Epika; romantický historický román (1831).",
-                      "tema": "Nešťastná láska a kontrast vnější ošklivosti a vnitřní krásy; motivy vášně, osudu, fanatismu, nespravedlnosti a středověké Paříže.",
-                      "dej": "Paříž roku 1482. Do krásné cikánky Esmeraldy jsou zamilováni tři muži: arcijáhen Claude Frollo, hrbatý a hluchý zvoník Quasimodo a pohledný důstojník Phoebus, kterého miluje ona. Žárlivý Frollo Phoeba zraní a vinu svalí na Esmeraldu, která je odsouzena k smrti. Quasimodo ji zachrání a ukryje v katedrále, ale Frollo ji vydá spravedlnosti a Esmeralda je oběšena. Quasimodo shodí Frolla z věže a sám zemře objímaje mrtvou Esmeraldu v kostnici.",
-                      "prostredky": "Romantický kontrast (krásná Esmeralda × ošklivý Quasimodo, vnější × vnitřní krása), groteska, výjimečné postavy a situace, rozsáhlé popisy gotické architektury a Paříže, er-forma, vševědoucí vypravěč, dramatické zvraty, tragický konec."
-                    }
+                    "zanr": "historický román"
                   },
                   {
-                    "nazev": "Bídníci",
+                    "nazev": "Ubožáci (Bídníci)",
                     "zanr": "sociální román",
-                    "poznamka": "trestanec Jean Valjean, inspektor Javert, Cosetta"
+                    "poznamka": "trestanec Jean Valjean, inspektor Javert, Cosetta",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "M. Majerová"
+                    },
+                    "detail": {
+                      "druh": "Epika; romantický sociální a historický román (1862).",
+                      "tema": "Sociální nespravedlnost, lidské utrpení, síla milosrdenství a mravní proměny; střet práva (inspektor Javert) s lidskostí a svědomím (Jean Valjean).",
+                      "dej": "Jean Valjean stráví 19 let na galejích za krádež chleba a útěky. Po propuštění ho promění laskavost biskupa Myriela. Pod změněným jménem se stane úspěšným podnikatelem a starostou, ale vytrvale ho pronásleduje neúprosný policista Javert. Valjean se ujme malé Cosetty, dcery zemřelé Fantine, a obětavě ji vychová. Za pařížského povstání roku 1832 zachrání život jejímu milému Mariovi i samotnému Javertovi, který rozpor ve svém svědomí řeší sebevraždou. Valjean umírá klidně a usmířen.",
+                      "prostredky": "Romantický kontrast a vypjaté emoce, monumentální rozsah s historickými a filozofickými odbočkami (bitva u Waterloo, pařížské stoky), er-forma, silně idealizované i temné postavy."
+                    }
                   },
                   {
                     "nazev": "Cromwell",
@@ -2029,6 +2208,29 @@ window.LITERATURA_DATA = [
                     "poznamka": "Malá mořská víla, Ošklivé káčátko, Sněhová královna"
                   }
                 ]
+              },
+              {
+                "jmeno": "Edmond Rostand",
+                "zivot": "1868–1918",
+                "popis": "Francouzský novoromantický dramatik a básník, proslulý veršovaným hrdinským dramatem.",
+                "dila": [
+                  {
+                    "nazev": "Cyrano z Bergeracu",
+                    "zanr": "veršovaná hrdinská komedie (drama)",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "svetova",
+                      "forma": "drama",
+                      "preklad": "J. Vrchlický"
+                    },
+                    "detail": {
+                      "druh": "Drama; novoromantická veršovaná hrdinská komedie o pěti jednáních (1897).",
+                      "tema": "Vnitřní krása, čest, duchaplnost a obětavá nenaplněná láska; kontrast mezi vzhledem a duší, odpor k pokrytectví a podlézavosti.",
+                      "dej": "Gaskoňský šermíř a básník Cyrano má neobyčejný duch, odvahu i výřečnost, ale trápí ho obrovský nos, kvůli němuž se neodvažuje vyznat lásku své sestřenici Roxaně. Ta se zamiluje do pohledného, avšak neobratného kadeta Kristiána. Cyrano mu z lásky k Roxaně píše vášnivé dopisy a pod balkonem mu našeptává verše. Kristián padne ve válce a Cyrano si tajemství nechá pro sebe. Teprve po čtrnácti letech, když smrtelně raněný Cyrano zpaměti „čte“ Kristiánův poslední dopis za tmy, Roxana pochopí, koho celou dobu milovala.",
+                      "prostredky": "Veršovaný jazyk (alexandrín), vtipné slovní hříčky, slavná tiráda o nose, kontrast komiky a tragiky, romantické hrdinství, historické kulisy Francie 17. století."
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -2044,6 +2246,12 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Evžen Oněgin",
                     "zanr": "román ve verších",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "svetova",
+                      "forma": "poezie",
+                      "preklad": "O. Mašková"
+                    },
                     "detail": {
                       "druh": "Lyrika a epika; román ve verších o osmi kapitolách (1833).",
                       "tema": "Nenaplněná láska a typ „zbytečného člověka“ – znuděného šlechtice, který nenachází smysl života; kritika ruské šlechtické společnosti.",
@@ -2059,6 +2267,22 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Boris Godunov",
                     "zanr": "historické drama"
+                  },
+                  {
+                    "nazev": "Piková dáma",
+                    "zanr": "romantická povídka (novela)",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "B. Mathesius"
+                    },
+                    "detail": {
+                      "druh": "Epika; romantická psychologická novela / povídka s fantastickými prvky (1834).",
+                      "tema": "Posedlost penězi, hazardem a rychlým zbohatnutím; morální pád člověka, osud a vina.",
+                      "dej": "Ctižádostivý a spořivý ženijní důstojník Heřman se doslechne, že stará hraběnka zná tajemství tří zaručeně výherních karet. Aby se dostal do jejího domu, předstírá lásku k její schovance Lize. V noci se vplíží k hraběnce a pod hrozbou pistole po ní žádá tajemství; hraběnka hrůzou zemře. V noci se mu zjeví její duch a prozradí karty – trojku, sedmičku a eso – pod podmínkou, že si vezme Lizu. Heřman dvakrát vyhraje, ale třetí večer místo esa vytáhne pikovou dámu, která se mu vysměje podobou staré hraběnky. Heřman zešílí a skončí v blázinci.",
+                      "prostredky": "Er-forma, strohý a napínavý styl, prolínání realistického obrazu petrohradské společnosti s tajemnými prvky, dramatická pointa, psychologická kresba posedlosti."
+                    }
                   }
                 ]
               },
@@ -2086,11 +2310,35 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Havran",
                     "zanr": "lyricko-epická báseň",
-                    "poznamka": "refrén „Nikdy víc“"
+                    "poznamka": "refrén „Nikdy víc“",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "svetova",
+                      "forma": "poezie",
+                      "preklad": "V. Nezval"
+                    },
+                    "detail": {
+                      "druh": "Lyrika a epika; romantická lyricko-epická báseň / balada (1845).",
+                      "tema": "Hluboký žal ze ztráty milované ženy (Lenory), beznaděj, samota, temná melancholie a postupné podléhání šílenství.",
+                      "dej": "Za ponuré prosincové půlnoci sedí zarmoucený vypravěč ve své pracovně a snaží se v knihách zapomenout na mrtvou Lenoru. Ozve se zaklepání a oknem vletí černý havran, který usedne na bustu Pallas Athény. Muž se ho ptá na svůj osud i na to, zda se s Lenorou ještě někdy setká, ale havran na vše odpovídá jediným slovem: „Nikdy víc“ (Nevermore). Havran neodlétá a stává se věčným symbolem marného žalu.",
+                      "prostredky": "Pravidelný trochejský rytmus, vnitřní rýmy, aliterace, zvukomalba a hypnotický refrén „Nikdy víc“, temná noční symbolika, postupná gradace zoufalství (autor postup popsal v eseji Filozofie básnické skladby)."
+                    }
                   },
                   {
-                    "nazev": "Jáma a kyvadlo",
-                    "zanr": "hororová povídka"
+                    "nazev": "Jáma a kyvadlo a jiné povídky",
+                    "zanr": "hororová povídka",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "J. Schwarz"
+                    },
+                    "detail": {
+                      "druh": "Epika; soubor romantických hororových a detektivních povídek (titulní povídka Jáma a kyvadlo, 1842; dále např. Černý kocour, Zánik domu Usherů, Vraždy v ulici Morgue).",
+                      "tema": "Strach, úzkost, šílenství, smrt, mučení a hraniční psychické stavy člověka; v detektivních povídkách síla logického uvažování.",
+                      "dej": "V titulní povídce je bezejmenný vypravěč odsouzen španělskou inkvizicí a uvržen do temné kobky v Toledu. Při ohledávání vězení jen těsně nespadne do hluboké jámy uprostřed cely. Poté je připoután k lavici pod pomalu se spouštějícím ostrým kyvadlem. Zachrání se tím, že potře pouta masem a nechá je přehryzat krysami. Vzápětí se rozžhavené stěny cely začnou stahovat k jámě, ale na poslední chvíli ho zachrání příchod francouzské armády.",
+                      "prostredky": "Ich-forma, sugestivní popis smyslových vjemů a stupňované psychické hrůzy (gradace), temná gotická atmosféra, detailní analýza vědomí, nečekané zvraty."
+                    }
                   },
                   {
                     "nazev": "Zánik domu Usherů",
@@ -2148,7 +2396,19 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Otec Goriot",
                     "zanr": "román",
-                    "poznamka": "otec obětuje vše nevděčným dcerám"
+                    "poznamka": "otec obětuje vše nevděčným dcerám",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "B. Zimová"
+                    },
+                    "detail": {
+                      "druh": "Epika; realistický společenský román (1835), součást cyklu Lidská komedie.",
+                      "tema": "Slepá otcovská láska a nevděk dcer, všemocnost peněz v pařížské společnosti a morální proměna mladého kariéristy.",
+                      "dej": "V chudém pařížském penzionu paní Vauquerové žije bývalý bohatý těstovinář Goriot, chudý student práv Evžen de Rastignac a záhadný trestanec Vautrin. Goriot rozdal celé jmění svým dvěma dcerám Anastázii a Delfíně, které se provdaly do vyšší společnosti a za otce se stydí. Zatímco Rastignac proniká do pařížských salonů a ztrácí ideály, Goriot v bídě umírá a na jeho pohřeb přijde jen Rastignac. Ten pak z kopce vyzve Paříž: „Teď na nás dva!“",
+                      "prostredky": "Er-forma, vševědoucí vypravěč, podrobný realistický popis prostředí (penzion charakterizuje své obyvatele), typizace postav, kontrast chudoby penzionu a lesku salonů, prolínání tří dějových linií."
+                    }
                   },
                   {
                     "nazev": "Evženie Grandetová",
@@ -2164,6 +2424,12 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Paní Bovaryová",
                     "zanr": "psychologický román",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "M. Jirda"
+                    },
                     "detail": {
                       "druh": "Epika; realistický psychologický román (1857).",
                       "tema": "Rozpor mezi romantickými představami a nudnou maloměstskou skutečností; motivy nevěry, iluzí, dluhů a citové prázdnoty.",
@@ -2185,7 +2451,19 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Zabiják",
                     "zanr": "naturalistický román",
-                    "poznamka": "úpadek pradleny Gervaisy v důsledku alkoholismu"
+                    "poznamka": "úpadek pradleny Gervaisy v důsledku alkoholismu",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "L. Kárl"
+                    },
+                    "detail": {
+                      "druh": "Epika; naturalistický sociální román (1877), součást dvacetidílného cyklu Rougon-Macquartové.",
+                      "tema": "Zničující vliv chudoby, prostředí a alkoholismu na lidský život; determinismus dědičnosti a sociální bezvýchodnost pařížské dělnické čtvrti.",
+                      "dej": "Pracovitá pradlena Gervaise přijíždí do Paříže s milencem Lantierem, který ji brzy opustí. Vdá se za poctivého klempíře Coupeaua a díky píli si otevře vlastní prádelnu. Zlom nastane, když Coupeau spadne ze střechy, ztratí chuť k práci a začne propadat alkoholu v hospodě U Zabijáka. K tomu se vrátí příživnický Lantier. Gervaise postupně ztrácí morální sílu, zadluží se, sama začne pít, přijde o prádelnu a umírá v naprosté bídě pod schody. Coupeau zemře v blázinci na delirium tremens.",
+                      "prostredky": "Naturalistická objektivita a detailní, až drsné popisy bídy, alkoholismu a rozkladu, hovorový jazyk a argot pařížské chudiny, symbolika destilačního přístroje v hospodě, neúprosná sestupná kompozice."
+                    }
                   },
                   {
                     "nazev": "Nana",
@@ -2207,7 +2485,19 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Kulička",
                     "zanr": "novela",
-                    "poznamka": "pokrytectví měšťanů vůči prostitutce za prusko-francouzské války"
+                    "poznamka": "pokrytectví měšťanů vůči prostitutce za prusko-francouzské války",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "M. Drápal"
+                    },
+                    "detail": {
+                      "druh": "Epika; realistická povídka / novela (1880).",
+                      "tema": "Odhalení pokrytectví, sobectví a falešné morálky „ctihodných“ měšťanů ve srovnání se šlechetností opovrhované prostitutky.",
+                      "dej": "Za prusko-francouzské války cestuje v dostavníku z okupovaného Rouenu skupina měšťanů, šlechticů, jeptišek a prostitutka Alžběta Roussetová zvaná Kulička. Zpočátku jí všichni opovrhují, ale když vyhladoví, ochotně přijmou její bohaté zásoby jídla. V zájezdním hostinci zadrží vůz pruský důstojník, který požaduje, aby se mu Kulička oddala. Ta z vlastenectví odmítá, ale ostatní cestující ji pokrytecky přemluví, aby se obětovala pro společné dobro. Když druhý den pokračují v cestě, znovu jí všichni opovrhují a nikdo jí nenabídne ani sousto.",
+                      "prostredky": "Objektivní er-forma, ostrá ironie a satira, kontrast chování postav před obětí a po ní, realistická psychologie a typizace společenských vrstev, silná pointa."
+                    }
                   },
                   {
                     "nazev": "Miláček",
@@ -2230,7 +2520,19 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Oliver Twist",
                     "zanr": "sociální román",
-                    "poznamka": "osud sirotka v chudobinci a mezi zloději"
+                    "poznamka": "osud sirotka v chudobinci a mezi zloději",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "E. Tilsch"
+                    },
+                    "detail": {
+                      "druh": "Epika; kritickorealistický sociální román (1838).",
+                      "tema": "Kritika sociální bídy, nelidských poměrů v anglických chudobincích a dětské kriminality ve viktoriánském Londýně; vítězství dobrého srdce nad zlem.",
+                      "dej": "Sirotek Oliver Twist vyrůstá v drsném chudobinci, odkud uteče do Londýna. Zde se dostane do bandy dětských kapsářů vedené starým Faginem a surovým Billem Sikesem. Přes nucené krádeže si Oliver uchová poctivost. Ujme se ho laskavý pan Brownlow, ale zločinci Olivera unesou, protože jeho nevlastní bratr Monks ho chce připravit o dědictví. Prostitutka Nancy se pokusí Oliverovi pomoci, za což ji Sikes zabije. Zločinci jsou dopadeni, vyjde najevo Oliverův původ a pan Brownlow ho adoptuje.",
+                      "prostredky": "Er-forma, černobílé rozdělení postav (dobro × zlo), humor i sentiment, detailní popis londýnského podsvětí, napínavá zápletka s tajemstvím původu, šťastný konec."
+                    }
                   },
                   {
                     "nazev": "Kronika Pickwickova klubu",
@@ -2303,6 +2605,12 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Revizor",
                     "zanr": "satirická komedie",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "svetova",
+                      "forma": "drama",
+                      "preklad": "B. Mathesius"
+                    },
                     "detail": {
                       "druh": "Drama; satirická komedie o pěti dějstvích (1836).",
                       "tema": "Zesměšnění korupce, úplatkářství, hlouposti a strachu carských úředníků; motivy záměny, lži a pokrytectví.",
@@ -2329,6 +2637,12 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Zločin a trest",
                     "zanr": "psychologický román",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "J. Hulák"
+                    },
                     "detail": {
                       "druh": "Epika; psychologický román (1866).",
                       "tema": "Morální odpovědnost člověka, vina a trest, utrpení a vykoupení; teorie o výjimečných lidech, kteří smějí překročit zákon; motivy chudoby, svědomí a víry.",
@@ -2359,7 +2673,19 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Anna Kareninová",
                     "zanr": "psychologický román",
-                    "poznamka": "nevěra a tragický osud ženy ve společnosti"
+                    "poznamka": "nevěra a tragický osud ženy ve společnosti",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "V. Očadlíková"
+                    },
+                    "detail": {
+                      "druh": "Epika; realistický psychologický a společenský román (1877).",
+                      "tema": "Vášnivá zakázaná láska a pokrytectví vyšší ruské společnosti; kontrast nešťastné vášně a klidného rodinného štěstí; hledání smyslu života.",
+                      "dej": "Vdaná petrohradská dáma Anna Kareninová se bezhlavě zamiluje do mladého důstojníka Alexeje Vronského. Opustí chladného a uhlazeného manžela Karenina i milovaného synka Serjožu a žije s Vronským. Vyšší společnost ji však zavrhne, Anna postupně propadá žárlivosti, pocitu viny a zoufalství, až svůj život ukončí skokem pod vlak. Paralelní dějovou linii tvoří příběh statkáře Konstantina Levina a Kitty, kteří nacházejí naplnění v prostém rodinném životě a práci na venkově.",
+                      "prostredky": "Paralelní kompozice (kontrast dvou párů – Anna a Vronskij × Levin a Kitty), hluboká psychologická analýza a vnitřní monology, er-forma, symbolika vlaku a železnice, slavná úvodní věta o šťastných a nešťastných rodinách."
+                    }
                   },
                   {
                     "nazev": "Kreutzerova sonáta",
@@ -2388,6 +2714,29 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Chameleon",
                     "zanr": "humoristická povídka"
+                  }
+                ]
+              },
+              {
+                "jmeno": "Henryk Sienkiewicz",
+                "zivot": "1846–1916",
+                "popis": "Polský spisovatel, autor velkých historických románů a nositel Nobelovy ceny za literaturu (1905).",
+                "dila": [
+                  {
+                    "nazev": "Quo vadis",
+                    "zanr": "historický román",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "E. Sojka"
+                    },
+                    "detail": {
+                      "druh": "Epika; historický román (1896), za nějž a další díla získal autor Nobelovu cenu.",
+                      "tema": "Střet upadajícího pohanského Říma za císaře Nerona s nastupujícím křesťanstvím; proměna člověka skrze lásku a víru.",
+                      "dej": "Mladý římský patricij Marcus Vinicius se zamiluje do křesťanky Lygie. Zpočátku ji chce získat silou s pomocí svého strýce, vytříbeného estéta Petronia, ale pod vlivem Lygie a apoštola Petra postupně přijímá křesťanství. Když šílený císař Nero nechá zapálit Řím a svede vinu na křesťany, Lygie je zatčena a předhozena v aréně rozlícenému turovi. Zachrání ji její věrný obr Ursus a lid si vynutí její milost. Apoštol Petr se při útěku z Říma setká s vidinou Krista (otázka „Quo vadis, Domine?“ – Kam kráčíš, Pane?) a vrací se k mučednické smrti. Petronius volí důstojnou sebevraždu.",
+                      "prostredky": "Er-forma, barvité a historicky věrné popisy antického Říma, kontrast zhýralosti císařského dvora a prostoty křesťanů, dramatický děj, spojení fiktivních a historických postav."
+                    }
                   }
                 ]
               }
@@ -2441,6 +2790,11 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Král Lávra",
                     "zanr": "satirická báseň (alegorie)",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "ceska",
+                      "forma": "poezie"
+                    },
                     "detail": {
                       "druh": "Lyrika a epika; satirická veršovaná skladba (alegorie na monarchii), napsána 1854, vydána 1870.",
                       "tema": "Satira na absolutistickou moc, která skrývá své nedostatky, a na policejní cenzuru; motivy pravdy, strachu a tajemství.",
@@ -2456,7 +2810,18 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Křest svatého Vladimíra",
                     "zanr": "satirická skladba (nedokončená)",
-                    "poznamka": "satira na carskou moc a církev"
+                    "poznamka": "satira na carskou moc a církev",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "ceska",
+                      "forma": "poezie"
+                    },
+                    "detail": {
+                      "druh": "Lyrika a epika; nedokončená satirická veršovaná skladba o deseti zpěvech (psána 1848–1854, vydána posmrtně 1876).",
+                      "tema": "Ostrá satira na absolutistickou moc, církev, policejní stát a úřednickou poslušnost, maskovaná historickým námětem z ruských dějin.",
+                      "dej": "Kyjevský car Vladimír poručí slovanskému bohu Perunovi, aby mu k svátku zahřměl. Perun odmítne, a tak ho car nechá zatknout, soudit vojenským soudem a utopit v Dněpru. Země však bez boha nefunguje – ubývá výběr daní a roste nespokojenost. Car proto vypíše konkurs na nového boha; do Kyjeva se sjíždějí zástupci různých církví a hádají se o to, jakou víru car přijme (zde skladba zůstala nedokončena).",
+                      "prostredky": "Alegorie a historická maska pro kritiku rakouského absolutismu, lidový a hovorový jazyk, ironie, parodie úřední a vojenské mluvy, svižný rytmický verš a humor."
+                    }
                   },
                   {
                     "nazev": "Epigramy",
@@ -2483,6 +2848,11 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Povídky malostranské",
                     "zanr": "soubor povídek",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
                     "detail": {
                       "druh": "Epika; soubor 13 realistických povídek (1877, knižně 1878).",
                       "tema": "Život obyvatel pražské Malé Strany v 1. polovině 19. století; motivy maloměšťácké omezenosti, pomluv, lidské lhostejnosti i dobroty, humoru a nostalgické vzpomínky na dětství.",
@@ -2507,7 +2877,18 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Balady a romance",
                     "zanr": "sbírka lyricko-epických básní",
-                    "poznamka": "Balada horská, Romance o Karlu IV."
+                    "poznamka": "Balada horská, Romance o Karlu IV.",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "ceska",
+                      "forma": "poezie"
+                    },
+                    "detail": {
+                      "druh": "Lyrika a epika; sbírka lyricko-epických básní (1883).",
+                      "tema": "Vztah matky a syna, česká historie a tradice, biblické motivy přenesené do lidového prostředí a úcta k obyčejnému člověku.",
+                      "dej": "Sbírka obrací tradiční význam pojmů balada a romance – některé „balady“ končí smírně a „romance“ mohou mít vážný či tragický tón. Patří sem např. Romance o Karlu IV. (císař a Bušek z Velhartic hodnotí české víno jako symbol povahy českého lidu), Balada horská (truchlivý příběh chudé vdovy), Romance štědrovečerní, Balada česká či Balada o duši Karla Borovského.",
+                      "prostredky": "Hovorový, prostý a civilní jazyk, humor a jemná ironie, dialogy, pravidelný zpěvný verš, lidové a biblické motivy zbavené patosu."
+                    }
                   },
                   {
                     "nazev": "Prosté motivy",
@@ -2672,7 +3053,18 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Noc na Karlštejně",
                     "zanr": "veselohra",
-                    "poznamka": "Karel IV. a zákaz vstupu žen na hrad"
+                    "poznamka": "Karel IV. a zákaz vstupu žen na hrad",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "ceska",
+                      "forma": "drama"
+                    },
+                    "detail": {
+                      "druh": "Drama; historická veselohra o třech dějstvích (1884).",
+                      "tema": "Láska, věrnost a lidská stránka panovníka; vtipné porušení královského zákazu vstupu žen na hrad Karlštejn.",
+                      "dej": "Císař Karel IV. zakázal ženám přenocovat na hradě Karlštejně, aby tam mohl v klidu rozjímat a věnovat se státnickým záležitostem. Jeho mladá manželka Eliška Pomořanská se však na hrad tajně dostane v převlečení za páže, protože se jí po muži stýská. Současně na hradě v přestrojení za panoše pobývá i neteř purkrabího Alena, která se vsadila se svým otcem o svatbu s šenkýřem Peškem. Po řadě komických záměn a nočních setkání s cizími panovníky Karel IV. vše prokoukne, s moudrým nadhledem ženám odpustí a mladým požehná.",
+                      "prostredky": "Svižné dialogy, situační komika založená na převlecích a záměnách, uhlazený spisovný jazyk s lehkou dobovou stylizací, laskavý humor a idealizovaný obraz Karla IV."
+                    }
                   },
                   {
                     "nazev": "Zlomky epopeje",
@@ -2745,7 +3137,18 @@ window.LITERATURA_DATA = [
                 "dila": [
                   {
                     "nazev": "Staré pověsti české",
-                    "zanr": "soubor pověstí"
+                    "zanr": "soubor pověstí",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; soubor historických pověstí (1894), rozdělený do tří oddílů: Staré pověsti české, Pověsti doby křesťanské a Ze starobylých proroctví.",
+                      "tema": "Oživení dávné české minulosti, národní hrdost, statečnost, víra v budoucnost národa a úcta k tradici.",
+                      "dej": "Kniha převypravuje nejznámější české pověsti od příchodu praotce Čecha na Říp přes Kroka a jeho dcery, Bivoje, Libuši a Přemysla Oráče, dívčí válku, Horymíra a Šemíka či luckou válku až po pověsti doby křesťanské (Svatý Václav, Bruncvík, O Daliborovi, Staroměstský orloj, Golem, Žižka, Kutnohorští havíři) a proroctví o blanických rytířích.",
+                      "prostredky": "Er-forma, vznešený a slavnostní jazyk s archaismy a přechodníky, čerpání ze starých kronik (Kosmas, Dalimil, Hájek), idealizace národních dějin, epická šíře."
+                    }
                   },
                   {
                     "nazev": "Psohlavci",
@@ -2878,6 +3281,11 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Maryša",
                     "zanr": "realistické drama",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "ceska",
+                      "forma": "drama"
+                    },
                     "detail": {
                       "druh": "Drama; realistické (venkovské) drama o pěti jednáních (1894).",
                       "tema": "Tragédie vynuceného sňatku z majetkových důvodů; střet citu s majetkovými zájmy a tradicí; motivy lásky, peněz, rodičovské moci a viny.",
@@ -2942,7 +3350,19 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Květy zla",
                     "zanr": "sbírka lyriky",
-                    "poznamka": "soudně stíhána pro nemravnost; báseň Zdechlina"
+                    "poznamka": "soudně stíhána pro nemravnost; báseň Zdechlina",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "svetova",
+                      "forma": "poezie",
+                      "preklad": "O. Fischer"
+                    },
+                    "detail": {
+                      "druh": "Lyrika; básnická sbírka moderní (dekadentní a symbolistní) poezie (1857), rozdělená do šesti oddílů (např. Spleen a ideál, Pařížské obrazy, Květy zla).",
+                      "tema": "Hledání krásy v ošklivosti, rozkladu a hříchu; rozpor mezi touhou po ideálu a pocitem splínu (životní únavy, hnusu), smrt, láska, velkoměsto a samota básníka.",
+                      "dej": "Sbírka nemá souvislý děj; vyjadřuje vnitřní stavy a vidění prokletého básníka. Slavné básně zahrnují Zdechlinu (naturalistický popis rozkládajícího se těla propojený s vyznáním lásky a pomíjivosti), Albatrosa (básník je mezi lidmi nemotorný stejně jako vznešený pták na palubě lodi) či Vztahy (souvztažnost smyslových vjemů).",
+                      "prostredky": "Oxymóron už v názvu (Květy zla), kontrast vznešeného a odpudivého, synaestezie (propojení smyslů), symboly, pravidelná klasická forma (často sonet, alexandrín) v kontrastu s provokativním obsahem."
+                    }
                   },
                   {
                     "nazev": "Pařížský spleen",
@@ -2993,6 +3413,12 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Obraz Doriana Graye",
                     "zanr": "román",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "J. Z. Novák"
+                    },
                     "detail": {
                       "druh": "Epika; dekadentní (filozofický) román s prvky hororu (1890).",
                       "tema": "Kult krásy a mládí a jeho morální důsledky; motivy rozdvojení osobnosti, hříchu, svědomí, hedonismu a umění.",
@@ -3125,7 +3551,18 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Slezské písně",
                     "zanr": "sbírka sociální a národní lyriky",
-                    "poznamka": "Ostrava, Maryčka Magdónova, Kantor Halfar, Sedmdesát tisíc, Ja"
+                    "poznamka": "Ostrava, Maryčka Magdónova, Kantor Halfar, Sedmdesát tisíc, Ja",
+                    "maturita": {
+                      "okruh": 2,
+                      "oblast": "ceska",
+                      "forma": "poezie"
+                    },
+                    "detail": {
+                      "druh": "Lyrika a epika; jediná básnická sbírka sociální a národní poezie (poprvé 1903 jako Slezské číslo, rozšířena 1909).",
+                      "tema": "Národní útisk (poněmčování a popolšťování) a tvrdá sociální bída havířů a chudých lidí na Těšínsku a Ostravsku; vzdor, pomsta a bolest vymírajícího lidu.",
+                      "dej": "Sbírka spojuje sociální balady a bouřlivou lyriku: Maryčka Magdónova (osiřelá dívka ukradne dřevo z panského lesa, a když ji vede četník, skočí ze skály do Ostravice), Kantor Halfar (český učitel se nedočká vlastního místa a oběsí se), Ostrava (výkřik havíře kopajícího sto roků v šachtě), Sedmdesát tisíc (varování před zánikem českého Slezska) či osobní básně (Červený květ).",
+                      "prostredky": "Stylizace autora do role jediného pěvce – barda lidu, drsný, úsečný a rytmický verš, kontrasty, hyperboly, apostrofy, řečnické otázky, dialektismy ze slezského nářečí, baladická dramatičnost."
+                    }
                   }
                 ]
               },
@@ -3167,6 +3604,11 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Krysař",
                     "zanr": "novela",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
                     "detail": {
                       "druh": "Epika; novela (1915, knižně v definitivní podobě), inspirovaná středověkou pověstí o krysaři z Hammeln.",
                       "tema": "Vzpoura umělce – výjimečného jedince – proti prospěchářské maloměšťácké společnosti; motivy lásky, pomsty, svobody, nevděku a touhy po zemi zaslíbené.",
@@ -3229,6 +3671,28 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Rybářská knížka",
                     "zanr": "fejetony"
+                  }
+                ]
+              },
+              {
+                "jmeno": "František Gellner",
+                "zivot": "1881–1914",
+                "popis": "Anarchistický buřič, básník, prozaik a karikaturista; nezvěstný na haličské frontě na začátku 1. světové války.",
+                "dila": [
+                  {
+                    "nazev": "Po nás ať přijde potopa!",
+                    "zanr": "sbírka dekadentní a buřičské lyriky",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "poezie"
+                    },
+                    "detail": {
+                      "druh": "Lyrika; básnická sbírka generace anarchistických buřičů (1901).",
+                      "tema": "Vzdor proti měšťácké morálce, cynismus, bohémský život, deziluze z lásky a touha po opravdovém citu skrytá za ironickou maskou.",
+                      "dej": "Sbírka nemá souvislý děj; jednotlivé básně zachycují zpověď mladého muže, který se vysmívá pokrytectví společnosti, tráví noci v hospodách a za drsnou, provokativní pózou skrývá zklamání, samotu a bolest (např. Přetékající pohár, Perspektiva, Má milá rozmilá, neplakej!).",
+                      "prostredky": "Jednoduchý, písňový a pravidelný verš, hovorový až vulgární jazyk (záměrné „odpoetizování“ poezie), sarkasmus, sebeironie, kontrasty, krátké úderné strofy."
+                    }
                   }
                 ]
               }
@@ -3335,7 +3799,19 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Petr a Lucie",
                     "zanr": "novela",
-                    "poznamka": "láska dvou mladých lidí za války v Paříži"
+                    "poznamka": "láska dvou mladých lidí za války v Paříži",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "A. Michel"
+                    },
+                    "detail": {
+                      "druh": "Epika; lyrická protiválečná novela (1920).",
+                      "tema": "Čistá láska dvou mladých lidí jako jediný ostrov krásy a lidskosti uprostřed nesmyslné krutosti 1. světové války.",
+                      "dej": "V bombardované Paříži na jaře roku 1918 se v metru náhodně setkají osmnáctiletý student Petr Aubier, který má za půl roku narukovat, a chudá malířka Lucie. Vznikne mezi nimi hluboký, čistý cit, díky němuž na chvíli zapomínají na hrůzy války a vytvářejí si vlastní svět snů. Na Velký pátek zajdou do kostela sv. Gervasia na varhanní koncert. Při německém ostřelování Paříže se však zřítí pilíř kostela a oba milence v objetí zasype.",
+                      "prostredky": "Er-forma, silný kontrast mezi křehkou intimní láskou a brutalitou války, lyrický a poetický jazyk, paralela s Romeem a Julií, časové vymezení několika týdnů, symbolika Velkého pátku."
+                    }
                   },
                   {
                     "nazev": "Jan Kryštof",
@@ -3366,6 +3842,12 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Na západní frontě klid",
                     "zanr": "protiválečný román",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "F. Gel"
+                    },
                     "detail": {
                       "druh": "Epika; protiválečný román (1929).",
                       "tema": "Hrůza a nesmyslnost války, zničená generace mladých mužů; motivy kamarádství, smrti, strachu, ztráty iluzí a odcizení od domova.",
@@ -3396,11 +3878,29 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Komu zvoní hrana",
                     "zanr": "román",
-                    "poznamka": "občanská válka ve Španělsku"
+                    "poznamka": "občanská válka ve Španělsku",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "J. Valja"
+                    },
+                    "detail": {
+                      "druh": "Epika; protiválečný román (1940), inspirovaný autorovou zkušeností reportéra ve španělské občanské válce.",
+                      "tema": "Boj proti fašismu, odvaha, lidská solidarita, láska na prahu smrti a vědomí, že ztráta každého lidského života zasahuje celé lidstvo (motto J. Donna).",
+                      "dej": "Americký dobrovolník a profesor španělštiny Robert Jordan dostane úkol vyhodit do povětří strategický most v týlu fašistů, čímž má podpořit republikánský útok. Během tří dnů a nocí žije v horách se skupinou španělských partyzánů (rozhodná Pilar, rozporuplný Pablo, věrný Anselmo) a prožije intenzivní lásku s traumatizovanou Marií. Přes zradu a ztráty se most podaří zničit, ale Jordan je při ústupu těžce zraněn. Posílá ostatní do bezpečí a sám čeká se samopalem na nepřítele, aby jim kryl záda.",
+                      "prostredky": "Er-forma, děj soustředěný do tří dnů, vnitřní monology a retrospektivy, střídání napjaté akce s intimními a úvahovými pasážemi, stylizace španělské mluvy do angličtiny, úsporný dialog."
+                    }
                   },
                   {
                     "nazev": "Stařec a moře",
                     "zanr": "novela",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "F. Vrba"
+                    },
                     "detail": {
                       "druh": "Epika; novela (1952), za niž autor získal Pulitzerovu cenu.",
                       "tema": "Boj člověka s přírodou a s vlastními silami, lidská důstojnost a vytrvalost i v prohře; motivy samoty, stáří, odvahy a přátelství.",
@@ -3477,6 +3977,12 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Proměna",
                     "zanr": "povídka (novela)",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "V. Kafka"
+                    },
                     "detail": {
                       "druh": "Epika; povídka (novela) z roku 1915 s prvky absurdity a fantastiky.",
                       "tema": "Odcizení člověka, jeho osamělost a bezmoc; vztah jedince a rodiny, která ho přijímá jen jako zdroj příjmu; motivy viny, úzkosti a absurdity.",
@@ -3507,13 +4013,7 @@ window.LITERATURA_DATA = [
                 "dila": [
                   {
                     "nazev": "Mistr a Markétka",
-                    "zanr": "román",
-                    "detail": {
-                      "druh": "Epika; román s prvky fantastiky a satiry, psán 1928–1940, vydán v SSSR cenzurovaně až 1966–1967.",
-                      "tema": "Boj dobra a zla, svoboda tvorby, láska, zbabělost a odpuštění; satira na sovětskou společnost a byrokracii 30. let.",
-                      "dej": "Do Moskvy přijíždí ďábel Woland se svou družinou (Korovjev, kocour Behemot, Azazello, Hella). Předpoví smrt redaktoru Berliozovi, který vzápětí zemře pod tramvají, a básník Ivan Bezdomný skončí v blázinci, kde potká Mistra – autora románu o Pontiu Pilátovi, kterého kritika zničila. Wolandova družina způsobí v Moskvě chaos a odhalí lakotu a pokrytectví obyvatel. Mistrova milenka Markétka se stane čarodějnicí, je hostitelkou na plese u satana a odměnou jí Woland vrátí Mistra. Paralelně se odvíjí příběh Piláta a Ješuy Ha-Nocri. Mistr a Markétka nakonec dostanou od Wolanda věčné odpočinutí.",
-                      "prostredky": "Román v románu – dvě (resp. tři) dějové linie (Moskva 30. let, Jeruzalém, příběh Mistra a Markétky), prolínání reality a fantastiky, satira, groteska, ironie, symbolika, střídání komických a filozofických pasáží."
-                    }
+                    "zanr": "román"
                   },
                   {
                     "nazev": "Psí srdce",
@@ -3529,6 +4029,12 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Velký Gatsby",
                     "zanr": "román",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "L. Dorůžka"
+                    },
                     "detail": {
                       "druh": "Epika; společenský román (1925).",
                       "tema": "Rozpad amerického snu, prázdnota bohaté společnosti jazzového věku; motivy lásky, iluze, touhy po minulosti, peněz a společenského postavení.",
@@ -3585,6 +4091,12 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Malý princ",
                     "zanr": "filozofická pohádka",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "Z. Stavinohová"
+                    },
                     "detail": {
                       "druh": "Epika; filozofická pohádka (novela) s autorovými ilustracemi (1943).",
                       "tema": "Hledání pravých hodnot – přátelství, lásky a odpovědnosti; kritika světa dospělých, kteří zapomněli na podstatné věci.",
@@ -3610,7 +4122,19 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "O myších a lidech",
                     "zanr": "novela",
-                    "poznamka": "přátelství dvou námezdních dělníků George a Lennieho"
+                    "poznamka": "přátelství dvou námezdních dělníků George a Lennieho",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "J. Vendyš"
+                    },
+                    "detail": {
+                      "druh": "Epika; sociálně-psychologická novela (1937).",
+                      "tema": "Přátelství, osamělost a nenaplněný americký sen chudých námezdních dělníků za hospodářské krize; odpovědnost za druhého člověka.",
+                      "dej": "Dva sezonní zemědělští dělníci – bystrý George Milton a obrovitý, ale mentálně zaostalý Lennie Small, který miluje hladit jemné věci a nezná vlastní sílu – sní o tom, že si jednou koupí vlastní malou farmu a budou chovat králíky. Nastoupí na ranč v Kalifornii, kde se však Lennie dostane do konfliktu s agresivním synem majitele Curleym. Když si Curleyova mladá žena nechá od Lennieho pohladit vlasy a vyděsí se, Lennie jí nechtěně zlomí vaz. Aby uchránil přítele před krutým lynčem, George mu naposledy vypráví o jejich vysněné farmě a sám ho z milosti zastřelí.",
+                      "prostredky": "Kompozice připomínající divadelní hru (6 krátkých kapitol s výraznými dialogy a úspornými popisy), er-forma, hovorový jazyk a slang dělníků, kontrast dvou hlavních postav, tragická pointa."
+                    }
                   },
                   {
                     "nazev": "Hrozny hněvu",
@@ -3631,6 +4155,12 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Farma zvířat",
                     "zanr": "alegorická novela (bajka)",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "G. Gossel"
+                    },
                     "detail": {
                       "druh": "Epika; alegorická satirická novela – politická bajka (1945).",
                       "tema": "Zrada ideálů revoluce a vznik totalitní diktatury; alegorie na sovětský stalinismus; motivy moci, manipulace, propagandy a nerovnosti.",
@@ -3641,11 +4171,86 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "1984",
                     "zanr": "antiutopický román",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "E. Šimečková"
+                    },
                     "detail": {
                       "druh": "Epika; antiutopický (dystopický) román (1949).",
                       "tema": "Varování před totalitní společností, která ovládá myšlení, jazyk, minulost i soukromí; motivy dozoru, manipulace, strachu, lásky a ztráty identity.",
                       "dej": "Winston Smith žije v Londýně ve státě Oceánie, kde vládne Strana a všudypřítomný Velký bratr sleduje občany přes obrazovky. Winston pracuje na Ministerstvu pravdy, kde přepisuje dějiny. Tajně si vede deník a naváže zakázaný milostný vztah s Julií. Důvěřuje O'Brienovi, kterého považuje za člena odboje, ten je však agentem Myšlenkové policie. Winston a Julie jsou zatčeni, na Ministerstvu lásky je Winston mučen a v místnosti 101 ze strachu z krys zradí Julii. Propuštěn jako zlomený člověk nakonec „miluje Velkého bratra“.",
                       "prostredky": "Er-forma, chmurná atmosféra, newspeak (oficiální zjednodušený jazyk), doublethink (dvojí myšlení), hesla Strany („Válka je mír, svoboda je otroctví, nevědomost je síla“), vložený text Goldsteinovy knihy, symbolika, pesimistický závěr."
+                    }
+                  }
+                ]
+              },
+              {
+                "jmeno": "Arthur Conan Doyle",
+                "zivot": "1859–1930",
+                "popis": "Skotský lékař a spisovatel, tvůrce slavného detektiva Sherlocka Holmese a doktora Watsona.",
+                "dila": [
+                  {
+                    "nazev": "Pes baskervillský",
+                    "zanr": "detektivní román",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "F. Gel"
+                    },
+                    "detail": {
+                      "druh": "Epika; detektivní román s prvky gotického hororu (1902).",
+                      "tema": "Odhalení zločinu pomocí logiky a dedukce; střet pověry a nadpřirozena s racionálním rozumem; chamtivost po dědictví.",
+                      "dej": "Po záhadné smrti sira Charlese Baskervilla na ponurých dartmoorských blatech hrozí nebezpečí jeho dědici siru Henrymu, neboť nad rodem podle pověsti visí kletba obřího pekelného psa. Sherlock Holmes pošle na zámek doktora Watsona, zatímco sám tajně vyšetřuje v přestrojení. Zjistí, že za kletbou stojí zdánlivě přátelský soused a přírodovědec Stapleton – tajný příbuzný Baskervillů, který chtěl získat dědictví a použil obřího psa natřeného fosforem. Holmes s Watsonem psa zastřelí a Stapleton zahyne v bažinách.",
+                      "prostredky": "Ich-forma (vypravěč dr. Watson, vloženy jeho dopisy a deník), temná tajemná atmosféra blat, stupňované napětí, deduktivní metoda, logické rozuzlení na konci."
+                    }
+                  }
+                ]
+              },
+              {
+                "jmeno": "George Bernard Shaw",
+                "zivot": "1856–1950",
+                "popis": "Irský dramatik, kritik a satirik, nositel Nobelovy ceny za literaturu (1925), mistr duchaplných společenských komedií.",
+                "dila": [
+                  {
+                    "nazev": "Pygmalion",
+                    "zanr": "satirická konverzační komedie",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "drama",
+                      "preklad": "K. Mušek a J. Čep"
+                    },
+                    "detail": {
+                      "druh": "Drama; satirická konverzační komedie o pěti dějstvích (1913), předloha slavného muzikálu My Fair Lady.",
+                      "tema": "Kritika britského třídního systému a společenských předsudků; síla jazyka a vzdělání, lidská důstojnost a nezávislost ženy.",
+                      "dej": "Výstřední profesor fonetiky Henry Higgins se vsadí s plukovníkem Pickeringem, že během šesti měsíců naučí chudou, nevzdělanou londýnskou květinářku Lízu Doolittlovou mluvit a vystupovat tak dokonale, že ji na plese budou považovat za vévodkyni. Experiment se podaří, ale Higgins se k Líze chová bezohledně jako k pouhému předmětu sázky. Líza si uvědomí vlastní hodnotu, vzepře se mu a rozhodne se začít samostatný život.",
+                      "prostredky": "Mytologická paralela s antickým sochařem Pygmalionem, vtipné a břitké dialogy, kontrast spisovné angličtiny a pouličního slangu (cockney), satira na snobství, otevřený konec."
+                    }
+                  }
+                ]
+              },
+              {
+                "jmeno": "Jean Giono",
+                "zivot": "1895–1970",
+                "popis": "Francouzský spisovatel z Provence, oslavující přírodu, prostý život a harmonii člověka s krajinou.",
+                "dila": [
+                  {
+                    "nazev": "Muž, který sázel stromy",
+                    "zanr": "filozofická povídka (podobenství)",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "J. Reynek"
+                    },
+                    "detail": {
+                      "druh": "Epika; filozofická povídka / podobenství (1953).",
+                      "tema": "Síla vytrvalé, tiché a nezištné lidské práce; odpovědnost člověka za přírodu a schopnost jednotlivce proměnit svět k lepšímu.",
+                      "dej": "Vypravěč při pěší cestě pustou, vyschlou krajinou francouzské Provence roku 1913 potká osamělého pastýře Elzéarda Bouffiera. Ten po ztrátě ženy a syna žije prostý život a každý den trpělivě zasadí sto žaludů a dalších semen stromů. Vypravěč se do kraje vrací po první i druhé světové válce a žasne nad proměnou: na místě vyprahlé pustiny vyrostly mohutné lesy, do potoků se vrátila voda a do opuštěných vesnic přišli zpět spokojení lidé – aniž tuší, že celý zázrak je dílem jediného skromného muže.",
+                      "prostredky": "Ich-forma, klidný, poetický a věcný styl připomínající skutečnou reportáž, chronologické časové skoky přes desítky let, kontrast lidského ničení (války) a tiché tvořivosti."
                     }
                   }
                 ]
@@ -3678,11 +4283,27 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Host do domu",
                     "zanr": "sbírka lyriky",
-                    "poznamka": "pokorný, laskavý pohled na svět a obyčejné věci; Poštovní schránka"
+                    "poznamka": "pokorný, laskavý pohled na svět a obyčejné věci; Poštovní schránka",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "poezie"
+                    },
+                    "detail": {
+                      "druh": "Lyrika; básnická prvotina (1921), přechod od vitalismu k proletářské poezii.",
+                      "tema": "Pokorná, chlapecky laskavá láska ke světu, obyčejným věcem, domovu a lidem; víra v dobro, bratrství a soucit s chudými.",
+                      "dej": "Sbírka nemá souvislý děj; oslavuje všední předměty a okamžiky (Poštovní schránka, Kamna, Pokora, Věci, Svatý Kopeček). Závěrečná polytematická báseň Svatý Kopeček zachycuje návštěvu u prarodičů a představuje zlom směrem k sociálně angažované poezii.",
+                      "prostredky": "Personifikace a oživování obyčejných věcí, jednoduché a něžné metafory, zdrobněliny, pravidelný i volný verš (v Svatém Kopečku vliv G. Apollinaira – pásmo), dětská naivita a optimismus."
+                    }
                   },
                   {
                     "nazev": "Těžká hodina",
                     "zanr": "sbírka sociálních balad a lyriky",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "poezie"
+                    },
                     "detail": {
                       "druh": "Lyrika a epika; básnická sbírka proletářské poezie (1922).",
                       "tema": "Sociální nespravedlnost, chudoba, úděl dělníků a přerod chlapce v muže bojujícího za spravedlivý svět.",
@@ -3709,7 +4330,18 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Edison",
                     "zanr": "lyricko-epická skladba (poetismus)",
-                    "poznamka": "oslava lidské tvořivosti a vynalézavosti, motiv stesku a radosti"
+                    "poznamka": "oslava lidské tvořivosti a vynalézavosti, motiv stesku a radosti",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "poezie"
+                    },
+                    "detail": {
+                      "druh": "Lyrika a epika; lyricko-epická básnická skladba – pásmo o pěti zpěvech (1928), vrchol českého poetismu.",
+                      "tema": "Oslava lidské tvořivosti, práce, vynalézavosti a radosti ze života v kontrastu s pocitem stesku, úzkosti a sebevražednými myšlenkami.",
+                      "dej": "Básník se v noci vrací přes pražský most domů a potkává přízrak – vlastního dvojníka, hráče a sebevraha. Jako protiklad této temné tísně si vybavuje život vynálezce Thomase Alvy Edisona, jeho vytrvalost, dobrodružství práce a chvíli, kdy rozsvítil žárovku a přemohl tmu. V závěru básník stín zapudí a vítězí vůle žít a tvořit.",
+                      "prostredky": "Polytematické pásmo (volný proud asociací), pravidelný šestistopý trochej se sdruženým rýmem, absence interpunkce, refrénovité opakování veršů („Bylo tu však něco těžkého co drtí / smutek stesk a úzkost z života i smrti“), kontrasty světla a tmy."
+                    }
                   },
                   {
                     "nazev": "Žena v množném čísle",
@@ -3738,7 +4370,18 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Na vlnách TSF",
                     "zanr": "sbírka poetistické poezie",
-                    "poznamka": "bezdrátová telegrafie, hravost, typografické experimenty"
+                    "poznamka": "bezdrátová telegrafie, hravost, typografické experimenty",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "poezie"
+                    },
+                    "detail": {
+                      "druh": "Lyrika; básnická sbírka vrcholného českého poetismu (1925; TSF = bezdrátová telegrafie).",
+                      "tema": "Hravost, radost ze života, láska, cestování, exotika, technické vynálezy a moderní velkoměsto (Paříž, přístavy, kavárny, cirkus).",
+                      "dej": "Sbírka nemá souvislý děj; jednotlivé básně (např. Počítadlo, Rébus, Svatební cesta, Abeceda) jsou založeny na volných asociacích, obraznosti a smyslovém prožitku světa, zbaveném tíhy sociálních problémů.",
+                      "prostredky": "Hravé experimenty s typografií a grafickou úpravou (spolupráce s K. Teigem), volný i pravidelný verš, slovní hříčky, nečekané metafory a přirovnání, lehkost a hudebnost."
+                    }
                   },
                   {
                     "nazev": "Maminka",
@@ -3876,6 +4519,11 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "R.U.R. (Rossum's Universal Robots)",
                     "zanr": "vědeckofantastické drama (utopie)",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "drama"
+                    },
                     "detail": {
                       "druh": "Drama; kolektivní sci-fi drama o předehře a třech dějstvích (1920), které proslavilo slovo „robot“.",
                       "tema": "Varování před nekontrolovaným technickým pokrokem, odlidštěním a touhou člověka nahradit Boha; co činí člověka člověkem.",
@@ -3886,6 +4534,11 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Bílá nemoc",
                     "zanr": "protifašistické drama",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "drama"
+                    },
                     "detail": {
                       "druh": "Drama; protifašistická hra o třech dějstvích (1937).",
                       "tema": "Střet jednotlivce – humanisty – s totalitní válečnou diktaturou; motivy fanatismu, moci, zbrojení a mravní odpovědnosti.",
@@ -3901,6 +4554,11 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Válka s mloky",
                     "zanr": "satirický sci-fi román (antiutopie)",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
                     "detail": {
                       "druh": "Epika; satirický vědeckofantastický a antiutopický román (1936).",
                       "tema": "Alegorické varování před fašismem, lidskou chamtivostí, kolonialismem a lhostejností mocností k rostoucí hrozbě.",
@@ -3914,8 +4572,19 @@ window.LITERATURA_DATA = [
                     "poznamka": "inženýr Prokop vynalezne ničivou trhavinu"
                   },
                   {
-                    "nazev": "Povídky z jedné a druhé kapsy",
-                    "zanr": "soubor detektivních a psychologických povídek"
+                    "nazev": "Povídky z jedné kapsy, Povídky z druhé kapsy",
+                    "zanr": "soubor detektivních a psychologických povídek",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; dva soubory krátkých detektivních a psychologických povídek (1929).",
+                      "tema": "Hledání pravdy, lidské spravedlnosti, zločinu a trestu v obyčejném životě; relativita lidského poznání a soucit s drobnými hříšníky.",
+                      "dej": "Soubory obsahují přes 40 krátkých příběhů, často vyprávěných u stolu v přátelské společnosti (např. Případ dr. Mejzlíka – o roli náhody při dopadení zloděje; Jasnovidec; Šlépěj; Poslední soud – o rozdílu mezi lidským a božím soudem; Ukradený kaktus; Případ s dítětem). Místo geniálního detektiva tu záhady řeší obyčejní policisté, soudci i náhoda.",
+                      "prostredky": "Často rámcová kompozice (vyprávění v hospodě či u krbu), živý hovorový jazyk, humor, ironie, noetický relativismus (každý vidí pravdu jinak), překvapivá a lidsky laskavá pointa."
+                    }
                   },
                   {
                     "nazev": "Hordubal",
@@ -3977,7 +4646,18 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Bylo nás pět",
                     "zanr": "humoristický román",
-                    "poznamka": "klukovská dobrodružství Petra Bajzy a jeho kamarádů"
+                    "poznamka": "klukovská dobrodružství Petra Bajzy a jeho kamarádů",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; humoristický román (napsán 1943 před autorovým odchodem do Terezína, vydán posmrtně 1946).",
+                      "tema": "Laskavý pohled na dětství, klukovská přátelství a život na českém maloměstě za první republiky očima malého chlapce.",
+                      "dej": "Syn majitele koloniálu Petr Bajza vypráví o svých každodenních dobrodružstvích se čtyřmi kamarády (Čeněk Jirsák, Antonín Bejval, Éda Kemlink a Josef Zilvar z chudobince). Kluci chodí do školy, vedou války s habrováky, chodí do biografu, sledují návštěvu cirkusu a tropí různé lumpárny, za které Petr dostává výprask od přísného, ale spravedlivého tatínka. V závěru Petr onemocní spálou a v horečce sní o fantastické cestě do Indie.",
+                      "prostredky": "Ich-forma malého chlapce, mistrovský jazykový humor – směs dětské naivity, hovorové mluvy, nářečí a přebíraných knižních či dospělých frází, epizodická kompozice, jemná ironie maloměstských poměrů."
+                    }
                   },
                   {
                     "nazev": "Muži v ofsajdu",
@@ -3987,6 +4667,28 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Okresní město",
                     "zanr": "románová pentalogie"
+                  }
+                ]
+              },
+              {
+                "jmeno": "Zdeněk Jirotka",
+                "zivot": "1911–2003",
+                "popis": "Spisovatel, fejetonista Lidových novin a rozhlasový autor, mistr suchého anglického humoru v české literatuře.",
+                "dila": [
+                  {
+                    "nazev": "Saturnin",
+                    "zanr": "humoristický román",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; humoristický román (1942).",
+                      "tema": "Oslava důvtipu, nadhledu a laskavého humoru v kontrastu s maloměšťáckým pokrytectvím a nudnými konvencemi.",
+                      "dej": "Mladý pražský úředník si najme svérázného sluhu Saturnina, který mu převrátí klidný život naruby – přestěhuje ho na hausbót a svými nečekanými kousky mu pomáhá zbavit se vypočítavé tety Kateřiny a jejího nesnesitelného syna Milouše. Společně se slečnou Barborou, doktorem Vlachem a dědečkem stráví léto na venkovské vile, kterou odřízne povodeň. Všichni si krátí čas vyprávěním historek, dědeček odhalí tetinu chamtivost a vypravěč získá lásku slečny Barbory.",
+                      "prostredky": "Ich-forma, suchý britský humor (inspirace J. K. Jeromem a P. G. Wodehousem), ironie, hyperbola, vtipné aforismy a přísloví tety Kateřiny, vložené příběhy, Kancelář pro uvádění románových příběhů na pravou míru."
+                    }
                   }
                 ]
               }
@@ -4004,6 +4706,11 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Osudy dobrého vojáka Švejka za světové války",
                     "zanr": "satirický protiválečný román (nedokončený – 4 díly)",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
                     "detail": {
                       "druh": "Epika; humoristický a satirický protiválečný román (1921–1923, nedokončen pro autorovu smrt).",
                       "tema": "Zesměšnění absurdity války, rakousko-uherské armády, byrokracie a mocenského aparátu.",
@@ -4057,6 +4764,11 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Rozmarné léto",
                     "zanr": "humoristická novela",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
                     "detail": {
                       "druh": "Epika; humoristická novela (1926), vrchol české imaginativní prózy.",
                       "tema": "Úsměvný pohled na klidný život tří přátel narušený příchodem kouzelníka a jeho krásné asistentky; motivy léta, snu, poklidné maloměstské nudy a lidské touhy.",
@@ -4067,7 +4779,18 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Markéta Lazarová",
                     "zanr": "baladický historický román",
-                    "poznamka": "loupeživí rytíři ve středověku, divoká vášeň a láska"
+                    "poznamka": "loupeživí rytíři ve středověku, divoká vášeň a láska",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; baladický historický román (1931), zfilmovaný Františkem Vláčilem.",
+                      "tema": "Střet drsného pohanského pudového světa a křesťanské pokory; vášnivá láska, čest, loupežnictví a pomsta v raném středověku.",
+                      "dej": "V zimní krajině středověkých Čech spolu soupeří loupeživé rody Kozlíka z Roháčku a chudého zemana Lazara. Kozlíkův syn Mikoláš unese Lazarovu dceru Markétu, původně zaslíbenou klášteru. Přes počáteční strach mezi nimi vzplane hluboká, divoká láska. Královské vojsko však Kozlíkův rod vyhubí – Kozlík i Mikoláš umírají. Markéta se vrací s dítětem k otci a vychovává syna spolu s dítětem Mikolášovy sestry Alexandry.",
+                      "prostredky": "Imaginativní, poetizovaný a archaický jazyk, bohaté metafory, přechodníky a inverze, vypravěč přímo vstupující do děje a oslovující čtenáře i postavy, drsná a smyslná baladická atmosféra."
+                    }
                   },
                   {
                     "nazev": "Pekař Jan Marhoul",
@@ -4088,6 +4811,11 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Petrolejové lampy",
                     "zanr": "psychologický román",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
                     "detail": {
                       "druh": "Epika; psychologický román s prvky naturalismu (1935, definitivně 1944).",
                       "tema": "Nenaplněná touha po lásce a mateřství, manželství bez citu, dědičná a pohlavní nemoc, maloměstská morálka na přelomu 19. a 20. století.",
@@ -4133,12 +4861,34 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Nikola Šuhaj loupežník",
                     "zanr": "baladický román",
-                    "poznamka": "legenda o nezranitelném zbojníkovi z Koločavy, který bohatým bral a chudým dával"
+                    "poznamka": "legenda o nezranitelném zbojníkovi z Koločavy, který bohatým bral a chudým dával",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; baladický román (1933), inspirovaný skutečným zbojníkem z Podkarpatské Rusi.",
+                      "tema": "Touha po svobodě, sociální bída Podkarpatské Rusi, vznik lidové legendy a zrada nejbližších pro peníze.",
+                      "dej": "Nikola Šuhaj z horské vesnice Koločavy uteče za 1. světové války z rakouské armády. Podle lidové pověsti mu stará čarodějnice dala zázračnou větvičku, díky níž je nezranitelný kulkou. Po válce se vrací ke své krásné ženě Eržice, ale kvůli pronásledování četníky se stane zbojníkem, který bohatým bere a chudým dává. Když četníci vypíší vysokou odměnu, Nikolu i jeho bratra Juru zradí a sekerami zabijí jeho vlastní kamarádi.",
+                      "prostredky": "Prolínání realistického obrazu drsné bídy s mýtem a lidovou legendou, lyrické popisy karpatské přírody, baladický tón, er-forma, ukrajinské a místní výrazy."
+                    }
                   },
                   {
                     "nazev": "Golet v údolí",
                     "zanr": "soubor tří povídek",
-                    "poznamka": "život ortodoxních Židů na Podkarpatské Rusi; O smutných očích Hany Karadžičové"
+                    "poznamka": "život ortodoxních Židů na Podkarpatské Rusi; O smutných očích Hany Karadžičové",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; soubor tří próz (dvě povídky – Zázrak s Julčou, Událost v mikve – a novela O smutných očích Hany Karadžičové, 1937).",
+                      "tema": "Zanikající svět chudých ortodoxních Židů na Podkarpatské Rusi; střet přísných náboženských tradic s moderním světem a láskou.",
+                      "dej": "V nejznámější novele O smutných očích Hany Karadžičové odejde židovská dívka Hana z chudé vesnice Polana do Ostravy, kde pozná moderní život a zamiluje se do nevěřícího Žida Ivo Karadžiče. Když se vrátí domů oznámit sňatek, ortodoxní komunita včetně její rodiny ji zavrhne a truchlí za ni jako za mrtvou. Hana odjíždí se svým mužem – získala svobodu, ale v jejích očích zůstává navždy smutek ze ztráty kořenů.",
+                      "prostredky": "Er-forma, laskavý humor i tragický podtext, bohatý jazyk s výrazy z jidiš a hebrejštiny (golet = vyhnanství, mikve = rituální lázeň), plastický obraz zaniklé kultury."
+                    }
                   },
                   {
                     "nazev": "Anna proletářka",
@@ -4210,6 +4960,21 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Kat a blázen",
                     "zanr": "protifašistická satirická hra"
+                  },
+                  {
+                    "nazev": "Caesar",
+                    "zanr": "protifašistická satirická hra",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "drama"
+                    },
+                    "detail": {
+                      "druh": "Drama; avantgardní protifašistická satirická revue se zpěvy (1932), hudba Jaroslav Ježek.",
+                      "tema": "Zesměšnění diktatury, válečného štváčství a politického populismu; varování před nástupem fašismu v Evropě 30. let.",
+                      "dej": "V antickém Římě se stárnoucí diktátor Julius Caesar chystá vyvolat válku a nechat se korunovat císařem, zatímco spiklenci chystají atentát. Do vysoké politiky omylem zasahují dva prosťáčci – otroci Bulva a Papulus (hraní V+W), kteří se snaží přežít, vtipně komentují dění a nevědomky hatí plány mocných.",
+                      "prostredky": "Historická maska pro aktuální politickou satiru (narážky na Mussoliniho a Hitlera), slovní hříčky, improvizované předscény, jazzové písně J. Ježka (Ezop a brabenec, Evropa volá), inteligentní dadaistický humor."
+                    }
                   }
                 ]
               },
@@ -4272,7 +5037,19 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Smrt je mým řemeslem",
                     "zanr": "psychologický román",
-                    "poznamka": "fiktivní zpověď velitele Osvětimi Rudolfa Langa (podle R. Hösse)"
+                    "poznamka": "fiktivní zpověď velitele Osvětimi Rudolfa Langa (podle R. Hösse)",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "A. J. Liehm"
+                    },
+                    "detail": {
+                      "druh": "Epika; psychologický válečný román (1952), inspirovaný životopisem velitele Osvětimi Rudolfa Hösse.",
+                      "tema": "Zrod masového vraha skrze bezvýhradnou poslušnost, autoritářskou výchovu a byrokratické myšlení („banalita zla“).",
+                      "dej": "Román sleduje život Rudolfa Langa od dětství pod krutým, fanaticky přísným otcem přes účast v 1. světové válce a vstup do NSDAP a SS až po jmenování velitelem koncentračního tábora Osvětim. Lang dostane rozkaz vybudovat továrnu na masové vyhlazování Židů. K úkolu přistupuje bez osobní nenávisti, čistě technicky a „svědomitě“ jako úředník plnící rozkaz, přičemž doma je vzorným otcem rodiny. Po válce je odsouzen a popraven, aniž do konce pochopí svou morální vinu.",
+                      "prostredky": "Ich-forma (fiktivní zpověď), věcný, chladný a bezcitný styl zdůrazňující děsivý kontrast mezi technickou mluvou a rozsahem zločinů, chronologická kompozice."
+                    }
                   }
                 ]
               },
@@ -4284,7 +5061,19 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Jeden den Ivana Děnisoviče",
                     "zanr": "novela",
-                    "poznamka": "všední den vězně v sovětském gulagu"
+                    "poznamka": "všední den vězně v sovětském gulagu",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "S. Machonin"
+                    },
+                    "detail": {
+                      "druh": "Epika; novela s autobiografickými prvky (1962), první otevřené svědectví o sovětských gulazích vydané v SSSR.",
+                      "tema": "Přežití a uchování lidské důstojnosti v nelidských podmínkách sovětského pracovního tábora; nespravedlnost totalitního systému.",
+                      "dej": "Novela zachycuje od budíčku po večerku jeden běžný, mrazivý zimní den vězně Ivana Děnisoviče Šuchova, který byl za války nespravedlivě odsouzen na deset let za údajnou špionáž po útěku z německého zajetí. Šuchov usiluje o každodenní drobnosti: vyhnout se korekci, sehnat přídavek kaše, uchránit kus chleba a dobře odvést zednickou práci na stavbě v krutém mrazu. Večer usíná spokojený – prožil „skoro šťastný“ den z tisíců podobných.",
+                      "prostredky": "Er-forma těsně spjatá s vnitřním pohledem hlavní postavy, jednota času a místa (jeden den v táboře), syrový hovorový jazyk a táborový slang, nepatetický a věcný tón."
+                    }
                   },
                   {
                     "nazev": "Souostroví Gulag",
@@ -4312,13 +5101,7 @@ window.LITERATURA_DATA = [
                 "dila": [
                   {
                     "nazev": "Hlava XXII",
-                    "zanr": "satirický protiválečný román",
-                    "detail": {
-                      "druh": "Epika; satirický protiválečný román s prvky černého humoru a absurdity (1961).",
-                      "tema": "Nesmyslnost války a vojenské byrokracie, touha jedince přežít v absurdním systému.",
-                      "dej": "Bombardovací letec John Yossarian slouží za 2. světové války na italském ostrově Pianosa. Chce se za každou cenu vyhnout dalším náletům, ale velitel plukovník Cathcart neustále zvyšuje počet povinných bojových letů. Podle paragrafu „Hlava XXII“ může být z bojů uvolněn jen blázen – jenže kdo o uvolnění požádá, prokazuje strach o život, tedy zdravý rozum, a proto musí létat dál. Kolem Yossariana vládne absurdní svět včetně podnikavého Mila Minderbindera, který obchoduje i s nepřítelem. Yossarian nakonec dezertuje do Švédska.",
-                      "prostredky": "Nechronologická, mozaiková kompozice (události se vracejí a doplňují z různých úhlů), černý humor, paradox, absurdita, groteska, satira, hovorový a vulgární jazyk."
-                    }
+                    "zanr": "satirický protiválečný román"
                   }
                 ]
               },
@@ -4330,7 +5113,134 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Sophiina volba",
                     "zanr": "psychologický román",
-                    "poznamka": "Polka Sophie poznamenaná hrůznou volbou mezi dvěma dětmi v Osvětimi"
+                    "poznamka": "Polka Sophie poznamenaná hrůznou volbou mezi dvěma dětmi v Osvětimi",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "R. Nenadál"
+                    },
+                    "detail": {
+                      "druh": "Epika; psychologický román s tématem holokaustu (1979).",
+                      "tema": "Ničivý pocit viny přeživších holokaustu, absolutní zlo nacismu, zničující láska a otázka lidské paměti.",
+                      "dej": "Mladý americký spisovatel Stingo se v roce 1947 v Brooklynu spřátelí s krásnou Polkou Sophií Zawistowskou, která přežila Osvětim, a jejím židovským milencem, geniálním, ale paranoidně schizofrenním Nathanem. Postupně se odhaluje Sophiina minulost až k nejstrašnějšímu tajemství: při příjezdu do Osvětimi ji sadistický esesman donutil vybrat si, které ze dvou dětí smí žít a které půjde do plynu – Sophie obětovala malou dceru Evu, a později přišla i o syna. Neschopna unést vinu a Nathanovo šílenství, spáchá s ním společnou sebevraždu.",
+                      "prostredky": "Ich-forma vypravěče Stinga, prolínání časových rovin (poválečný New York × válka v Polsku a Osvětimi), postupné odkrývání tajemství (analytická kompozice), detailní psychologická analýza."
+                    }
+                  }
+                ]
+              },
+              {
+                "jmeno": "Patrick Ryan",
+                "zivot": "1916–1997",
+                "popis": "Britský spisovatel a humorista, autor slavné satirické parodie na válečné memoáry.",
+                "dila": [
+                  {
+                    "nazev": "Jak jsem vyhrál válku",
+                    "zanr": "humoristický protiválečný román",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "F. Vrba"
+                    },
+                    "detail": {
+                      "druh": "Epika; humoristický a satirický protiválečný román (1963).",
+                      "tema": "Zesměšnění vojenského hrdinství, armádní byrokracie, tupého velení a absurdity 2. světové války.",
+                      "dej": "Neschopný, naivní a směšně horlivý britský poručík Ernest Goodbody vede svou četu přes severní Afriku, Itálii, Francii až do Německa. Díky své neuvěřitelné hlouposti a sérii groteskních omylů neustále ohrožuje vlastní muže, ale shodou bláznivých náhod vždy přežije a nakonec se mu dokonce připíše zásluha za dobytí posledního neporušeného mostu přes Rýn.",
+                      "prostredky": "Ich-forma (parodie patetických válečných memoárů generálů), typický britský suchý a černý humor, ironie, groteska, komický kontrast mezi Goodbodyho přesvědčením o vlastní genialitě a skutečností."
+                    }
+                  }
+                ]
+              },
+              {
+                "jmeno": "John Boyne",
+                "zivot": "nar. 1971",
+                "popis": "Irský spisovatel, proslulý románem zachycujícím hrůzy holokaustu dětskýma očima.",
+                "dila": [
+                  {
+                    "nazev": "Chlapec v pruhovaném pyžamu",
+                    "zanr": "válečný román (podobenství)",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "J. Stuchlíková"
+                    },
+                    "detail": {
+                      "druh": "Epika; válečný román s prvky podobenství (2006).",
+                      "tema": "Hrůzy holokaustu nahlížené očima nevinného dítěte; přátelství přes hranice nenávisti a tragický kontrast dětské naivity a reality vyhlazovacího tábora.",
+                      "dej": "Devítiletý Bruno, syn nacistického důstojníka, se z Berlína přestěhuje k domu u plotu, za kterým žijí lidé v „pruhovaných pyžamech“ (koncentrační tábor Osvětim, kterému Bruno říká Ou-Svíč). U plotu se tajně spřátelí se stejně starým židovským chlapcem Šmuelem. Před odjezdem rodiny se Bruno převlékne do pruhovaného mundúru a podleze plot, aby Šmuelovi pomohl hledat ztraceného otce. Oba chlapci se dostanou do pochodu vězňů a ruku v ruce zahynou v plynové komoře.",
+                      "prostredky": "Er-forma z perspektivy dítěte, naivní jazyk a dětské komolení pojmů (Fýrer, Ou-Svíč), dramatická ironie (čtenář chápe hrůzu, kterou Bruno nechápe), silná kontrastní pointa."
+                    }
+                  }
+                ]
+              },
+              {
+                "jmeno": "Eva Weaverová",
+                "zivot": "nar. 1966",
+                "popis": "Německo-britská spisovatelka zabývající se lidskými osudy za 2. světové války.",
+                "dila": [
+                  {
+                    "nazev": "Loutkář z ghetta",
+                    "zanr": "historický válečný román",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "J. Balek"
+                    },
+                    "detail": {
+                      "druh": "Epika; historický válečný román (2013).",
+                      "tema": "Naděje, lidskost a síla umění uprostřed hrůz varšavského ghetta a války; dopad válečného traumatu na další generace a odpuštění.",
+                      "dej": "První dějová linie sleduje nadaného židovského chlapce Miku, který po dědečkovi zdědí kabát s loutkami a ve varšavském ghettu svými představeními přináší radost dětem. Později je donucen hrát pro německého důstojníka Maxe. Druhá linie sleduje samotného Maxe na východní frontě, v sovětském zajetí a po letech jeho vnuka, který se snaží rozluštit dědečkovo tajemství a spojit minulost obou rodin.",
+                      "prostredky": "Střídání dvou časových rovin a vypravěčských perspektiv (Mika a Max), silná symbolika loutek a kabátu jako nositelů paměti a naděje, emotivní a přístupný styl."
+                    }
+                  }
+                ]
+              },
+              {
+                "jmeno": "Bernhard Schlink",
+                "zivot": "nar. 1944",
+                "popis": "Německý právník a spisovatel, tematizující vyrovnávání poválečné generace s nacistickou vinou.",
+                "dila": [
+                  {
+                    "nazev": "Předčítač",
+                    "zanr": "psychologický román",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "T. Kafka"
+                    },
+                    "detail": {
+                      "druh": "Epika; psychologický román (1995).",
+                      "tema": "Vina, hanba a vyrovnávání poválečné německé generace s holokaustem; střet lásky a morálního odsouzení, význam gramotnosti.",
+                      "dej": "Patnáctiletý Michael Berg prožije v 50. letech vášnivý milostný poměr se starší tramvajovou průvodčí Hannou Schmitzovou, jíž musí před milováním nahlas předčítat knihy. Hanna náhle zmizí. Po letech ji student práv Michael znovu spatří na lavici obžalovaných jako bývalou dozorkyni koncentračního tábora. Michael pochopí její tajemství – Hanna je negramotná a ze studu raději přijme doživotní trest, než aby se přiznala, že zprávu nemohla napsat. Michael jí do vězení roky posílá nahrané kazety s literaturou, díky nimž se Hanna naučí číst; před propuštěním však spáchá sebevraždu.",
+                      "prostredky": "Ich-forma, třídílná kompozice sledující velký časový oblouk, střízlivý, věcný a citově zdrženlivý styl, hluboké morální a právní otázky bez jednoduchých soudů."
+                    }
+                  }
+                ]
+              },
+              {
+                "jmeno": "Simon Mawer",
+                "zivot": "1948–2025",
+                "popis": "Britský spisovatel, autor mezinárodně úspěšného románu inspirovaného brněnskou vilou Tugendhat.",
+                "dila": [
+                  {
+                    "nazev": "Skleněný pokoj",
+                    "zanr": "historický a společenský román",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "L. Novák"
+                    },
+                    "detail": {
+                      "druh": "Epika; historický a společenský román (2009), inspirovaný historií brněnské vily Tugendhat.",
+                      "tema": "Osudy střední Evropy 20. století (první republika, nacismus, holokaust, komunismus, rok 1989) zrcadlící se v historii jednoho výjimečného modernistického domu.",
+                      "dej": "Na sklonku 20. let si bohatý židovský průmyslník Viktor Landauer a jeho žena Liesel nechají v československém městě (Brně) postavit avantgardní funkcionalistickou vilu od německého architekta von Abta s velkolepým Skleněným pokojem. Poklidný život a složité milostné vztahy (Liesel a její přítelkyně Hana) přeruší nástup nacismu – rodina musí uprchnout do exilu. Vila postupně slouží nacistickému ústavu, sovětským vojákům i socialistickému rehabilitačnímu středisku, až se do ní po pádu komunismu vrací stará Liesel a Hana.",
+                      "prostredky": "Er-forma, prolnutí fiktivních osudů se skutečnými dějinami Československa, dům a jeho skleněná stěna jako hlavní symbol otevřenosti, paměti a dějinných zvratů, střídání časových rovin."
+                    }
                   }
                 ]
               }
@@ -4368,13 +5278,7 @@ window.LITERATURA_DATA = [
                 "dila": [
                   {
                     "nazev": "Cizinec",
-                    "zanr": "existenciální novela (román)",
-                    "detail": {
-                      "druh": "Epika; existenciální novela / krátký román (1942).",
-                      "tema": "Absurdita lidské existence, odcizení jedince od společenských konvencí a pokrytectví; otázka viny a pravdivosti k sobě samému.",
-                      "dej": "Úředník Meursault v Alžíru prožívá život s naprostou citovou lhostejností – na pohřbu matky nepláče, druhý den jde na pláž a na komedii se svou přítelkyní Marií. Na rozpálené pláži v oslnění sluncem bez jasného motivu zastřelí Araba. U soudu se méně řeší samotná vražda a mnohem víc jeho „bezcitnost“ na matčině pohřbu. Meursault odmítá hrát pokryteckou lítost, je odsouzen k smrti a před popravou nalézá klid v přijetí lhostejného světa.",
-                      "prostredky": "Ich-forma, strohý, věcný, citově nezabarvený styl krátkých vět, rozdělení na dvě symetrické části (před vraždou a vězení/soud), symbolika spalujícího slunce, vnitřní monolog."
-                    }
+                    "zanr": "existenciální novela (román)"
                   },
                   {
                     "nazev": "Mor",
@@ -4394,13 +5298,7 @@ window.LITERATURA_DATA = [
                 "dila": [
                   {
                     "nazev": "Čekání na Godota",
-                    "zanr": "absurdní drama",
-                    "detail": {
-                      "druh": "Drama; absurdní drama (tragikomedie) o dvou jednáních (1952).",
-                      "tema": "Marnost lidského čekání na smysl, spásu či vykoupení; pomíjivost času, samota a neschopnost jednat.",
-                      "dej": "Dva tuláci Vladimír a Estragon čekají u osamělého stromu na tajemného pana Godota, o němž nevědí, kdo přesně je ani co jim přinese. Čas si krátí nesouvislými rozhovory, hádkami a drobnými hrami. Kolem projdou tyran Pozzo a jeho zotročený sluha Lucky. Večer přijde chlapec se vzkazem, že Godot dnes nepřijde, ale zítra určitě. Ve druhém dějství se téměř totéž opakuje – tuláci se rozhodnou odejít, ale nepohnou se z místa.",
-                      "prostredky": "Absence klasického děje a rozuzlení, kruhová kompozice, prázdné a absurdní dialogy, opakování replik, kontrastní dvojice postav (přemýšlivý Vladimír × tělesný Estragon; pán Pozzo × otrok Lucky), minimální scéna."
-                    }
+                    "zanr": "absurdní drama"
                   },
                   {
                     "nazev": "Konec hry",
@@ -4443,6 +5341,29 @@ window.LITERATURA_DATA = [
                     "nazev": "Fyzikové",
                     "zanr": "groteskní komedie",
                     "poznamka": "odpovědnost vědců za zneužití objevů, děj v blázinci"
+                  }
+                ]
+              },
+              {
+                "jmeno": "Tennessee Williams",
+                "zivot": "1911–1983",
+                "popis": "Americký dramatik z amerického Jihu, autor psychologických her o rodinných konfliktech a iluzích, dvojnásobný držitel Pulitzerovy ceny.",
+                "dila": [
+                  {
+                    "nazev": "Kočka na rozpálené plechové střeše",
+                    "zanr": "psychologické drama",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "drama",
+                      "preklad": "M. Lukeš"
+                    },
+                    "detail": {
+                      "druh": "Drama; americké psychologické drama o třech dějstvích (1955), oceněné Pulitzerovou cenou.",
+                      "tema": "Rodinná přetvářka a lež („přelud“), chamtivost po dědictví, citová osamělost, potlačovaná sexualita a strach ze smrti.",
+                      "dej": "Na bohaté jižanské plantáži se schází rodina k narozeninám umírajícího otce (Taťky), který netuší, že má nevyléčitelnou rakovinu. O jeho dědictví usiluje starší syn Gooper s manželkou Mae. Mladší, oblíbený syn Brick je však zlomený sebevraždou svého nejlepšího přítele Skippera, pije a odmítá svou vášnivou manželku Maggie („Kočku“). Během jediné dusné noci prasknou všechny rodinné lži a Maggie ve snaze zachránit manželství i dědictví oznámí smyšlené těhotenství.",
+                      "prostredky": "Jednota místa a času (jeden pokoj během jednoho večera), vypjaté psychologické dialogy a dlouhé monology, dusná atmosféra amerického Jihu, symbolika „kočky na rozpálené plechové střeše“ (boj o přežití a lásku)."
+                    }
                   }
                 ]
               }
@@ -4502,13 +5423,7 @@ window.LITERATURA_DATA = [
                 "dila": [
                   {
                     "nazev": "Kdo chytá v žitě",
-                    "zanr": "román",
-                    "detail": {
-                      "druh": "Epika; psychologický román o dospívání (1951).",
-                      "tema": "Krize dospívání, hledání opravdovosti, odpor proti pokrytectví světa dospělých a snaha ochránit dětskou nevinnost.",
-                      "dej": "Šestnáctiletý Holden Caulfield je před Vánoci vyloučen z další soukromé školy. Místo aby šel domů, toulá se tři dny po New Yorku, setkává se se známými, učitelem i prostitutkou a všude naráží na faleš a osamělost. Jediným člověkem, kterému rozumí, je jeho mladší sestra Phoebe; jí svěří svůj sen stát se „tím, kdo chytá v žitě“ děti hrající si u okraje propasti. Nakonec se psychicky zhroutí a vypráví svůj příběh ze sanatoria.",
-                      "prostredky": "Ich-forma, hovorový jazyk a slang americké mládeže, časté opakování obratů, asociativní vyprávění s odbočkami, retrospektiva, symbolika žitného pole a červené lovecké čepice."
-                    }
+                    "zanr": "román"
                   }
                 ]
               },
@@ -4521,6 +5436,52 @@ window.LITERATURA_DATA = [
                     "nazev": "Šťastný Jim",
                     "zanr": "satirický román",
                     "poznamka": "mladý univerzitní asistent Jim Dixon proti akademickému snobství"
+                  }
+                ]
+              },
+              {
+                "jmeno": "Ken Elton Kesey",
+                "zivot": "1935–2001",
+                "popis": "Americký spisovatel blízký beatnikům a kontrakultuře 60. let, kritik manipulace a potlačování svobody.",
+                "dila": [
+                  {
+                    "nazev": "Vyhoďme ho z kola ven",
+                    "zanr": "psychologický román",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "J. Kořán"
+                    },
+                    "detail": {
+                      "druh": "Epika; psychologický román (1962), slavně zfilmovaný Milošem Formanem jako Přelet nad kukaččím hnízdem.",
+                      "tema": "Střet svobodného jedince s represivní a manipulativní institucí (alegorie totalitní společnosti); lidská důstojnost, odvaha a přátelství.",
+                      "dej": "Do psychiatrické léčebny ovládané chladnou a panovačnou vrchní sestrou Ratchedovou přichází živelný buřič Randle Patrick McMurphy, který předstírá duševní chorobu, aby unikl pracovnímu táboru. McMurphy postupně probouzí v ustrašených pacientech sebevědomí, organizuje výlet na ryby i tajný noční večírek. Po tragické sebevraždě mladého Billyho Bibbitana napadne sestru Ratchedovou a za trest podstoupí lobotomii. Jeho indiánský přítel, „hluchoněmý“ náčelník Bromden, ho z milosti udusí, vyrazí těžkým pultem okno a uteče na svobodu.",
+                      "prostredky": "Ich-forma vypravěče náčelníka Bromdena (halucinace a metafora „Kombajnu“ jako odlidštěného systému), hovorový a expresivní jazyk, tragikomický tón, symbolika svobody."
+                    }
+                  }
+                ]
+              },
+              {
+                "jmeno": "William Golding",
+                "zivot": "1911–1993",
+                "popis": "Britský spisovatel a nositel Nobelovy ceny (1983), zkoumající temné stránky lidské přirozenosti.",
+                "dila": [
+                  {
+                    "nazev": "Pán much",
+                    "zanr": "antiutopický psychologický román",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "H. Kovályová"
+                    },
+                    "detail": {
+                      "druh": "Epika; antiutopický psychologický román – anti-robinsonáda (1954).",
+                      "tema": "Křehkost lidské civilizace a demokracie; skrytá krutost a temná stránka lidské povahy, boj rozumu a řádu se surovou touhou po moci.",
+                      "dej": "Během války ztroskotá na pustém tropickém ostrově letadlo s anglickými školáky. Chlapci si nejprve zvolí za vůdce rozumného Ralpha, který s pomocí chytrého, ale šikanovaného Čuňase prosazuje pořádek a udržování signálního ohně. Postupně však získává převahu agresivní Jack a jeho lovci. Strach z domnělé „obludy“ rozloží společenství; chlapci propadnou divošství, zabijí citlivého Simona i Čuňase a uspořádají štvanici na Ralpha. V poslední chvíli je na pláži zachrání britský námořní důstojník.",
+                      "prostredky": "Er-forma, silná symbolika (lastura = demokracie a řád, Čuňasovy brýle = rozum, prasečí hlava na kůlu = Pán much / Belzebub – zlo v člověku), postupná gradace napětí a násilí, parodie dobrodružných románů pro mládež."
+                    }
                   }
                 ]
               }
@@ -4570,7 +5531,19 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Jméno růže",
                     "zanr": "postmoderní historický a detektivní román",
-                    "poznamka": "františkán Vilém z Baskervillu vyšetřuje vraždy ve středověkém klášteře"
+                    "poznamka": "františkán Vilém z Baskervillu vyšetřuje vraždy ve středověkém klášteře",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "Z. Frýbort"
+                    },
+                    "detail": {
+                      "druh": "Epika; postmoderní historický a detektivní román (1980).",
+                      "tema": "Hledání pravdy, moc vědění a cenzury, spor rozumu a dogmatismu (smích jako hrozba autoritě), středověké náboženské spory.",
+                      "dej": "Roku 1327 přijíždí do severoitalského benediktinského opatství učený františkán Vilém z Baskervillu se svým mladým žákem Adsonem z Melku. Během sedmi dnů zde za záhadných okolností zemře několik mnichů. Vilém za pomoci logiky odhalí, že všechny vraždy souvisejí s tajným labyrintem klášterní knihovny a ztraceným druhým dílem Aristotelovy Poetiky o komedii a smíchu. Slepý knihovník Jorge z Burgosu knihu otrávil, aby ji skryl před lidmi; při konfrontaci strhne lampu a celá knihovna shoří.",
+                      "prostredky": "Postmoderní mnohovrstevnost (detektivka + historický román + filozofický traktát), ich-forma (vzpomínky starého Adsona), rámcová kompozice rukopisu, latinské citace a intertextovost (odkazy na Sherlocka Holmese i Borgese), členění podle sedmi dnů a klášterních hodinek."
+                    }
                   },
                   {
                     "nazev": "Foucaultovo kyvadlo",
@@ -4586,6 +5559,12 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "451 stupňů Fahrenheita",
                     "zanr": "antiutopický sci-fi román",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "J. Emmerová"
+                    },
                     "detail": {
                       "druh": "Epika; vědeckofantastický antiutopický román (1953); název udává teplotu, při níž hoří papír.",
                       "tema": "Varování před cenzurou, ztrátou kritického myšlení a pasivním konzumem masové zábavy; hodnota knih a lidské paměti.",
@@ -4606,7 +5585,19 @@ window.LITERATURA_DATA = [
                 "dila": [
                   {
                     "nazev": "Hobit aneb Cesta tam a zase zpátky",
-                    "zanr": "fantasy román"
+                    "zanr": "fantasy román",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "F. Vrba"
+                    },
+                    "detail": {
+                      "druh": "Epika; dobrodružný fantasy román (1937), úvod do mytologického světa Středozemě.",
+                      "tema": "Proměna obyčejného, pohodlného jedince v odvážného hrdinu; přátelství, důvtip, varování před chamtivostí (dračí nemoc) a válkou.",
+                      "dej": "Čaroděj Gandalf a třináct trpaslíků vedených Thorinem Pavézou přesvědčí poklidného hobita Bilba Pytlíka, aby se stal jejich „lupičem“ na výpravě k Osamělé hoře, kterou obsadil drak Šmak. Cestou Bilbo čelí zlobrům, skřetům a obřím pavoukům, v hádankovém souboji s Glumem získá kouzelný Prsten neviditelnosti a lstí přelstí lesní elfy. U Osamělé hory odhalí drakovo slabé místo, snaží se odvrátit krvavou Bitvu pěti armád a po všech zkouškách se vrací domů do Kraje jako změněný hobit.",
+                      "prostredky": "Er-forma s laskavým, pohádkově vypravěčským tónem, propracovaná mytologie (mapy, runy, písně a hádanky), postupný přechod od lehčího pohádkového úvodu k vážnému epickému vyvrcholení."
+                    }
                   },
                   {
                     "nazev": "Pán prstenů",
@@ -4638,6 +5629,98 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Vykoupení z věznice Shawshank",
                     "zanr": "novela"
+                  }
+                ]
+              },
+              {
+                "jmeno": "John Irving",
+                "zivot": "nar. 1942",
+                "popis": "Americký prozaik, mistr rozsáhlých humanistických románů s prvky černého humoru a závažnými etickými otázkami.",
+                "dila": [
+                  {
+                    "nazev": "Pravidla moštárny",
+                    "zanr": "společenský a psychologický román",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "M. Košťál"
+                    },
+                    "detail": {
+                      "druh": "Epika; rozsáhlý společenský a psychologický román (1985).",
+                      "tema": "Hledání vlastního místa ve světě, etické dilema interrupcí, otcovství a odpovědnost; střet psaných pravidel s realitou lidského života.",
+                      "dej": "Sirotek Homer Wells vyrůstá v sirotčinci v St. Cloud's v Maine pod vedením svérázného lékaře Wilbura Larche, který kromě porodů provádí tajné, tehdy nezákonné potraty a chce z Homera vychovat svého nástupce. Homer se s jeho praxí neztotožňuje, opustí sirotčinec a odejde pracovat na jablečnou farmu s mladým párem Candy a Wallym. Když Wally odejde do války a vrátí se ochrnutý, Homer s Candy prožije dlouhý tajný vztah. Po smrti doktora Larche a bolestných životních zkušenostech se Homer vrací do St. Cloud's, aby převzal jeho místo.",
+                      "prostredky": "Er-forma, bohatá kronikářská stavba přes několik desetiletí, laskavý i černý humor, silná psychologie postav, opakující se motivy a symbolika pravidel vyvěšených v moštárně (která nikdo nečetl a nedodržoval)."
+                    }
+                  }
+                ]
+              },
+              {
+                "jmeno": "Paulo Coelho",
+                "zivot": "nar. 1947",
+                "popis": "Brazilský spisovatel, autor celosvětově populárních filozofických a duchovně laděných próz.",
+                "dila": [
+                  {
+                    "nazev": "Alchymista",
+                    "zanr": "filozofický alegorický román",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "P. Lidmilová"
+                    },
+                    "detail": {
+                      "druh": "Epika; filozofický alegorický román / pohádka pro dospělé (1988).",
+                      "tema": "Hledání vlastního životního poslání („Osobního příběhu“), odvaha jít za svým snem, naslouchání srdci a znamením světa.",
+                      "dej": "Andaluský pastýř Santiago má opakující se sen o pokladu u egyptských pyramid. Prodá své stádo a vydá se do Afriky. Cestou je okraden, pracuje u obchodníka s křišťálem, pozná Angličana hledajícího alchymistu, v pouštní oáze se zamiluje do Fatimy a setká se se skutečným Alchymistou, který ho učí rozumět „Duši světa“. U pyramid zjistí, že skutečný poklad je zakopán doma ve Španělsku u kostelíka, kde sen poprvé měl – pravou hodnotou však byla samotná cesta.",
+                      "prostredky": "Er-forma, jednoduchý a srozumitelný styl plný aforismů a životních mouder, alegorie, pohádkové a duchovní motivy, kruhová kompozice (cesta zpět domů)."
+                    }
+                  }
+                ]
+              },
+              {
+                "jmeno": "Arkadij a Boris Strugačtí",
+                "zivot": "Arkadij 1925–1991, Boris 1933–2012",
+                "popis": "Ruští bratři, nejvýznamnější autoři sovětské filozofické sci-fi.",
+                "dila": [
+                  {
+                    "nazev": "Piknik u cesty (Stalker)",
+                    "zanr": "filozofický sci-fi román (novela)",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "M. Uhlířová"
+                    },
+                    "detail": {
+                      "druh": "Epika; filozofický sci-fi román / novela (1972), předloha kultovního filmu Andreje Tarkovského Stalker.",
+                      "tema": "Setkání lidstva s nepochopitelným tajemstvím, lidská chamtivost a touha po štěstí; bezvýznamnost člověka ve vesmíru.",
+                      "dej": "Po záhadné „Návštěvě“ mimozemšťanů zůstalo na Zemi šest nebezpečných Pásem plných smrtících anomálií a podivných artefaktů – jako odpadky po „pikniku u cesty“. Nelegální průvodci zvaní stalkeři do Pásma pronikají a vynášejí cenné předměty. Zkušený stalker Redrick Schuhart (Ryšoun) se nakonec vydá k legendární Zlaté kouli, která prý plní nejskrytější přání, aby vyléčil svou zmutovanou dceru. Za cenu smrti mladého společníka ke kouli dojde a v zoufalství vysloví jediné přání: „Štěstí pro všechny, zadarmo, a ať nikdo neodejde s prázdnou!“",
+                      "prostredky": "Střídání ich-formy a er-formy, syrový hovorový jazyk, temná tajemná atmosféra Pásma, filozofická metafora (mimozemšťané si lidí vůbec nevšimli), otevřený závěr."
+                    }
+                  }
+                ]
+              },
+              {
+                "jmeno": "Andrzej Sapkowski",
+                "zivot": "nar. 1948",
+                "popis": "Polský spisovatel fantasy, autor světoznámé ságy o zaklínači Geraltovi z Rivie.",
+                "dila": [
+                  {
+                    "nazev": "Zaklínač I. – Poslední přání",
+                    "zanr": "soubor fantasy povídek",
+                    "maturita": {
+                      "okruh": 3,
+                      "oblast": "svetova",
+                      "forma": "proza",
+                      "preklad": "S. Komárek a J. Pilch"
+                    },
+                    "detail": {
+                      "druh": "Epika; soubor fantasy povídek s rámcovým příběhem (1993), úvodní kniha ságy o zaklínači.",
+                      "tema": "Relativita dobra a zla („menší zlo“), lidská intolerance vůči odlišnosti, osud, láska a přátelství; dekonstrukce klasických pohádek.",
+                      "dej": "Rámcový příběh Hlas rozumu zachycuje zaklínače Geralta z Rivie – mutanta a nájemného lovce nestvůr – jak se zotavuje ve svatyni bohyně Melitelé a vzpomíná na své zakázky. V jednotlivých povídkách (Zaklínač, Zrnko pravdy, Menší zlo, Otázka ceny, Konec světa, Poslední přání) se střetává se strigou, prokletým netvorem, čarodějkou Yennefer i lidskou krutostí, která často převyšuje zrůdnost samotných monster.",
+                      "prostredky": "Rámcová kompozice, er-forma, spojení epické fantasy s ironií a moderními dialogy, parodické parafráze známých pohádek (Kráska a zvíře, Sněhurka), slovanské mytologické motivy, morální nejednoznačnost postav."
+                    }
                   }
                 ]
               }
@@ -4700,7 +5783,18 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Modlitba pro Kateřinu Horovitzovou",
                     "zanr": "novela",
-                    "poznamka": "skupina bohatých židovských zajatců a mladá tanečnice, která se v posledním okamžiku vzepře"
+                    "poznamka": "skupina bohatých židovských zajatců a mladá tanečnice, která se v posledním okamžiku vzepře",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; psychologická novela s tématem holokaustu (1964), inspirovaná skutečnou událostí z roku 1943.",
+                      "tema": "Cynismus a podvod nacistické mašinerie, strach a iluze obětí versus morální hrdinství jedince v posledním okamžiku života.",
+                      "dej": "Skupina dvaceti bohatých židovských obchodníků s americkým pasem je zajata v Itálii. Nacistický důstojník Bedřich Brenske jim slibuje výměnu za německé zajatce a postupně z nich pod různými záminkami vyláká veškeré jejich peníze ze švýcarských bank. V Osvětimi se ke skupině na přímluvu jednoho z nich připojí krásná mladá tanečnice Kateřina Horovitzová. Vlak však nakonec končí v plynových komorách. Zatímco muži pasivně doufají v zázrak, Kateřina v šatně před smrtí vytrhne esesmanovi pistoli a zastřelí ho, čímž se vzepře ponížení.",
+                      "prostredky": "Er-forma, napínavé a zdvořile chladné dialogy skrývající děsivou lež (Brenske), symbolika židovských modliteb a rituálů, dramatická gradace k závěrečné vzpouře."
+                    }
                   },
                   {
                     "nazev": "Démanty noci",
@@ -4720,6 +5814,11 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Spalovač mrtvol",
                     "zanr": "psychologický hororový román (novela)",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
                     "detail": {
                       "druh": "Epika; psychologický román s prvky hororu a černé grotesky (1967).",
                       "tema": "Proměna zdánlivě spořádaného maloměšťáka ve fanatického nacistického vraha; manipulace, pokrytectví a zlo skryté za zdvořilou maskou.",
@@ -4742,7 +5841,18 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Smrt krásných srnců",
                     "zanr": "soubor autobiografických povídek",
-                    "poznamka": "tatínek Leo Popper, Křivoklátsko, válka a transport bratrů"
+                    "poznamka": "tatínek Leo Popper, Křivoklátsko, válka a transport bratrů",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; soubor sedmi autobiografických vzpomínkových povídek (1971).",
+                      "tema": "Láska k rodině a české přírodě (Křivoklátsko, řeka Berounka), tatínkova životní vitalita a krutý zásah nacistické okupace a holokaustu do šťastného dětství.",
+                      "dej": "Vypravěč vzpomíná na své dětství před válkou a za protektorátu v rodině židovského obchodního cestujícího Lea Poppera – nezkrotného snílka, nadšeného rybáře a obchodníka firmy Elektrolux (povídky Nejdražší ve střední Evropě, Ve službách Švédska, Kapři pro wehrmacht). V titulní povídce tatínek s nasazením života a s pomocí psa Holana upytlačí v německé oboře srnce, aby dobře nakrmil své starší syny Huga a Jiřího před jejich odjezdem do koncentračního tábora.",
+                      "prostredky": "Ich-forma, laskavý humor prolínající se s hlubokým smutkem a tragikou, prostý, poetický a citově vřelý jazyk, živá přímá řeč, oslava přírody."
+                    }
                   },
                   {
                     "nazev": "Jak jsem potkal ryby",
@@ -4751,6 +5861,28 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Dukla mezi mrakodrapy",
                     "zanr": "sportovní reportáž"
+                  }
+                ]
+              },
+              {
+                "jmeno": "František Hrubín",
+                "zivot": "1910–1971",
+                "popis": "Básník, dramatik, překladatel a autor literatury pro děti; v 60. letech významná osobnost kulturního uvolnění.",
+                "dila": [
+                  {
+                    "nazev": "Romance pro křídlovku",
+                    "zanr": "lyricko-epická skladba",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "poezie"
+                    },
+                    "detail": {
+                      "druh": "Lyrika a epika; lyricko-epická básnická skladba (1962).",
+                      "tema": "První milostné vzplanutí, mládí, vzpomínka a kontrast mezi krásou lásky a blízkostí smrti.",
+                      "dej": "Básník vzpomíná na léto roku 1930 v Posázaví, kdy jako dvacetiletý student (František) prožil krátkou, vášnivou lásku ke krásné světské dívce Terině od kolotočů. Zatímco doma se stará o umírajícího dědečka a čelí náklonnosti zralé Tonky, bojuje o Terinu se žárlivým Viktorem. Terina nakonec odjíždí a za války umírá; po letech se básníkovi celá vzpomínka vrací při zvuku křídlovky.",
+                      "prostredky": "Mnohovrstevná retrospektivní kompozice (prolínání tří časových rovin – 1930, 1933 a 1961), hudebnost verše, střídání pravidelného a volného verše, bohaté smyslové metafory, symbolika křídlovky a letní noci."
+                    }
                   }
                 ]
               }
@@ -4768,6 +5900,11 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Ostře sledované vlaky",
                     "zanr": "novela",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
                     "detail": {
                       "druh": "Epika; novela (1965); filmová adaptace Jiřího Menzela získala Oscara.",
                       "tema": "Dospívání mladého muže, první láska a nečekané hrdinství v závěru 2. světové války; prolínání všední intimity s velkými dějinami.",
@@ -4783,7 +5920,18 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Obsluhoval jsem anglického krále",
                     "zanr": "román",
-                    "poznamka": "číšník Jan Dítě na pozadí proměn 20. století"
+                    "poznamka": "číšník Jan Dítě na pozadí proměn 20. století",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; pikareskní společenský román (napsán 1971, oficiálně v ČSSR až 1989).",
+                      "tema": "Touha malého člověka po bohatství a uznání na pozadí velkých dějin 20. století; marnost majetku a pozdní nalezení vnitřního klidu.",
+                      "dej": "Malý, ctižádostivý číšník Jan Dítě postupuje z venkovských hospod až do luxusních pražských hotelů, obdivuje bohatství a sbírá zkušenosti. Za protektorátu se ožení s fanatickou Němkou Lízou, získá obrovské jmění v podobě cenných známek a po válce si koupí vlastní vysněný hotel. Po únoru 1948 mu jej komunisté znárodní a pošlou ho do vězení mezi bývalé milionáře. Po propuštění pracuje jako cestář v opuštěném pohraničí, kde konečně pochopí pravý smysl života a sepíše svůj příběh.",
+                      "prostredky": "Ich-forma, charakteristický hrabalovský proud řeči a dlouhá souvětí („pábitelské“ vyprávění), prolínání humoru, erotiky a tragiky, refrénovité oslovení čtenáře („Dávejte pozor, co vám teďka řeknu“)."
+                    }
                   },
                   {
                     "nazev": "Příliš hlučná samota",
@@ -4800,7 +5948,18 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Žert",
                     "zanr": "román",
-                    "poznamka": "Ludvík Jahn zničený v 50. letech kvůli neuvážené pohlednici"
+                    "poznamka": "Ludvík Jahn zničený v 50. letech kvůli neuvážené pohlednici",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; psychologický a společenský román (1967).",
+                      "tema": "Absurdita a krutost komunistické totality 50. let, ztráta iluzí, marnost pomsty a ironie dějin.",
+                      "dej": "Student Ludvík Jahn pošle své vážné, politicky zapálené přítelkyni Markétě z legrace provokativní pohlednici: „Optimismus je opium lidstva! Zdravý duch páchne blbostí. Ať žije Trockij!“ Kvůli tomuto žertu je vyloučen ze strany i z vysoké školy a stráví roky v trestném pracovním praporu (PTP). Po patnácti letech se rozhodne pomstít hlavnímu viníkovi svého vyloučení, Pavlu Zemánkovi, tím, že svede jeho ženu Helenu. Pomsta se ale obrátí v trapnou grotesku – Zemánek už manželku dávno nemiluje a Ludvíkova pomsta mu jen pomůže.",
+                      "prostredky": "Polyfonní kompozice – čtyři vypravěči v ich-formě (Ludvík, Helena, Jaroslav, Kostka) ukazují stejné události z různých úhlů, esejistické úvahy o folkloru a dějinách, ironie a skepticismus."
+                    }
                   },
                   {
                     "nazev": "Směšné lásky",
@@ -4877,6 +6036,94 @@ window.LITERATURA_DATA = [
                     "zanr": "drama"
                   }
                 ]
+              },
+              {
+                "jmeno": "Václav Kaplický",
+                "zivot": "1895–1982",
+                "popis": "Prozaik a publicista, autor historických románů s tématem boje proti fanatismu a bezpráví.",
+                "dila": [
+                  {
+                    "nazev": "Kladivo na čarodějnice",
+                    "zanr": "historický román",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; historický román (1963), inspirovaný skutečnými čarodějnickými procesy na Šumpersku a Velkolosinsku v 17. století.",
+                      "tema": "Fanatismus, zneužití moci, manipulace a vykonstruované procesy (zároveň skrytá alegorie na komunistické politické procesy 50. let); osobní statečnost v boji proti bezpráví.",
+                      "dej": "Na panství ve Velkých Losinách a v Šumperku je roku 1678 povolán zchudlý, chamtivý a sadistický inkvizitor Jindřich František Boblig z Edelstadtu, aby vyšetřil údajné čarodějnictví. Pomocí krutého mučení si vynucuje nesmyslná doznání a posílá na hranici nevinné obyvatele, jejichž majetek zabavuje. Proti tomuto běsnění se statečně postaví šumperský děkan Kryštof Alois Lautner – Boblig však zničí i jeho a Lautner po letech věznění umírá na hranici.",
+                      "prostredky": "Er-forma, opora v dobových soudních protokolech a kronikách, kontrast ušlechtilého děkana Lautnera a bezskrupulózního inkvizitora Bobliga, dramatické líčení výslechů, archaismy a dobová právní terminologie."
+                    }
+                  }
+                ]
+              },
+              {
+                "jmeno": "Vladimír Körner",
+                "zivot": "nar. 1939",
+                "popis": "Prozaik a filmový scenárista, autor baladických psychologických a historických novel (Údolí včel, Adelheid).",
+                "dila": [
+                  {
+                    "nazev": "Adelheid",
+                    "zanr": "psychologická novela",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; psychologická poválečná novela (1967), zfilmovaná Františkem Vláčilem.",
+                      "tema": "Poválečná vina, pomsta, osamělost a nemožnost lásky mezi dvěma lidmi z opačných stran války v době odsunu Němců.",
+                      "dej": "Na podzim roku 1945 přichází bývalý západní letec Viktor Chotovický jako národní správce do zpustlého zámečku v moravském pohraničí. Jako služka tam zůstala Adelheid, dcera bývalého nacistického majitele. Mezi oběma vykořeněnými lidmi vzniká zvláštní, mlčenlivý a bolestný cit. Zámeček se však stane skrýší Adelheidina bratra, mladého nacisty. Když se vše prozradí, bratr je zatčen a Adelheid ze zoufalství a pocitu bezvýchodnosti spáchá sebevraždu.",
+                      "prostredky": "Er-forma, pochmurná baladická atmosféra rozpadajícího se sídla, úsporné dialogy (jazyková bariéra umocňuje odcizení), silný psychologický podtext, kontrast války a touhy po lidské blízkosti."
+                    }
+                  }
+                ]
+              },
+              {
+                "jmeno": "Eduard Petiška",
+                "zivot": "1924–1987",
+                "popis": "Spisovatel, básník a překladatel, proslulý přístupným převyprávěním antických i světových mýtů.",
+                "dila": [
+                  {
+                    "nazev": "Staré řecké báje a pověsti",
+                    "zanr": "soubor převyprávěných antických mýtů",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; soubor převyprávěných antických řeckých mýtů a pověstí (1958).",
+                      "tema": "Nadčasové lidské vlastnosti – odvaha, touha po poznání, pýcha, láska, oběť i trest za překročení lidských mezí; klíč k porozumění evropské kultuře.",
+                      "dej": "Kniha srozumitelně a poutavě vypráví nejznámější antické báje: Prométheus (dar ohně lidstvu), Potopa, Faethón, Orfeus a Eurydika, Daidalos a Ikaros, Tantalos, Sisyfos, Oidipus, Héraklés, Zlaté rouno, Perseus, Théseus, Trójská válka a Orestes.",
+                      "prostredky": "Er-forma, kultivovaný, čtivý a obrazný spisovný jazyk bez složitých archaismů, dramatické pojetí děje, etické a humanistické vyznění příběhů."
+                    }
+                  }
+                ]
+              },
+              {
+                "jmeno": "Jan Skácel",
+                "zivot": "1922–1989",
+                "popis": "Moravský básník tiché, úsporné a mravně pevné lyriky, šéfredaktor časopisu Host do domu; za normalizace zakázaný.",
+                "dila": [
+                  {
+                    "nazev": "Co zbylo z anděla",
+                    "zanr": "sbírka lyriky",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "poezie"
+                    },
+                    "detail": {
+                      "druh": "Lyrika; básnická sbírka meditativní a přírodní lyriky (1960).",
+                      "tema": "Plynutí času, ticho, paměť, lidská pokora, krása všedního dne, moravská krajina a mravní odpovědnost člověka.",
+                      "dej": "Sbírka neobsahuje děj; skládá se z krátkých, koncentrovaných lyrických básní, v nichž se prosté každodenní motivy (déšť, vítr, tma, chléb, stromy, dětství) stávají obrazem hlubokých existenciálních otázek.",
+                      "prostredky": "Úsporný, křišťálově čistý jazyk, krátké verše, nenápadná hudebnost a rytmus, tiché metafory a paradoxy, inspirace lidovou písní a moravským prostředím."
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -4892,6 +6139,11 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Audience",
                     "zanr": "absurdní jednoaktová hra",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "drama"
+                    },
                     "detail": {
                       "druh": "Drama; absurdní jednoaktovka (1975), první z cyklu tzv. vaňkovských her (dále Vernisáž, Protest).",
                       "tema": "Absurdita normalizačního režimu, morální rozklad, strach a vynucená spolupráce s mocí.",
@@ -4965,7 +6217,18 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Kníška Karla Kryla",
                     "zanr": "sbírka písňových textů a básní",
-                    "poznamka": "Bratříčku, zavírej vrátka; Morituri te salutant; Anděl"
+                    "poznamka": "Bratříčku, zavírej vrátka; Morituri te salutant; Anděl",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "poezie"
+                    },
+                    "detail": {
+                      "druh": "Lyrika; sbírka písňových textů a básní (vydána v exilu 1972, v ČR 1990).",
+                      "tema": "Protest proti srpnové okupaci 1968 a normalizační nesvobodě, kritika lidské zbabělosti a lhostejnosti, touha po svobodě, pravdě a lásce.",
+                      "dej": "Sbírka shrnuje nejznámější Krylovy protestsongy i intimní básně (Bratříčku, zavírej vrátka; Morituri te salutant; Anděl; Král a klaun; Salome; Nevidomá dívka; Karavana mraků), které spojují dobovou politickou reflexi s nadčasovou výpovědí o lidské důstojnosti.",
+                      "prostredky": "Bohatá metaforika a symbolika (zbořený kostel, anděl s polámanými křídly), biblické a historické aluze, kontrasty něhy a hořké ironie, písňová rytmika a refrény, výrazné zvukové rýmy."
+                    }
                   }
                 ]
               },
@@ -5023,7 +6286,18 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Báječná léta pod psa",
                     "zanr": "humoristický generační román",
-                    "poznamka": "dospívání Kvida v době normalizace"
+                    "poznamka": "dospívání Kvida v době normalizace",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; humoristický a satirický generační román s autobiografickými prvky (1992).",
+                      "tema": "Život obyčejné české rodiny v době normalizace (1962–1991), kompromisy s komunistickým režimem, dospívání a hledání vlastního hlasu.",
+                      "dej": "Román sleduje dospívání nadaného, trochu zakřiknutého chlapce Kvida od jeho narození během divadelního představení Čekání na Godota přes přestěhování rodiny z Prahy do Sázavy až po sametovou revoluci. Kvidův otec, vzdělaný ekonom odmítající vstoupit do KSČ, je odsunut na podřadné místo a postupně se psychicky hroutí z ponížení a tlaku šéfa Šperka. Kvido se vyrovnává s první láskou k Jarušce, píše svůj první román a po roce 1989 se rodina vrací k normálnímu životu.",
+                      "prostredky": "Rámcová kompozice (rozhovor dospělého Kvida s redaktorem), střídání vyprávění, deníkových záznamů a dialogů, lehký čtivý styl, ironie, nadsázka a hořký humor."
+                    }
                   },
                   {
                     "nazev": "Výchova dívek v Čechách",
@@ -5103,7 +6377,18 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Žítkovské bohyně",
                     "zanr": "román",
-                    "poznamka": "lidové léčitelky z Bílých Karpat a jejich pronásledování nacisty i StB"
+                    "poznamka": "lidové léčitelky z Bílých Karpat a jejich pronásledování nacisty i StB",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; společenský román s prvky detektivního pátrání (2012), oceněný cenou Magnesia Litera.",
+                      "tema": "Osudy lidových léčitelek („bohyní“) z Bílých Karpat, střet tradičního lidového vědění s totalitními režimy (nacismus i StB) a hledání vlastní identity.",
+                      "dej": "Etnoložka Dora Idesová, kterou vychovala její teta – poslední žítkovská bohyně Surmena – zpracovává vědeckou studii o tradici „bohování“ na Moravských Kopanicích. Po roce 1989 získá přístup do archivů Státní bezpečnosti a odhaluje, jak byly tyto ženy pronásledovány církví, za války zkoumány nacisty a za komunismu systematicky ničeny agenty StB (včetně zavření Surmeny do psychiatrické léčebny). Dora postupně rozplétá i tragické tajemství vlastní rodiny.",
+                      "prostredky": "Prolínání vyprávění (er-forma) s fiktivními i autenticky stylizovanými archivními dokumenty (protokoly StB, zprávy nacistů, záznamy kronik), napínavá detektivní linka, moravské nářeční prvky."
+                    }
                   },
                   {
                     "nazev": "Bílá Voda",
@@ -5112,7 +6397,18 @@ window.LITERATURA_DATA = [
                   },
                   {
                     "nazev": "Vyhnání Gerty Schnirch",
-                    "zanr": "román"
+                    "zanr": "román",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; historický a společenský román (2009), oceněný cenou Magnesia Litera (cena čtenářů).",
+                      "tema": "Kolektivní vina, poválečný divoký odsun brněnských Němců („brněnský pochod smrti“ v květnu 1945), rodinné trauma a obtížná cesta ke smíření.",
+                      "dej": "Gerta Schnirch pochází ze smíšeného česko-německého brněnského manželství. Její otec a bratr propadnou nacismu; Gerta trpí zneužíváním ze strany otce a narodí se jí dcera Barbora. Po válce je Gerta bez ohledu na osobní nevinu zařazena do nočního pochodu brněnských Němců směrem na Pohořelice. Přežije díky nuceným pracím na jižní Moravě, později se vrací do Brna, ale po celý život nese stigma „Němky“. Teprve její dcera a vnučka se pokoušejí pochopit bolestnou minulost.",
+                      "prostredky": "Er-forma, rozsáhlý časový oblouk (1939–2001), opora v historických pramenech a dobových dokumentech, emotivní a syrový realismus, vyvážený pohled na vinu obou stran."
+                    }
                   }
                 ]
               },
@@ -5123,13 +6419,7 @@ window.LITERATURA_DATA = [
                 "dila": [
                   {
                     "nazev": "Hana",
-                    "zanr": "psychologický a historický román",
-                    "detail": {
-                      "druh": "Epika; psychologický a historický román (2017).",
-                      "tema": "Tragédie holokaustu, pocit viny přeživších, rodinná tajemství a poválečné vyrovnávání se s minulostí.",
-                      "dej": "Děj se odehrává ve Valašském Meziříčí ve třech časových rovinách. Devítiletá Mira roku 1954 jako jediná z rodiny přežije tyfovou epidemii a ujme se jí podivínská, zamlklá teta Hana. Postupně se odkrývá Hanin příběh z období před a během 2. světové války – zamilovala se do Jaroslava, kvůli němuž zůstala na čas mimo rodinu, později byla celá rodina deportována do Terezína a Osvětimi, odkud se vrátila jen zlomená Hana a její sestra Rosa.",
-                      "prostredky": "Střídání časových rovin a vypravěčských perspektiv (ich-forma Miry a er-forma u Hanina osudu), retrospektiva, postupné odhalování rodinného tajemství, civilní a emotivní styl."
-                    }
+                    "zanr": "psychologický a historický román"
                   },
                   {
                     "nazev": "Slepá mapa",
@@ -5138,6 +6428,50 @@ window.LITERATURA_DATA = [
                   {
                     "nazev": "Tiché roky",
                     "zanr": "psychologický román"
+                  }
+                ]
+              },
+              {
+                "jmeno": "Květa Legátová",
+                "zivot": "1919–2012",
+                "popis": "Vlastním jménem Věra Hofmanová, brněnská učitelka a spisovatelka, která literárně prorazila až ve vysokém věku.",
+                "dila": [
+                  {
+                    "nazev": "Jozova Hanule",
+                    "zanr": "novela",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; novela (2002), předloha filmu Želary.",
+                      "tema": "Hledání bezpečí, proměna člověka v drsném prostředí, tichá síla lásky a kontrast mezi městským životem a zapadlou horskou vesnicí za protektorátu.",
+                      "dej": "Mladá městská lékařka Eliška se zapojí do protinacistického odboje, který je prozrazen. Aby unikla gestapu, přijme novou totožnost jako Hana a provdá se za svého bývalého pacienta – dobráckého, mlčenlivého horala Jozu. Odchází s ním do zaostalé beskydské vesnice Želary, kde zpočátku trpí drsnými poměry i nedůvěrou sousedů. Postupně si však k prostému a laskavému Jozovi najde hlubokou lásku a stane se součástí obce. Na konci války ale Jozu nešťastně zastřelí sovětský voják.",
+                      "prostredky": "Ich-forma, kontrast spisovného jazyka hlavní hrdinky a drsného nářečí vesničanů, baladický tón, sugestivní popisy horské přírody, nepatetické líčení citu."
+                    }
+                  }
+                ]
+              },
+              {
+                "jmeno": "Petr Šabach",
+                "zivot": "1951–2017",
+                "popis": "Prozaik a humorista, autor populárních povídek a novel ze života 60.–80. let (předlohy filmů Pelíšky, Pupendo).",
+                "dila": [
+                  {
+                    "nazev": "Babičky",
+                    "zanr": "humoristický román",
+                    "maturita": {
+                      "okruh": 4,
+                      "oblast": "ceska",
+                      "forma": "proza"
+                    },
+                    "detail": {
+                      "druh": "Epika; humoristický vzpomínkový román (1998).",
+                      "tema": "Dospívání v komunistickém Československu 60. let, generační rozdíly a úsměvný obraz obyčejných rodinných situací a svérázných postaviček.",
+                      "dej": "Vypravěč vzpomíná na své mládí v Praze, na svého otce – bývalého vojáka – a především na dvě naprosto rozdílné babičky, jejichž svérázné názory, hádky a životní příběhy vytvářejí mozaiku drobných, humorných i dojemných epizod ze života běžné rodiny v době totality.",
+                      "prostredky": "Ich-forma, volná epizodická stavba plná hospodských a rodinných historek, laskavý humor, ironie, živý hovorový jazyk a autentické dialogy."
+                    }
                   }
                 ]
               }

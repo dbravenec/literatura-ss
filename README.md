@@ -7,7 +7,8 @@ Přehledný statický studijní průvodce středoškolskou literaturou od 1. do 
 - **Kompletní osnova 1.–4. ročníku SŠ** – od literární teorie a starověku přes národní obrození a světovou modernu až po současnou českou literaturu.
 - **Okamžité fulltextové vyhledávání bez diakritiky** (např. `capek` najde *Karel Čapek*), aktivovatelné klávesou `/` nebo `Ctrl+K`.
 - **Filtry podle ročníku a oblasti** (*Česká literatura*, *Světová literatura*, *Teorie*).
-- **Maturitní rozbory děl v modálním okně** – u vybraných klíčových maturitních děl (tečkovaně podtržených) zobrazí druh a žánr, téma a motivy, děj a jazykové či kompoziční prostředky.
+- **Maturitní seznam a rozbory SPŠ a VOŠ Brno, Sokolská (2026/2027)** – všech 114 děl ze školního seznamu obsahuje podrobný rozbor v modálním okně (druh a žánr, téma a motivy, děj, jazykové a kompoziční prostředky, okruh, formu a doporučený překlad) a filtr *Pouze maturita SPŠ Sokolská*.
+- **Sestavovač vlastních 20 maturitních knih** – ukládá výběr do `localStorage`, živě hlídá všechna kritéria SPŠ Sokolská (okruhy, formy, limity autorů) a umožňuje seznam jedním kliknutím zkopírovat nebo vytisknout.
 - **Sledování pokroku** – označování kapitol jako *Probráno / Umím* s ukládáním do `localStorage` a ukazatelem v horní liště.
 - **Tmavý a světlý režim** s ukládáním volby do `localStorage`.
 - **Bez frameworků a build stepu** – čisté HTML5, CSS3 s proměnnými a vanilla ES6+ JavaScript.

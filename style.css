@@ -14,6 +14,8 @@
   --accent: #4f9d8a;
   --accent-text: #6fb8a5;
   --accent-bg: #1c2a27;
+  --err: #d16666;
+  --err-bg: #2d1b1b;
   --mark-bg: #5a4521;
   --mark-text: #f3dfb8;
   --backdrop: rgba(0, 0, 0, 0.6);
@@ -40,6 +42,8 @@
   --accent: #2f7d6b;
   --accent-text: #256b5a;
   --accent-bg: #e6f2ef;
+  --err: #b83232;
+  --err-bg: #fceaea;
   --mark-bg: #fbe3a6;
   --mark-text: #1f2328;
   --backdrop: rgba(15, 18, 21, 0.45);
@@ -450,6 +454,18 @@ mark {
 
 .legend .work-link {
   cursor: default;
+  pointer-events: none;
+}
+
+.legend code,
+.empty-list code {
+  font-family: var(--mono);
+  font-size: 0.82em;
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
 }
 
 .filters {
@@ -1082,12 +1098,282 @@ mark {
   }
 }
 
+/* --- Maturitní seznam SPŠ Sokolská & Sestavovač 20 knih ----------------- */
+
+.maturita-bar {
+  width: 100%;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.pill-my-list {
+  color: var(--text);
+  border-color: var(--border-strong);
+  font-weight: 500;
+}
+
+.pill-my-list.is-complete {
+  color: var(--accent-text);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  font-weight: 600;
+}
+
+.pill-my-list.is-over {
+  color: var(--err);
+  border-color: var(--err);
+  background: var(--err-bg);
+  font-weight: 600;
+}
+
+.work-form-tag {
+  display: inline-block;
+  margin-left: 3px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.work-add {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 0 7px;
+  height: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1;
+  vertical-align: baseline;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.work-add:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.work-add.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.modal-wide {
+  width: min(820px, calc(100% - 32px));
+}
+
+.modal-title-plain {
+  font-style: normal;
+}
+
+.modal-maturita-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.meta-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.meta-chip-accent {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.modal-foot {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modal-list-btn.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.btn-danger:hover {
+  border-color: var(--err);
+  color: var(--err);
+}
+
+.copy-feedback {
+  font-size: 0.8125rem;
+  color: var(--accent-text);
+}
+
+.criteria-box {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.criteria-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.crit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+
+.crit:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.crit-icon {
+  width: 16px;
+  flex: none;
+  text-align: center;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+
+.crit-label {
+  flex: 1 1 240px;
+}
+
+.crit-val {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.crit-ok .crit-icon,
+.crit-ok .crit-val {
+  color: var(--accent-text);
+}
+
+.crit-err .crit-icon,
+.crit-err .crit-val {
+  color: var(--err);
+  font-weight: 600;
+}
+
+.empty-list {
+  padding: 18px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+.list-okruh {
+  margin-top: 16px;
+}
+
+.list-okruh:first-child {
+  margin-top: 0;
+}
+
+.list-okruh-title {
+  margin: 0 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.list-items {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.list-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.list-item:last-child {
+  border-bottom: 0;
+}
+
+.list-item-info {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.list-item-author {
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.list-item-meta {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.list-remove {
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.list-remove:hover {
+  border-color: var(--err);
+  color: var(--err);
+}
+
+.print-sheet {
+  display: none;
+}
+
 @media print {
   .topbar,
   .sidebar,
   .filters,
   .result-info,
   .done-toggle,
+  .work-add,
   .backdrop {
     display: none !important;
   }
@@ -1099,5 +1385,42 @@ mark {
     break-inside: avoid-page;
     border: 0;
     padding: 0 0 16px;
+  }
+  body.print-maturita-list .layout,
+  body.print-maturita-list .modal {
+    display: none !important;
+  }
+  body.print-maturita-list .print-sheet {
+    display: block !important;
+    color: #000;
+    background: #fff;
+    padding: 0;
+  }
+  .print-sheet h1 {
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+  }
+  .print-sheet .ps-sub {
+    font-size: 0.9rem;
+    color: #444;
+    margin-bottom: 16px;
+  }
+  .print-sheet h2 {
+    font-size: 1rem;
+    margin: 14px 0 6px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 2px;
+  }
+  .print-sheet ol {
+    margin: 0 0 8px;
+    padding-left: 22px;
+  }
+  .print-sheet li {
+    margin: 3px 0;
+    font-size: 0.92rem;
+  }
+  .print-sheet .ps-meta {
+    color: #555;
+    font-size: 0.85rem;
   }
 }
