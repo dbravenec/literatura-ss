@@ -12,6 +12,7 @@ Přehledný statický studijní průvodce středoškolskou literaturou od 1. do 
 - **Kartičky / Kvíz (Flashcards)** – interaktivní opakování z vlastního seznamu, celého seznamu SPŠ Sokolská nebo jednotlivých ročníků (podle názvu díla i podle tématu, s klávesovými zkratkami `Mezerník`, `1`, `2`).
 - **Časová osa období** – paralelní přehled světové a české literatury 1.–4. ročníku s proklikem do kapitol.
 - **Sledování pokroku a vzhled** – označování kapitol *Probráno / Umím*, 3 barevné motivy (*Tmavý*, *Světlý*, *Sépie*) a 3 režimy zobrazení (*Výchozí*, *Kompaktní*, *Čtecí* s patkovým písmem).
+- **PWA a offline režim** – lze nainstalovat na plochu telefonu i počítače (`manifest.webmanifest`, ikony + Service Worker `sw.js`), po prvním načtení funguje celý web i bez připojení k internetu.
 - **Bez frameworků a build stepu** – čisté HTML5, CSS3 s proměnnými a vanilla ES6+ JavaScript.
 
 ## Struktura projektu
