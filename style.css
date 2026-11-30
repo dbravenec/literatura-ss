@@ -2072,3 +2072,714 @@ mark {
     font-size: 0.85rem;
   }
 }
+
+
+/* ==========================================================================
+   SPŠ Mechatronika – Víceoborový studijní portál (Hub, SPS, KaTeX, Feedback)
+   ========================================================================== */
+
+.topbar {
+  gap: 12px;
+}
+
+.brand {
+  width: auto;
+  flex-shrink: 0;
+}
+
+.portal-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  flex-shrink: 0;
+}
+
+.portal-nav-btn {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.portal-nav-btn:hover {
+  color: var(--text);
+}
+
+.portal-nav-btn.is-active {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+#appearance-dropdown {
+  margin-left: auto;
+}
+
+body[data-route="literatura"] #appearance-dropdown,
+body[data-route="sps"] #appearance-dropdown {
+  margin-left: 0;
+}
+
+/* Režim bez sidebaru (Domů a Zpětná vazba) */
+body[data-route="home"] .sidebar,
+body[data-route="feedback"] .sidebar {
+  display: none;
+}
+
+body[data-route="home"] .content,
+body[data-route="feedback"] .content {
+  margin-left: 0;
+}
+
+body[data-route="home"] .content-inner {
+  max-width: 1020px;
+}
+
+body[data-route="feedback"] .content-inner {
+  max-width: 780px;
+}
+
+.btn-accent {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.btn-accent:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* --- Úvodní rozcestník (Hub) -------------------------------------------- */
+
+.hub-hero {
+  padding: 12px 0 22px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.hub-kicker {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 6px;
+}
+
+.hub-hero h1 {
+  font-size: 1.75rem;
+  margin-bottom: 10px;
+}
+
+.hub-lead {
+  color: var(--muted);
+  max-width: 68ch;
+  font-size: 0.98rem;
+}
+
+.hub-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.hub-section-head h2 {
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.hub-meta {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.hub-card-ready {
+  cursor: pointer;
+}
+
+.hub-card-ready:hover,
+.hub-card-ready:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.hub-card-planned {
+  opacity: 0.72;
+  background: var(--surface-2);
+  border-style: dashed;
+}
+
+.hub-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.hub-code {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.hub-badge {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.hub-badge-ready {
+  background: var(--accent-bg);
+  color: var(--accent-text);
+  border: 1px solid var(--accent);
+}
+
+.hub-badge-planned {
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.hub-card-title {
+  font-size: 1.15rem;
+  margin-bottom: 3px;
+}
+
+.hub-card-sub {
+  font-size: 0.82rem;
+  color: var(--accent-text);
+  margin-bottom: 10px;
+}
+
+.hub-card-desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 14px;
+  flex: 1 1 auto;
+}
+
+.hub-card-stats {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.hub-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.hub-stat-row strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.hub-stat-row strong.is-ok {
+  color: var(--accent-text);
+}
+
+.hub-stat-secondary {
+  margin-top: 6px;
+}
+
+.hub-mini-bar {
+  height: 5px;
+  margin-top: 5px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.hub-mini-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+.hub-card-planned-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+.hub-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+
+.hub-source {
+  color: var(--muted);
+}
+
+.hub-cta {
+  color: var(--accent-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hub-feedback-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.hub-feedback-banner h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.hub-feedback-banner p {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* --- SPS (Stavba a provoz strojů) & KaTeX ------------------------------- */
+
+.sps-chip-inline {
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent-bg);
+  color: var(--accent-text);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.sps-def {
+  margin-bottom: 16px;
+}
+
+.sps-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sps-item {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.sps-item-title {
+  font-weight: 650;
+  font-size: 0.94rem;
+  margin-bottom: 3px;
+  color: var(--text);
+}
+
+.sps-item-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.sps-block {
+  margin-top: 16px;
+}
+
+.sps-block-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-text);
+  margin-bottom: 8px;
+}
+
+.sps-list {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text);
+  font-size: 0.91rem;
+}
+
+.sps-list li {
+  margin-bottom: 4px;
+}
+
+.sps-proscons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.sps-pc-col {
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.sps-pc-pros {
+  border-left: 3px solid var(--accent);
+}
+
+.sps-pc-cons {
+  border-left: 3px solid var(--err);
+}
+
+.sps-pc-col h4 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+
+.sps-pc-col ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.sps-pc-col li {
+  margin-bottom: 3px;
+}
+
+.sps-formulas,
+.sps-modal-formulas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+}
+
+.sps-formula-card {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.sps-chapter,
+.sps-block,
+.rozbor-row,
+.rozbor-row dd {
+  min-width: 0;
+}
+
+.sps-formula-card-compact {
+  padding: 8px 10px;
+  margin-bottom: 6px;
+}
+
+.sps-formula-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.sps-formula-math {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px;
+  color: var(--text);
+}
+
+.sps-formula-math .katex-display {
+  margin: 0.25em 0;
+}
+
+.sps-formula-desc {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.sps-maturita-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.sps-maturita-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.sps-maturita-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sps-maturita-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent-bg);
+  color: var(--accent-text);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.sps-maturita-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.sps-osnova {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.sps-osnova li {
+  margin-bottom: 6px;
+}
+
+.sps-tip-box {
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+/* --- Zpětná vazba (Feedback) -------------------------------------------- */
+
+.feedback-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.feedback-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.feedback-card .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.feedback-card .field > span {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.feedback-card select,
+.feedback-card input[type="text"] {
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.feedback-card select:focus,
+.feedback-card input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.req {
+  color: var(--err);
+}
+
+.fb-error {
+  padding: 8px 12px;
+  border: 1px solid var(--err);
+  border-radius: var(--radius-sm);
+  background: var(--err-bg);
+  color: var(--err);
+  font-size: 0.86rem;
+}
+
+.feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.fb-preview {
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.fb-preview summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.fb-preview pre {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* --- Responzivní úpravy topbaru a portálu ------------------------------- */
+
+@media (max-width: 1120px) {
+  .brand-sub {
+    display: none;
+  }
+  .progress-bar {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .topbar {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--topbar-h);
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .portal-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    overflow-x: auto;
+  }
+
+  .portal-nav-btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .search {
+    order: 4;
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .progress {
+    display: none;
+  }
+
+  #appearance-dropdown {
+    margin-left: auto;
+  }
+
+  .content,
+  body[data-route="literatura"] .content,
+  body[data-route="sps"] .content {
+    padding-top: calc(var(--topbar-actual-h, 136px) + 18px);
+  }
+
+  .sidebar {
+    top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .feedback-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-hero h1 {
+    font-size: 1.4rem;
+  }
+
+  .hub-grid {
+    grid-template-columns: 1fr;
+  }
+}

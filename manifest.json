@@ -1,7 +1,7 @@
 {
-  "name": "Literatura SŠ – Přehled učiva",
-  "short_name": "Literatura SŠ",
-  "description": "Studijní průvodce literaturou 1.–4. ročníku SŠ – osnova Didaktis, maturitní rozbory a sestavovač seznamu SPŠ Sokolská 2026/2027.",
+  "name": "SPŠ Mechatronika",
+  "short_name": "Mechatronika",
+  "description": "Víceoborový studijní portál SPŠ a VOŠ Brno, Sokolská (obor Mechatronika) – Český jazyk a literatura (Didaktis + maturita 2026/2027) a Stavba a provoz strojů (SPS I–III).",
   "lang": "cs",
   "dir": "ltr",
   "start_url": "./",

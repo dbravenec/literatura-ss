@@ -576,10 +576,13 @@
     const total = allChapters.length;
     const count = done.size;
     const pct = total ? Math.round((count / total) * 100) : 0;
-    els.progressText.textContent = `Probráno: ${count} / ${total}`;
-    els.progressFill.style.width = pct + '%';
-    els.progressBar.setAttribute('aria-valuenow', String(pct));
-    els.progressBar.setAttribute('aria-valuetext', `${count} z ${total} kapitol`);
+    if (document.body.dataset.route === 'literatura') {
+      els.progressText.textContent = `Probráno: ${count} / ${total}`;
+      els.progressFill.style.width = pct + '%';
+      els.progressBar.setAttribute('aria-valuenow', String(pct));
+      els.progressBar.setAttribute('aria-valuetext', `${count} z ${total} kapitol`);
+    }
+    window.dispatchEvent(new CustomEvent('portal:stats-changed'));
   }
 
   function toggleDone(id, value) {
@@ -672,6 +675,7 @@
     const { allValid } = evaluateList();
     els.openListBtn.classList.toggle('is-complete', allValid);
     els.openListBtn.classList.toggle('is-over', count > 20);
+    window.dispatchEvent(new CustomEvent('portal:stats-changed'));
   }
 
   function syncWorkButtons(id) {
@@ -1380,6 +1384,7 @@
 
   let searchTimer = null;
   function onSearchInput() {
+    if (document.body.dataset.route !== 'literatura') return;
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => {
       state.query = els.search.value;
@@ -1672,7 +1677,7 @@
     document.addEventListener('keydown', (e) => {
       const t = e.target;
       const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
-      const anyModalOpen = [els.modal, els.listModal, els.quizModal, els.timelineModal].some((d) => d && d.open);
+      const anyModalOpen = [els.modal, els.listModal, els.quizModal, els.timelineModal, $('sps-modal')].some((d) => d && d.open);
 
       if (els.quizModal.open && !typing) {
         if (e.code === 'Space' && quiz.index < quiz.deck.length) {
@@ -1741,7 +1746,7 @@
     applyTheme(storage.get(KEY_THEME) || 'dark');
     applyView(storage.get(KEY_VIEW) || 'default');
     if (!DATA.length) {
-      els.chapters.innerHTML = '<p class="empty-state">Data učiva se nepodařilo načíst (soubor data.js).</p>';
+      els.chapters.innerHTML = '<p class="empty-state">Data učiva se nepodařilo načíst (soubor data/literatura.js).</p>';
       return;
     }
     prepareData();
@@ -1756,10 +1761,33 @@
     bindEvents();
     importListFromUrl();
 
-    const hash = decodeURIComponent(location.hash.slice(1));
-    if (hash && document.getElementById(hash)) {
-      requestAnimationFrame(() => scrollToChapter(hash, false));
-    }
+    window.LIT_APP = {
+      getStats() {
+        return {
+          done: done.size,
+          total: allChapters.length,
+          listCount: myList.length,
+          listValid: evaluateList().allValid,
+          maturitaWorks: maturitaOrder.length
+        };
+      },
+      onActivate() {
+        els.search.value = state.query;
+        updateProgress();
+        observeChapters();
+      },
+      hasChapter(id) {
+        return allChapters.some((k) => k.id === id);
+      },
+      scrollToChapter(id, smooth) {
+        if (!document.getElementById(id)) resetAll();
+        requestAnimationFrame(() => scrollToChapter(id, smooth));
+      },
+      closeMenu() {
+        setMenu(false);
+      },
+      showToast
+    };
   }
 
   function registerServiceWorker() {

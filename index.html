@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Literatura SŠ – Přehled učiva</title>
-  <meta name="description" content="Přehledný studijní průvodce středoškolskou literaturou od 1. do 4. ročníku SŠ – osnova Didaktis a maturitní seznam SPŠ a VOŠ Brno, Sokolská 2026/2027.">
+  <title>SPŠ Mechatronika – Studijní portál</title>
+  <meta name="description" content="Víceoborový studijní portál SPŠ a VOŠ Brno, Sokolská (obor Mechatronika) – Český jazyk a literatura (Didaktis + maturita 2026/2027) a Stavba a provoz strojů (SPS I–III) se vzorci v KaTeX.">
   <meta name="theme-color" content="#111315">
-  <link rel="manifest" href="./manifest.webmanifest?v=2">
-  <link rel="shortcut icon" href="./favicon.ico?v=2">
-  <link rel="icon" href="./icons/favicon-32.png?v=2" type="image/png" sizes="32x32">
-  <link rel="icon" href="./icons/icon-192.png?v=2" type="image/png" sizes="192x192">
-  <link rel="icon" href="./icons/icon.svg?v=2" type="image/svg+xml">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="./manifest.json?v=3">
+  <link rel="shortcut icon" href="./favicon.ico?v=3">
+  <link rel="icon" href="./icons/favicon-32.png?v=3" type="image/png" sizes="32x32">
+  <link rel="icon" href="./icons/icon-192.png?v=3" type="image/png" sizes="192x192">
+  <link rel="icon" href="./icons/icon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=3">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Literatura SŠ">
+  <meta name="apple-mobile-web-app-title" content="Mechatronika">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <script>
     (function () {
@@ -27,22 +27,30 @@
       } catch (e) { /* localStorage nemusí být dostupné */ }
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=20261128-1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="./style.css?v=20261130-1">
 </head>
-<body>
+<body data-route="home">
   <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
 
   <header class="topbar" id="topbar">
-    <button type="button" class="btn menu-toggle" id="menu-toggle" aria-controls="sidebar" aria-expanded="false">Obsah / Menu</button>
-    <a class="brand" href="#obsah">Literatura SŠ <span class="brand-sub">– Přehled učiva</span></a>
+    <button type="button" class="btn menu-toggle" id="menu-toggle" aria-controls="sidebar" aria-expanded="false">Obsah</button>
+    <a class="brand" href="#domu" data-nav-route="home">SPŠ Mechatronika <span class="brand-sub">– Sokolská</span></a>
 
-    <div class="search" role="search">
+    <nav class="portal-nav" id="portal-nav" aria-label="Hlavní navigace portálu">
+      <button type="button" class="portal-nav-btn is-active" data-nav-route="home" aria-current="page">Domů</button>
+      <button type="button" class="portal-nav-btn" data-nav-route="literatura">Čeština</button>
+      <button type="button" class="portal-nav-btn" data-nav-route="sps">SPS</button>
+      <button type="button" class="portal-nav-btn" data-nav-route="feedback">Zpětná vazba</button>
+    </nav>
+
+    <div class="search" id="search-wrap" role="search">
       <label for="search" class="sr-only">Hledat v učivu</label>
-      <input type="search" id="search" placeholder="Hledat autora, dílo, směr…" autocomplete="off" spellcheck="false">
+      <input type="search" id="search" placeholder="Hledat v učivu…" autocomplete="off" spellcheck="false">
       <kbd class="search-kbd" aria-hidden="true">/</kbd>
     </div>
 
-    <div class="progress" title="Kapitoly označené jako probrané">
+    <div class="progress" id="progress-wrap" title="Kapitoly označené jako probrané">
       <span class="progress-text" id="progress-text">Probráno: 0 / 0</span>
       <div class="progress-bar" id="progress-bar" role="progressbar" aria-label="Pokrok ve studiu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div class="progress-fill" id="progress-fill"></div>
@@ -71,83 +79,201 @@
   <div class="layout">
     <nav class="sidebar" id="sidebar" aria-label="Obsah učiva">
       <div class="sidebar-head">
-        <span class="sidebar-title">Obsah</span>
+        <span class="sidebar-title" id="sidebar-title">Obsah</span>
         <button type="button" class="btn menu-close" id="menu-close" aria-label="Zavřít menu">Zavřít</button>
       </div>
       <div id="nav-tree" class="nav-tree"></div>
+      <div id="sps-nav-tree" class="nav-tree" hidden></div>
     </nav>
     <div class="backdrop" id="backdrop" hidden></div>
 
     <main class="content" id="obsah" tabindex="-1">
       <div class="content-inner">
-        <section class="intro" aria-labelledby="intro-title">
-          <h1 id="intro-title">Přehled učiva literatury pro 1.–4. ročník SŠ</h1>
-          <p>Stručný studijní průvodce k maturitě: literární teorie, období a směry, autoři a jejich stěžejní díla od starověku po současnost. Osnova podle edice <em>Literatura pro 1.–4. ročník SŠ – zkrácená verze (Didaktis)</em>; maturitní rozbory odpovídají <em>Školnímu seznamu literárních děl 2026/2027 (SPŠ a VOŠ Brno, Sokolská, p. o.)</em>.</p>
-          <p class="legend">Díla s <button type="button" class="work-link legend-sample" tabindex="-1" aria-hidden="true"><cite>tečkovaným podtržením</cite></button> jsou v maturitním seznamu SPŠ Sokolská a obsahují rozbor i prostor pro vlastní poznámky. Tlačítkem <code>+ Do seznamu</code> si sestavíte vlastních 20 knih. Hledání: <kbd>/</kbd> nebo <kbd>Ctrl</kbd>+<kbd>K</kbd>.</p>
+
+        <!-- ===============================================================
+             POHLED 1: ÚVODNÍ ROZCESTNÍK (HUB)
+             =============================================================== -->
+        <section class="portal-view" id="view-home" aria-labelledby="hub-title">
+          <div class="hub-hero">
+            <p class="hub-kicker">SPŠ a VOŠ Brno, Sokolská, p. o. · Obor Mechatronika</p>
+            <h1 id="hub-title">SPŠ Mechatronika – Studijní portál</h1>
+            <p class="hub-lead">Přehledné maturitní a studijní podklady na jednom místě. Funguje plně offline jako PWA, ukládá váš pokrok i poznámky přímo v prohlížeči.</p>
+          </div>
+
+          <div class="hub-section-head">
+            <h2>Předměty</h2>
+            <span class="hub-meta" id="hub-summary"></span>
+          </div>
+
+          <div class="hub-grid" id="hub-subjects"></div>
+
+          <section class="hub-feedback-banner" aria-labelledby="hub-fb-title">
+            <div>
+              <h3 id="hub-fb-title">Našli jste chybu ve vzorci nebo chcete doplnit téma?</h3>
+              <p>Nahlaste chybu v učivu, navrhněte nové maturitní téma nebo pošlete nápad přes GitHub Issue či zkopírovanou zprávu na Discord.</p>
+            </div>
+            <button type="button" class="btn btn-accent" data-nav-route="feedback">Otevřít zpětnou vazbu →</button>
+          </section>
         </section>
 
-        <div class="filters" id="filters">
-          <div class="pill-group" role="group" aria-label="Filtr podle ročníku" data-filter="rocnik">
-            <button type="button" class="pill" data-value="vse" aria-pressed="true">Všechny</button>
-            <button type="button" class="pill" data-value="1" aria-pressed="false">1. roč.</button>
-            <button type="button" class="pill" data-value="2" aria-pressed="false">2. roč.</button>
-            <button type="button" class="pill" data-value="3" aria-pressed="false">3. roč.</button>
-            <button type="button" class="pill" data-value="4" aria-pressed="false">4. roč.</button>
-          </div>
+        <!-- ===============================================================
+             POHLED 2: ČESKÝ JAZYK A LITERATURA
+             =============================================================== -->
+        <section class="portal-view" id="view-literatura" aria-labelledby="intro-title" hidden>
+          <section class="intro" aria-labelledby="intro-title">
+            <h1 id="intro-title">Přehled učiva literatury pro 1.–4. ročník SŠ</h1>
+            <p>Stručný studijní průvodce k maturitě: literární teorie, období a směry, autoři a jejich stěžejní díla od starověku po současnost. Osnova podle edice <em>Literatura pro 1.–4. ročník SŠ – zkrácená verze (Didaktis)</em>; maturitní rozbory odpovídají <em>Školnímu seznamu literárních děl 2026/2027 (SPŠ a VOŠ Brno, Sokolská, p. o.)</em>.</p>
+            <p class="legend">Díla s <button type="button" class="work-link legend-sample" tabindex="-1" aria-hidden="true"><cite>tečkovaným podtržením</cite></button> jsou v maturitním seznamu SPŠ Sokolská a obsahují rozbor i prostor pro vlastní poznámky. Tlačítkem <code>+ Do seznamu</code> si sestavíte vlastních 20 knih. Hledání: <kbd>/</kbd> nebo <kbd>Ctrl</kbd>+<kbd>K</kbd>.</p>
+          </section>
 
-          <div class="filter-selects">
-            <label class="sr-only" for="filter-oblast">Oblast</label>
-            <select id="filter-oblast" class="filter-select" aria-label="Filtr podle oblasti">
-              <option value="vse">Oblast: Vše</option>
-              <option value="ceska">Česká literatura</option>
-              <option value="svetova">Světová literatura</option>
-              <option value="teorie">Literární teorie</option>
-            </select>
+          <div class="filters" id="filters">
+            <div class="pill-group" role="group" aria-label="Filtr podle ročníku" data-filter="rocnik">
+              <button type="button" class="pill" data-value="vse" aria-pressed="true">Všechny</button>
+              <button type="button" class="pill" data-value="1" aria-pressed="false">1. roč.</button>
+              <button type="button" class="pill" data-value="2" aria-pressed="false">2. roč.</button>
+              <button type="button" class="pill" data-value="3" aria-pressed="false">3. roč.</button>
+              <button type="button" class="pill" data-value="4" aria-pressed="false">4. roč.</button>
+            </div>
 
-            <label class="sr-only" for="filter-forma">Literární forma</label>
-            <select id="filter-forma" class="filter-select" aria-label="Filtr podle formy">
-              <option value="vse">Forma: Vše</option>
-              <option value="proza">Próza</option>
-              <option value="poezie">Poezie [P]</option>
-              <option value="drama">Drama [D]</option>
-            </select>
-          </div>
+            <div class="filter-selects">
+              <label class="sr-only" for="filter-oblast">Oblast</label>
+              <select id="filter-oblast" class="filter-select" aria-label="Filtr podle oblasti">
+                <option value="vse">Oblast: Vše</option>
+                <option value="ceska">Česká literatura</option>
+                <option value="svetova">Světová literatura</option>
+                <option value="teorie">Literární teorie</option>
+              </select>
 
-          <div class="filter-actions">
-            <button type="button" class="pill pill-maturita" id="maturita-filter" aria-pressed="false">Jen maturita</button>
-            <button type="button" class="pill pill-my-list" id="open-list-btn" aria-haspopup="dialog">Můj seznam (<span id="my-list-count">0</span> / 20)</button>
+              <label class="sr-only" for="filter-forma">Literární forma</label>
+              <select id="filter-forma" class="filter-select" aria-label="Filtr podle formy">
+                <option value="vse">Forma: Vše</option>
+                <option value="proza">Próza</option>
+                <option value="poezie">Poezie [P]</option>
+                <option value="drama">Drama [D]</option>
+              </select>
+            </div>
 
-            <div class="dropdown" id="tools-dropdown">
-              <button type="button" class="pill dropdown-trigger" id="tools-btn" aria-haspopup="true" aria-expanded="false" aria-controls="tools-menu">Nástroje <span class="caret" aria-hidden="true">▾</span></button>
-              <div class="dropdown-menu dropdown-menu-right" id="tools-menu" hidden>
-                <div class="dropdown-section">
-                  <div class="dropdown-label">Studijní režimy</div>
-                  <button type="button" class="dropdown-item" id="open-quiz-btn">Kartičky / Kvíz</button>
-                  <button type="button" class="dropdown-item" id="open-timeline-btn">Časová osa</button>
-                </div>
-                <div class="dropdown-section">
-                  <div class="dropdown-label">Zobrazení</div>
-                  <button type="button" class="dropdown-item" id="undone-filter" aria-pressed="false">Jen neprobrané kapitoly</button>
+            <div class="filter-actions">
+              <button type="button" class="pill pill-maturita" id="maturita-filter" aria-pressed="false">Jen maturita</button>
+              <button type="button" class="pill pill-my-list" id="open-list-btn" aria-haspopup="dialog">Můj seznam (<span id="my-list-count">0</span> / 20)</button>
+
+              <div class="dropdown" id="tools-dropdown">
+                <button type="button" class="pill dropdown-trigger" id="tools-btn" aria-haspopup="true" aria-expanded="false" aria-controls="tools-menu">Nástroje <span class="caret" aria-hidden="true">▾</span></button>
+                <div class="dropdown-menu dropdown-menu-right" id="tools-menu" hidden>
+                  <div class="dropdown-section">
+                    <div class="dropdown-label">Studijní režimy</div>
+                    <button type="button" class="dropdown-item" id="open-quiz-btn">Kartičky / Kvíz</button>
+                    <button type="button" class="dropdown-item" id="open-timeline-btn">Časová osa</button>
+                  </div>
+                  <div class="dropdown-section">
+                    <div class="dropdown-label">Zobrazení</div>
+                    <button type="button" class="dropdown-item" id="undone-filter" aria-pressed="false">Jen neprobrané kapitoly</button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="result-info" id="result-info" aria-live="polite" hidden></div>
+          <div class="result-info" id="result-info" aria-live="polite" hidden></div>
 
-        <div id="chapters" class="chapters"></div>
+          <div id="chapters" class="chapters"></div>
 
-        <p class="empty-state" id="empty-state" hidden>Hledání ani filtrům neodpovídá žádná položka. Zkuste jiný výraz nebo filtry zrušte.</p>
+          <p class="empty-state" id="empty-state" hidden>Hledání ani filtrům neodpovídá žádná položka. Zkuste jiný výraz nebo filtry zrušte.</p>
+        </section>
+
+        <!-- ===============================================================
+             POHLED 3: SPS (STAVBA A PROVOZ STROJŮ)
+             =============================================================== -->
+        <section class="portal-view" id="view-sps" aria-labelledby="sps-intro-title" hidden>
+          <section class="intro" aria-labelledby="sps-intro-title">
+            <h1 id="sps-intro-title">Stavba a provoz strojů (SPS I–III)</h1>
+            <p>Ucelený přehled strojírenských součástí, převodů, mechanismů a strojních zařízení podle skript <em>Ing. Ladislava Roháčka (SPS I – Součásti, SPS II – Převody a mechanismy, SPS III – Strojní zařízení)</em>. Vzorce jsou sázeny přes KaTeX.</p>
+            <p class="legend">Kliknutím na kartu <span class="sps-chip-inline">Maturitní shrnutí</span> u každé kapitoly otevřete osnovu k ústní maturitě, tip ke zkoušce a vlastní poznámky. Hledání: <kbd>/</kbd> nebo <kbd>Ctrl</kbd>+<kbd>K</kbd>.</p>
+          </section>
+
+          <div class="filters" id="sps-filters">
+            <div class="pill-group" role="group" aria-label="Filtr podle dílu skript SPS" data-sps-filter="dil">
+              <button type="button" class="pill" data-value="vse" aria-pressed="true">Všechny díly</button>
+              <button type="button" class="pill" data-value="1" aria-pressed="false">SPS I · Součásti</button>
+              <button type="button" class="pill" data-value="2" aria-pressed="false">SPS II · Převody</button>
+              <button type="button" class="pill" data-value="3" aria-pressed="false">SPS III · Zařízení</button>
+            </div>
+
+            <div class="filter-actions">
+              <button type="button" class="pill" id="sps-undone-filter" aria-pressed="false">Jen neprobrané</button>
+            </div>
+          </div>
+
+          <div class="result-info" id="sps-result-info" aria-live="polite" hidden></div>
+
+          <div id="sps-chapters" class="chapters"></div>
+
+          <p class="empty-state" id="sps-empty-state" hidden>Hledání ani filtrům neodpovídá žádná kapitola SPS. Zkuste jiný výraz nebo filtry zrušte.</p>
+        </section>
+
+        <!-- ===============================================================
+             POHLED 4: ZPĚTNÁ VAZBA (FEEDBACK)
+             =============================================================== -->
+        <section class="portal-view" id="view-feedback" aria-labelledby="feedback-title" hidden>
+          <section class="intro" aria-labelledby="feedback-title">
+            <h1 id="feedback-title">Zpětná vazba</h1>
+            <p>Nahlášení chyby v látce či vzorci, návrh na doplnění maturitního tématu nebo nápad na novou funkci portálu. Web běží staticky na GitHub Pages – podnět můžete odeslat jedním kliknutím jako <strong>GitHub Issue</strong>, nebo jej zkopírovat a poslat na <strong>Discord / do zprávy</strong>.</p>
+          </section>
+
+          <form class="feedback-card" id="feedback-form" novalidate>
+            <div class="feedback-grid">
+              <label class="field">
+                <span>Předmět</span>
+                <select id="fb-subject">
+                  <option value="Čeština">Čeština (Literatura)</option>
+                  <option value="SPS">SPS (Stavba a provoz strojů)</option>
+                  <option value="Obecné / Web">Obecné / Web</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Typ podnětu</span>
+                <select id="fb-type">
+                  <option value="Chyba v učivu">Chyba v učivu / vzorci</option>
+                  <option value="Chybějící látka">Chybějící látka / téma</option>
+                  <option value="Návrh na vylepšení">Návrh na vylepšení webu</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Popis podnětu <span class="req" aria-hidden="true">*</span></span>
+              <textarea id="fb-body" class="note-textarea" rows="5" required placeholder="Popište prosím, v jaké kapitole je chyba, co opravit nebo jakou funkci/téma doplnit…"></textarea>
+            </label>
+
+            <label class="field">
+              <span>Jméno nebo přezdívka (volitelné)</span>
+              <input type="text" id="fb-author" placeholder="Např. Honza 4.M nebo přezdívka na Discordu" autocomplete="nickname">
+            </label>
+
+            <p class="fb-error" id="fb-error" role="alert" hidden></p>
+
+            <div class="feedback-actions">
+              <button type="submit" class="btn btn-accent" id="fb-github-btn">Otevřít předvyplněný GitHub Issue ↗</button>
+              <button type="button" class="btn" id="fb-copy-btn">Zkopírovat zprávu pro Discord / zprávu</button>
+              <span class="copy-feedback" id="fb-copy-status" aria-live="polite"></span>
+            </div>
+
+            <details class="fb-preview">
+              <summary>Náhled vygenerované zprávy</summary>
+              <pre id="fb-preview-text"></pre>
+            </details>
+          </form>
+        </section>
 
         <footer class="site-footer">
-          <p>Literatura SŠ – Přehled učiva. Osnova podle edice Literatura pro 1.–4. ročník SŠ – zkrácená verze (Didaktis). Maturitní seznam a rozbory: SPŠ a VOŠ Brno, Sokolská, p. o. (2026/2027).</p>
+          <p><strong>SPŠ Mechatronika – Studijní portál</strong> (SPŠ a VOŠ Brno, Sokolská, p. o.). Čeština: Didaktis 1.–4. roč. + Školní seznam 2026/2027. SPS: skripta SPS I–III (Ing. L. Roháček).</p>
         </footer>
       </div>
     </main>
   </div>
 
-  <!-- Modál: Detailní rozbor díla + vlastní poznámky -->
+  <!-- Modál: Detailní rozbor díla (Čeština) + vlastní poznámky -->
   <dialog class="modal" id="detail-modal" aria-labelledby="modal-title">
     <div class="modal-inner">
       <header class="modal-head">
@@ -173,6 +299,28 @@
         <span class="modal-limit-msg" id="modal-limit-msg" role="alert" aria-live="assertive" hidden></span>
         <button type="button" class="btn modal-list-btn" id="modal-list-toggle">+ Do maturitního seznamu</button>
       </footer>
+    </div>
+  </dialog>
+
+  <!-- Modál: Maturitní karta SPS + vlastní poznámky -->
+  <dialog class="modal" id="sps-modal" aria-labelledby="sps-modal-title">
+    <div class="modal-inner">
+      <header class="modal-head">
+        <div class="modal-heading">
+          <p class="modal-kicker" id="sps-modal-kicker"></p>
+          <h2 class="modal-title modal-title-plain" id="sps-modal-title"></h2>
+        </div>
+        <button type="button" class="modal-close" id="sps-modal-close" aria-label="Zavřít maturitní kartu">&times;</button>
+      </header>
+      <div class="modal-body" id="sps-modal-body"></div>
+
+      <section class="modal-notes" aria-label="Vlastní poznámky k tématu SPS">
+        <div class="modal-notes-head">
+          <label for="sps-note-input" class="box-title">Moje poznámky k tématu</label>
+          <span class="note-saved" id="sps-note-saved" aria-live="polite"></span>
+        </div>
+        <textarea id="sps-note-input" class="note-textarea" rows="3" placeholder="Zapište si doplnění z hodiny, čísla tabulek ST nebo vzorový příklad… (ukládá se automaticky)"></textarea>
+      </section>
     </div>
   </dialog>
 
@@ -237,7 +385,7 @@
           <span>Okruh děl</span>
           <select id="quiz-source">
             <option value="mylist">Můj maturitní seznam</option>
-            <option value="all">Všech 114 děl SPŠ Sokolská</option>
+            <option value="all">Všechna maturitní díla SPŠ Sokolská</option>
             <option value="1">1. ročník (SPŠ Sokolská)</option>
             <option value="2">2. ročník (SPŠ Sokolská)</option>
             <option value="3">3. ročník (SPŠ Sokolská)</option>
@@ -277,7 +425,12 @@
   <div class="toast" id="toast" role="alert" aria-live="assertive" hidden></div>
   <section class="print-sheet" id="print-sheet" aria-hidden="true"></section>
 
-  <script src="./data.js?v=20261128-1"></script>
-  <script src="./app.js?v=20261128-1"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script src="./data/index.js?v=20261130-1"></script>
+  <script src="./data/literatura.js?v=20261130-1"></script>
+  <script src="./data/sps.js?v=20261130-1"></script>
+  <script src="./app.js?v=20261130-1"></script>
+  <script src="./portal.js?v=20261130-1"></script>
 </body>
 </html>

@@ -1,0 +1,10 @@
+# Velké zdrojové podklady (PDF skripta apod.) nenahrávat na GitHub
+_zdroje/
+
+# Systémové a editorové soubory
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

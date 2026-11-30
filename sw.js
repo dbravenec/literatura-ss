@@ -1,18 +1,21 @@
 /* ==========================================================================
-   Literatura SŠ – Service Worker
-   Strategie: network-first (vždy čerstvá verze online), při výpadku sítě
-   se použije cache → celý web včetně rozborů funguje offline.
+   SPŠ Mechatronika – Service Worker
+   Strategie: Network-First (vždy čerstvá verze online, zejména pro data/*),
+   při výpadku sítě se použije cache → celý portál funguje offline.
    ========================================================================== */
 'use strict';
 
-const CACHE = 'literatura-ss-v1';
+const CACHE = 'sps-mechatronika-v2';
 const PRECACHE = [
   './',
   './index.html',
   './style.css',
-  './data.js',
   './app.js',
-  './manifest.webmanifest',
+  './portal.js',
+  './data/index.js',
+  './data/literatura.js',
+  './data/sps.js',
+  './manifest.json',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -41,21 +44,23 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+
+  const isSameOrigin = url.origin === self.location.origin;
+  const isKatexCdn = url.hostname === 'cdn.jsdelivr.net' && url.pathname.includes('/katex@');
+  if (!isSameOrigin && !isKatexCdn) return;
 
   event.respondWith(
     fetch(req)
       .then((res) => {
-        if (res && res.ok) {
+        if (res && (res.ok || res.type === 'opaque')) {
           const copy = res.clone();
-          // Ukládáme pod URL bez ?v= parametru, aby offline fungovala i nová verze odkazů.
-          const key = new Request(url.origin + url.pathname);
+          const key = isSameOrigin ? new Request(url.origin + url.pathname) : req;
           caches.open(CACHE).then((cache) => cache.put(key, copy));
         }
         return res;
       })
       .catch(() =>
-        caches.match(req, { ignoreSearch: true }).then((hit) => {
+        caches.match(req, { ignoreSearch: isSameOrigin }).then((hit) => {
           if (hit) return hit;
           if (req.mode === 'navigate') return caches.match('./index.html');
           return Response.error();

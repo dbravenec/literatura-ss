@@ -1,31 +1,30 @@
-# Literatura SŠ – Přehled učiva
+# SPŠ Mechatronika – Studijní portál
 
-Přehledný statický studijní průvodce středoškolskou literaturou od 1. do 4. ročníku SŠ určený k přípravě na maturitní zkoušku z českého jazyka a literatury. Osnova odpovídá edici **Literatura pro 1.–4. ročník středních škol – zkrácená verze (Didaktis)**.
+Víceoborový studijní a maturitní portál pro studenty oboru **Mechatronika** (SPŠ a VOŠ Brno, Sokolská, p. o.). Funguje jako rychlá statická webová aplikace na GitHub Pages s plnou offline podporou (PWA), tmavým/světlým/sépiovým motivem a sázením strojírenských vzorců přes **KaTeX**.
 
-## Funkce
+🔗 **Živá verze:** https://dbravenec.github.io/sps-mechatronika/
 
-- **Kompletní osnova 1.–4. ročníku SŠ** – od literární teorie a starověku přes národní obrození a světovou modernu až po současnou českou literaturu.
-- **Okamžité fulltextové vyhledávání bez diakritiky** (např. `capek` najde *Karel Čapek*), aktivovatelné klávesou `/` nebo `Ctrl+K`.
-- **Filtry podle ročníku, oblasti, formy a stavu** (*Česká*, *Světová*, *Teorie*; *Próza*, *Poezie [P]*, *Drama [D]*; *Jen neprobrané*) + sbalitelné skupiny autorů.
-- **Maturitní seznam a rozbory SPŠ a VOŠ Brno, Sokolská (2026/2027)** – všech 114 děl ze školního seznamu obsahuje podrobný rozbor v modálním okně, filtr *Pouze maturita SPŠ Sokolská* a pole pro **vlastní poznámky k dílu** (`localStorage`).
-- **Sestavovač vlastních 20 maturitních knih** – ukládá výběr do `localStorage`, tvrdě hlídá všechna kritéria SPŠ Sokolská (okruhy, formy, limity autorů), nabízí 2 hotové **předvolby (šablony)**, **sdílení seznamu přes URL odkaz** a **tiskový formulář** se jménem a třídou.
-- **Kartičky / Kvíz (Flashcards)** – interaktivní opakování z vlastního seznamu, celého seznamu SPŠ Sokolská nebo jednotlivých ročníků (podle názvu díla i podle tématu, s klávesovými zkratkami `Mezerník`, `1`, `2`).
-- **Časová osa období** – paralelní přehled světové a české literatury 1.–4. ročníku s proklikem do kapitol.
-- **Sledování pokroku a vzhled** – označování kapitol *Probráno / Umím*, 3 barevné motivy (*Tmavý*, *Světlý*, *Sépie*) a 3 režimy zobrazení (*Výchozí*, *Kompaktní*, *Čtecí* s patkovým písmem).
-- **PWA a offline režim** – lze nainstalovat na plochu telefonu i počítače (`manifest.webmanifest`, ikony + Service Worker `sw.js`), po prvním načtení funguje celý web i bez připojení k internetu.
-- **Bez frameworků a build stepu** – čisté HTML5, CSS3 s proměnnými a vanilla ES6+ JavaScript.
+## Obsažené předměty
 
-## Struktura projektu
+- **Český jazyk a literatura** (`data/literatura.js`)
+  - Osnova 1.–4. ročníku SŠ (Didaktis)
+  - Maturitní rozbory děl podle Školního seznamu SPŠ Sokolská 2026/2027
+  - Vlastní poznámky, sestavovač a kontrola 20 maturitních knih, kartičky/kvíz a časová osa
+- **SPS – Stavba a provoz strojů** (`data/sps.js`)
+  - Kompletní zpracování skript **SPS I (Součásti)**, **SPS II (Převody a mechanismy)** a **SPS III (Strojní zařízení)** (Ing. Ladislav Roháček)
+  - Klíčové definice, rozdělení, konstrukční zásady, výhody/nevýhody a vzorce vykreslené pomocí **KaTeX**
+  - Rozklikávací maturitní karty s osnovou k ústní zkoušce a vlastními poznámkami
+- **Připravované předměty** (`data/index.js`)
+  - Technická mechanika, Elektrotechnika a elektronika, Automatizace a mechatronika
 
-- `index.html` – sémantická struktura aplikace a modálního okna
-- `style.css` – styly (tmavý i světlý režim, responzivní rozvržení pro desktop i mobil)
-- `data.js` – kompletní strukturovaná data učiva pro 1.–4. ročník
-- `app.js` – vykreslování, vyhledávání bez diakritiky, filtry, `IntersectionObserver`, správa pokroku a modálu
+## Zpětná vazba
 
-## Spuštění lokálně
+Přímo v portálu je dostupná záložka **Zpětná vazba**, která umožňuje jedním kliknutím otevřít předvyplněný GitHub Issue nebo zkopírovat zprávu pro Discord.
+
+## Lokální spuštění
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Poté otevřete `http://localhost:8000` v prohlížeči.
+Pak otevřete `http://localhost:8000`. Zdrojové PDF soubory ve složce `_zdroje/` jsou záměrně ignorovány v `.gitignore`.
