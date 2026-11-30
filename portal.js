@@ -232,13 +232,14 @@
     if (!els.hubSubjects) return;
     const litStats = window.LIT_APP ? window.LIT_APP.getStats() : { done: 0, total: 0, listCount: 0, listValid: false, maturitaWorks: 0 };
     const spsStats = getSpsStats();
-    const readyCount = SUBJECTS.filter((s) => s.stav === 'ready').length;
+    const readySubjects = SUBJECTS.filter((s) => s.stav === 'ready');
+    const plannedSubjects = SUBJECTS.filter((s) => s.stav !== 'ready');
 
     if (els.hubSummary) {
-      els.hubSummary.textContent = `${readyCount} aktivní předměty · ${SUBJECTS.length - readyCount} připravujeme`;
+      els.hubSummary.textContent = `${readySubjects.length} aktivní předměty · ${plannedSubjects.length} připravujeme`;
     }
 
-    els.hubSubjects.innerHTML = SUBJECTS.map((subj) => {
+    const renderCard = (subj) => {
       const isReady = subj.stav === 'ready';
       let statsHtml = '';
 
@@ -270,11 +271,6 @@
               <strong>${spsStats.maturitaCards} karet · KaTeX</strong>
             </div>
           </div>`;
-      } else {
-        statsHtml = `
-          <div class="hub-card-stats hub-card-planned-meta">
-            <span>Rozšiřitelné v <code>data/index.js</code></span>
-          </div>`;
       }
 
       if (isReady) {
@@ -304,9 +300,13 @@
           <h3 class="hub-card-title">${esc(subj.nazev)}</h3>
           <p class="hub-card-sub">${esc(subj.podnazev)}</p>
           <p class="hub-card-desc">${esc(subj.popis)}</p>
-          ${statsHtml}
         </article>`;
-    }).join('');
+    };
+
+    els.hubSubjects.innerHTML = `
+      <div class="hub-grid-ready">${readySubjects.map(renderCard).join('')}</div>
+      ${plannedSubjects.length ? `<div class="hub-grid-planned">${plannedSubjects.map(renderCard).join('')}</div>` : ''}
+    `;
   }
 
   /* --- SPS: Navigace a vykreslování -------------------------------------- */

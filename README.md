@@ -15,7 +15,7 @@ Víceoborový studijní a maturitní portál pro studenty oboru **Mechatronika**
   - Klíčové definice, rozdělení, konstrukční zásady, výhody/nevýhody a vzorce vykreslené pomocí **KaTeX**
   - Rozklikávací maturitní karty s osnovou k ústní zkoušce a vlastními poznámkami
 - **Připravované předměty** (`data/index.js`)
-  - Technická mechanika, Elektrotechnika a elektronika, Automatizace a mechatronika
+  - Mechanika, Elektrotechnika a elektronika, Automatizace
 
 ## Zpětná vazba
 
