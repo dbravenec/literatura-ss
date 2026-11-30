@@ -1,15 +1,12 @@
 /* ==========================================================================
-   SPŠ Mechatronika – Studijní portál (Hub, SPS, KaTeX, Zpětná vazba)
-   Vanilla ES6+ bez závislostí. Napojeno na ./data/index.js, ./data/sps.js a ./app.js.
+   SPŠ Mechatronika – Studijní portál (Hub, SPS, Elektrotechnika, KaTeX, Feedback)
+   Vanilla ES6+ bez závislostí. Napojeno na ./data/index.js, ./data/sps.js,
+   ./data/elektrotechnika.js a ./app.js.
    ========================================================================== */
 'use strict';
 
 (function () {
   const SUBJECTS = Array.isArray(window.PORTAL_SUBJECTS) ? window.PORTAL_SUBJECTS : [];
-  const SPS_DATA = Array.isArray(window.SPS_DATA) ? window.SPS_DATA : [];
-
-  const KEY_SPS_DONE = 'sps-mechatronika:sps-probrano';
-  const KEY_SPS_NOTES = 'sps-mechatronika:sps-poznamky';
   const GH_REPO = 'dbravenec/sps-mechatronika';
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -25,6 +22,7 @@
     sidebarTitle: $('sidebar-title'),
     litNavTree: $('nav-tree'),
     spsNavTree: $('sps-nav-tree'),
+    eltNavTree: $('elt-nav-tree'),
     search: $('search'),
     searchWrap: $('search-wrap'),
     progressWrap: $('progress-wrap'),
@@ -35,15 +33,11 @@
       home: $('view-home'),
       literatura: $('view-literatura'),
       sps: $('view-sps'),
+      elektrotechnika: $('view-elektrotechnika'),
       feedback: $('view-feedback')
     },
     hubSubjects: $('hub-subjects'),
     hubSummary: $('hub-summary'),
-    spsFilters: $('sps-filters'),
-    spsUndoneFilter: $('sps-undone-filter'),
-    spsResultInfo: $('sps-result-info'),
-    spsChapters: $('sps-chapters'),
-    spsEmptyState: $('sps-empty-state'),
     spsModal: $('sps-modal'),
     spsModalKicker: $('sps-modal-kicker'),
     spsModalTitle: $('sps-modal-title'),
@@ -62,23 +56,8 @@
     fbPreviewText: $('fb-preview-text')
   };
 
-  const spsChaptersAll = [];
-  const spsMaturitaMap = new Map();
-
   let currentRoute = 'home';
-  let spsDone = new Set();
-  let spsNotes = {};
-  let currentSpsModalId = null;
-  let spsObserver = null;
-  let spsActiveId = null;
-  const spsIntersecting = new Set();
-
-  const spsState = {
-    dil: 'vse',
-    undoneOnly: false,
-    query: '',
-    tokens: []
-  };
+  let activeModalContext = null; // { controller, cardId }
 
   /* --- Pomocné funkce ---------------------------------------------------- */
 
@@ -150,365 +129,403 @@
     }
   }
 
-  /* --- Příprava dat SPS -------------------------------------------------- */
+  /* --- Univerzální řadič pro technické předměty (SPS, ELT, ...) ---------- */
 
-  function loadSpsDone() {
-    try {
-      const arr = JSON.parse(storage.get(KEY_SPS_DONE) || '[]');
-      if (Array.isArray(arr)) return new Set(arr);
-    } catch (e) { /* ignorovat */ }
-    return new Set();
-  }
+  function createTechSubject(cfg) {
+    const data = Array.isArray(cfg.data) ? cfg.data : [];
+    const chaptersAll = [];
+    const maturitaMap = new Map();
 
-  function loadSpsNotes() {
-    try {
-      const obj = JSON.parse(storage.get(KEY_SPS_NOTES) || '{}');
-      if (obj && typeof obj === 'object') return obj;
-    } catch (e) { /* ignorovat */ }
-    return {};
-  }
+    const state = {
+      dil: 'vse',
+      undoneOnly: false,
+      query: '',
+      tokens: []
+    };
 
-  function prepareSpsData() {
-    SPS_DATA.forEach((dilObj) => {
-      (dilObj.kapitoly || []).forEach((kap) => {
-        kap.dil = dilObj.dil;
-        kap.dilNazev = dilObj.nazev;
-        const parts = [
-          kap.nazev,
-          kap.podnazev,
-          kap.definice,
-          ...(kap.body || []).map((b) => b.nazev + ' ' + b.popis),
-          ...(kap.zasady || []),
-          ...(kap.vyhody || []),
-          ...(kap.nevyhody || []),
-          ...(kap.vzorce || []).map((v) => v.nazev + ' ' + v.popis),
-          ...(kap.maturita || []).map((m) => m.nazev + ' ' + m.shrnuti + ' ' + (m.osnova || []).join(' '))
-        ];
-        kap._search = norm(parts.join(' '));
-        spsChaptersAll.push(kap);
+    let done = new Set();
+    let notes = {};
+    let observer = null;
+    let activeId = null;
+    const intersecting = new Set();
 
-        (kap.maturita || []).forEach((m) => {
-          spsMaturitaMap.set(m.id, { card: m, kap });
+    function loadDone() {
+      try {
+        const arr = JSON.parse(storage.get(cfg.keyDone) || '[]');
+        if (Array.isArray(arr)) return new Set(arr);
+      } catch (e) { /* ignorovat */ }
+      return new Set();
+    }
+
+    function loadNotes() {
+      try {
+        const obj = JSON.parse(storage.get(cfg.keyNotes) || '{}');
+        if (obj && typeof obj === 'object') return obj;
+      } catch (e) { /* ignorovat */ }
+      return {};
+    }
+
+    function prepare() {
+      data.forEach((dilObj) => {
+        (dilObj.kapitoly || []).forEach((kap) => {
+          kap.dil = dilObj.dil;
+          kap.dilNazev = dilObj.nazev;
+          const parts = [
+            kap.nazev,
+            kap.podnazev,
+            kap.definice,
+            ...(kap.body || []).map((b) => b.nazev + ' ' + b.popis),
+            ...(kap.zasady || []),
+            ...(kap.vyhody || []),
+            ...(kap.nevyhody || []),
+            ...(kap.vzorce || []).map((v) => v.nazev + ' ' + v.popis),
+            ...(kap.maturita || []).map((m) => m.nazev + ' ' + m.shrnuti + ' ' + (m.osnova || []).join(' '))
+          ];
+          kap._search = norm(parts.join(' '));
+          chaptersAll.push(kap);
+
+          (kap.maturita || []).forEach((m) => {
+            maturitaMap.set(m.id, { card: m, kap });
+          });
         });
       });
-    });
-  }
-
-  /* --- Pokrok SPS -------------------------------------------------------- */
-
-  function getSpsStats() {
-    return {
-      done: spsDone.size,
-      total: spsChaptersAll.length,
-      maturitaCards: spsMaturitaMap.size
-    };
-  }
-
-  function updateSpsProgress() {
-    const { done, total } = getSpsStats();
-    const pct = total ? Math.round((done / total) * 100) : 0;
-    if (currentRoute === 'sps') {
-      els.progressText.textContent = `Probráno: ${done} / ${total}`;
-      els.progressFill.style.width = pct + '%';
-      els.progressBar.setAttribute('aria-valuenow', String(pct));
-      els.progressBar.setAttribute('aria-valuetext', `${done} z ${total} kapitol SPS`);
-    }
-    renderHub();
-  }
-
-  function toggleSpsDone(id, checked) {
-    if (checked) spsDone.add(id);
-    else spsDone.delete(id);
-    storage.set(KEY_SPS_DONE, JSON.stringify(Array.from(spsDone)));
-    const link = els.spsNavTree.querySelector(`.nav-link[data-sps-id="${CSS.escape(id)}"]`);
-    if (link) link.classList.toggle('is-done', checked);
-    updateSpsProgress();
-    if (spsState.undoneOnly) renderSps();
-  }
-
-  /* --- Hub (Rozcestník předmětů) ----------------------------------------- */
-
-  function renderHub() {
-    if (!els.hubSubjects) return;
-    const litStats = window.LIT_APP ? window.LIT_APP.getStats() : { done: 0, total: 0, listCount: 0, listValid: false, maturitaWorks: 0 };
-    const spsStats = getSpsStats();
-    const readySubjects = SUBJECTS.filter((s) => s.stav === 'ready');
-    const plannedSubjects = SUBJECTS.filter((s) => s.stav !== 'ready');
-
-    if (els.hubSummary) {
-      els.hubSummary.textContent = `${readySubjects.length} aktivní předměty · ${plannedSubjects.length} připravujeme`;
     }
 
-    const renderCard = (subj) => {
-      const isReady = subj.stav === 'ready';
-      let statsHtml = '';
+    function getStats() {
+      return {
+        done: done.size,
+        total: chaptersAll.length,
+        maturitaCards: maturitaMap.size
+      };
+    }
 
-      if (subj.id === 'literatura') {
-        const pct = litStats.total ? Math.round((litStats.done / litStats.total) * 100) : 0;
-        statsHtml = `
-          <div class="hub-card-stats">
-            <div class="hub-stat-row">
-              <span>Probrané kapitoly</span>
-              <strong>${litStats.done} / ${litStats.total} (${pct} %)</strong>
-            </div>
-            <div class="hub-mini-bar"><div class="hub-mini-fill" style="width:${pct}%"></div></div>
-            <div class="hub-stat-row hub-stat-secondary">
-              <span>Maturitní seznam</span>
-              <strong class="${litStats.listValid ? 'is-ok' : ''}">${litStats.listCount} / 20 knih${litStats.listValid ? ' ✓' : ''}</strong>
-            </div>
-          </div>`;
-      } else if (subj.id === 'sps') {
-        const pct = spsStats.total ? Math.round((spsStats.done / spsStats.total) * 100) : 0;
-        statsHtml = `
-          <div class="hub-card-stats">
-            <div class="hub-stat-row">
-              <span>Probrané kapitoly</span>
-              <strong>${spsStats.done} / ${spsStats.total} (${pct} %)</strong>
-            </div>
-            <div class="hub-mini-bar"><div class="hub-mini-fill" style="width:${pct}%"></div></div>
-            <div class="hub-stat-row hub-stat-secondary">
-              <span>Maturitní shrnutí a vzorce</span>
-              <strong>${spsStats.maturitaCards} karet · KaTeX</strong>
-            </div>
-          </div>`;
+    function updateProgress() {
+      const { done: count, total } = getStats();
+      const pct = total ? Math.round((count / total) * 100) : 0;
+      if (currentRoute === cfg.route) {
+        els.progressText.textContent = `Probráno: ${count} / ${total}`;
+        els.progressFill.style.width = pct + '%';
+        els.progressBar.setAttribute('aria-valuenow', String(pct));
+        els.progressBar.setAttribute('aria-valuetext', `${count} z ${total} kapitol ${cfg.shortName}`);
       }
+      renderHub();
+    }
 
-      if (isReady) {
+    function toggleDone(id, checked) {
+      if (checked) done.add(id);
+      else done.delete(id);
+      storage.set(cfg.keyDone, JSON.stringify(Array.from(done)));
+      const link = cfg.navTree.querySelector(`.nav-link[data-tech-id="${CSS.escape(id)}"]`);
+      if (link) link.classList.toggle('is-done', checked);
+      updateProgress();
+      if (state.undoneOnly) render();
+    }
+
+    function renderNav() {
+      if (!cfg.navTree) return;
+      cfg.navTree.innerHTML = data.map((dilObj) => {
+        const listId = `${cfg.route}-nav-dil-${dilObj.dil}`;
+        const items = dilObj.kapitoly.map((kap) => {
+          const doneCls = done.has(kap.id) ? ' is-done' : '';
+          return `<li data-tech-id="${esc(kap.id)}"><a href="#${esc(kap.id)}" class="nav-link${doneCls}" data-tech-id="${esc(kap.id)}">${esc(kap.nazev)}</a></li>`;
+        }).join('');
         return `
-          <article class="hub-card hub-card-ready" data-open-subject="${esc(subj.id)}" tabindex="0" role="button" aria-label="Otevřít předmět ${esc(subj.nazev)}">
-            <div class="hub-card-head">
-              <span class="hub-code">${esc(subj.zkratka)}</span>
-              <span class="hub-badge hub-badge-ready">Aktivní</span>
-            </div>
-            <h3 class="hub-card-title">${esc(subj.nazev)}</h3>
-            <p class="hub-card-sub">${esc(subj.podnazev)}</p>
-            <p class="hub-card-desc">${esc(subj.popis)}</p>
-            ${statsHtml}
-            <div class="hub-card-foot">
-              <span class="hub-source">${esc(subj.zdroj)}</span>
-              <span class="hub-cta">Otevřít →</span>
-            </div>
-          </article>`;
-      }
+          <div class="nav-year" data-tech-dil="${dilObj.dil}">
+            <button type="button" class="nav-year-toggle" aria-expanded="true" aria-controls="${listId}">
+              <span>${esc(dilObj.nazev)}</span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </button>
+            <ul class="nav-list" id="${listId}">${items}</ul>
+          </div>`;
+      }).join('');
+    }
+
+    function renderChapter(kap) {
+      const isDone = done.has(kap.id);
+      const bodyHtml = (kap.body || []).map((b) => `
+        <div class="sps-item">
+          <div class="sps-item-title">${esc(b.nazev)}</div>
+          <p class="sps-item-desc">${esc(b.popis)}</p>
+        </div>`).join('');
+
+      const zasadyHtml = (kap.zasady && kap.zasady.length) ? `
+        <div class="sps-block">
+          <h3 class="sps-block-title">Klíčové zásady a principy</h3>
+          <ul class="sps-list">${kap.zasady.map((z) => `<li>${esc(z)}</li>`).join('')}</ul>
+        </div>` : '';
+
+      const prosConsHtml = ((kap.vyhody && kap.vyhody.length) || (kap.nevyhody && kap.nevyhody.length)) ? `
+        <div class="sps-proscons">
+          ${kap.vyhody && kap.vyhody.length ? `
+            <div class="sps-pc-col sps-pc-pros">
+              <h4>Výhody</h4>
+              <ul>${kap.vyhody.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>
+            </div>` : ''}
+          ${kap.nevyhody && kap.nevyhody.length ? `
+            <div class="sps-pc-col sps-pc-cons">
+              <h4>Nevýhody</h4>
+              <ul>${kap.nevyhody.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+            </div>` : ''}
+        </div>` : '';
+
+      const formulasHtml = (kap.vzorce && kap.vzorce.length) ? `
+        <div class="sps-block">
+          <h3 class="sps-block-title">Důležité vzorce</h3>
+          <div class="sps-formulas">
+            ${kap.vzorce.map((v) => `
+              <div class="sps-formula-card">
+                <div class="sps-formula-name">${esc(v.nazev)}</div>
+                <div class="sps-formula-math" data-latex="${esc(v.latex)}">${esc(v.latex)}</div>
+                ${v.popis ? `<p class="sps-formula-desc">${esc(v.popis)}</p>` : ''}
+              </div>`).join('')}
+          </div>
+        </div>` : '';
+
+      const maturitaHtml = (kap.maturita && kap.maturita.length) ? `
+        <div class="sps-maturita-row">
+          <span class="sps-maturita-label">K ústní maturitě:</span>
+          <div class="sps-maturita-btns">
+            ${kap.maturita.map((m) => {
+              const hasNote = Boolean(notes[m.id] && notes[m.id].trim());
+              return `<button type="button" class="sps-maturita-btn" data-tech-card="${esc(m.id)}">
+                <span>${esc(m.nazev)}</span>
+                ${hasNote ? '<span class="note-dot" title="Obsahuje vlastní poznámku">●</span>' : ''}
+              </button>`;
+            }).join('')}
+          </div>
+        </div>` : '';
 
       return `
-        <article class="hub-card hub-card-planned" aria-disabled="true">
-          <div class="hub-card-head">
-            <span class="hub-code">${esc(subj.zkratka)}</span>
-            <span class="hub-badge hub-badge-planned">Připravuje se</span>
+        <section class="chapter sps-chapter" id="${esc(kap.id)}">
+          <header class="chapter-head">
+            <div class="chapter-title-wrap">
+              <h2>${esc(kap.nazev)}</h2>
+              <span class="period">${esc(kap.podnazev)}</span>
+            </div>
+            <label class="done-toggle">
+              <input type="checkbox" data-tech-done="${esc(kap.id)}"${isDone ? ' checked' : ''}>
+              <span>Probráno</span>
+            </label>
+          </header>
+
+          <div class="traits sps-def">
+            <p>${esc(kap.definice)}</p>
           </div>
-          <h3 class="hub-card-title">${esc(subj.nazev)}</h3>
-          <p class="hub-card-sub">${esc(subj.podnazev)}</p>
-          <p class="hub-card-desc">${esc(subj.popis)}</p>
-        </article>`;
+
+          <div class="sps-items">${bodyHtml}</div>
+          ${zasadyHtml}
+          ${prosConsHtml}
+          ${formulasHtml}
+          ${maturitaHtml}
+        </section>`;
+    }
+
+    function computeView() {
+      return chaptersAll.filter((kap) => {
+        if (state.dil !== 'vse' && String(kap.dil) !== state.dil) return false;
+        if (state.undoneOnly && done.has(kap.id)) return false;
+        if (state.tokens.length) {
+          return state.tokens.every((t) => kap._search.includes(t));
+        }
+        return true;
+      });
+    }
+
+    function render() {
+      if (!cfg.chaptersEl) return;
+      const list = computeView();
+      cfg.chaptersEl.innerHTML = list.map(renderChapter).join('');
+
+      const visibleIds = new Set(list.map((k) => k.id));
+      cfg.navTree.querySelectorAll('li[data-tech-id]').forEach((li) => {
+        li.hidden = !visibleIds.has(li.dataset.techId);
+      });
+      cfg.navTree.querySelectorAll('.nav-year').forEach((grp) => {
+        grp.hidden = !grp.querySelector('li[data-tech-id]:not([hidden])');
+      });
+
+      cfg.emptyEl.hidden = list.length > 0;
+
+      const filtered = state.dil !== 'vse' || state.undoneOnly || state.tokens.length > 0;
+      if (filtered) {
+        cfg.resultInfoEl.innerHTML = `<span>Zobrazeno <strong>${list.length}</strong> z ${chaptersAll.length} kapitol (${esc(cfg.shortName)}).</span> <button type="button" class="link-btn" data-tech-reset="1">Zrušit filtry</button>`;
+        cfg.resultInfoEl.hidden = false;
+      } else {
+        cfg.resultInfoEl.hidden = true;
+      }
+
+      renderMathIn(cfg.chaptersEl);
+      activeId = null;
+      observe();
+    }
+
+    function setActive(id) {
+      if (!id || id === activeId) return;
+      activeId = id;
+      cfg.navTree.querySelectorAll('.nav-link').forEach((a) => {
+        const on = a.dataset.techId === id;
+        a.classList.toggle('is-active', on);
+        if (on) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    }
+
+    function observe() {
+      if (observer) observer.disconnect();
+      intersecting.clear();
+      if (currentRoute !== cfg.route) return;
+      const sections = Array.from(cfg.chaptersEl.querySelectorAll('.chapter'));
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+      const top = els.topbar.offsetHeight + 12;
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) intersecting.add(e.target.id);
+          else intersecting.delete(e.target.id);
+        });
+        const first = sections.find((s) => intersecting.has(s.id));
+        if (first) setActive(first.id);
+      }, { rootMargin: `-${top}px 0px -60% 0px`, threshold: 0 });
+      sections.forEach((s) => observer.observe(s));
+    }
+
+    function resetFilters() {
+      state.dil = 'vse';
+      state.undoneOnly = false;
+      state.query = '';
+      state.tokens = [];
+      if (currentRoute === cfg.route) els.search.value = '';
+      cfg.filtersEl.querySelectorAll(`.pill-group[${cfg.filterAttr}="dil"] .pill`).forEach((p) => {
+        p.setAttribute('aria-pressed', String(p.dataset.value === 'vse'));
+      });
+      cfg.undoneBtn.setAttribute('aria-pressed', 'false');
+      render();
+    }
+
+    function scrollToChapter(id, smooth) {
+      let target = document.getElementById(id);
+      if (!target) {
+        resetFilters();
+        target = document.getElementById(id);
+      }
+      if (!target) return;
+      target.scrollIntoView({ behavior: smooth && !reducedMotion.matches ? 'smooth' : 'auto', block: 'start' });
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
+      setActive(id);
+    }
+
+    function bind() {
+      let searchTimer = null;
+      els.search.addEventListener('input', () => {
+        if (currentRoute !== cfg.route) return;
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          state.query = els.search.value;
+          state.tokens = norm(state.query).split(/\s+/).filter(Boolean);
+          render();
+        }, 90);
+      });
+
+      cfg.filtersEl.addEventListener('click', (e) => {
+        const pill = e.target.closest('.pill');
+        if (!pill) return;
+        if (pill === cfg.undoneBtn) {
+          state.undoneOnly = !state.undoneOnly;
+          cfg.undoneBtn.setAttribute('aria-pressed', String(state.undoneOnly));
+          render();
+          return;
+        }
+        const grp = pill.closest(`.pill-group[${cfg.filterAttr}="dil"]`);
+        if (!grp) return;
+        state.dil = pill.dataset.value;
+        grp.querySelectorAll('.pill').forEach((p) => {
+          p.setAttribute('aria-pressed', String(p.dataset.value === state.dil));
+        });
+        render();
+      });
+
+      cfg.resultInfoEl.addEventListener('click', (e) => {
+        if (e.target.closest('[data-tech-reset]')) resetFilters();
+      });
+
+      cfg.chaptersEl.addEventListener('change', (e) => {
+        const chk = e.target.closest('input[data-tech-done]');
+        if (chk) toggleDone(chk.dataset.techDone, chk.checked);
+      });
+
+      cfg.chaptersEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-tech-card]');
+        if (btn) openTechModal(api, btn.dataset.techCard);
+      });
+
+      cfg.navTree.addEventListener('click', (e) => {
+        const toggle = e.target.closest('.nav-year-toggle');
+        if (toggle) {
+          const expanded = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!expanded));
+          const list = document.getElementById(toggle.getAttribute('aria-controls'));
+          if (list) list.hidden = expanded;
+          return;
+        }
+        const link = e.target.closest('.nav-link[data-tech-id]');
+        if (link) {
+          e.preventDefault();
+          if (isMobile() && window.LIT_APP) window.LIT_APP.closeMenu();
+          scrollToChapter(link.dataset.techId, true);
+        }
+      });
+    }
+
+    const api = {
+      route: cfg.route,
+      shortName: cfg.shortName,
+      searchPlaceholder: cfg.searchPlaceholder,
+      navTree: cfg.navTree,
+      chaptersEl: cfg.chaptersEl,
+      getStats,
+      updateProgress,
+      observe,
+      render,
+      scrollToChapter,
+      hasChapter: (id) => chaptersAll.some((k) => k.id === id),
+      getCard: (id) => maturitaMap.get(id),
+      getNote: (id) => notes[id] || '',
+      setNote: (id, val) => {
+        const had = Boolean(notes[id] && notes[id].trim());
+        const has = Boolean(val.trim());
+        if (has) notes[id] = val;
+        else delete notes[id];
+        storage.set(cfg.keyNotes, JSON.stringify(notes));
+        if (had !== has) render();
+        return has;
+      },
+      onActivate: () => {
+        els.search.placeholder = cfg.searchPlaceholder;
+        els.search.value = state.query;
+        updateProgress();
+        renderMathIn(cfg.chaptersEl);
+        observe();
+      }
     };
 
-    els.hubSubjects.innerHTML = `
-      <div class="hub-grid-ready">${readySubjects.map(renderCard).join('')}</div>
-      ${plannedSubjects.length ? `<div class="hub-grid-planned">${plannedSubjects.map(renderCard).join('')}</div>` : ''}
-    `;
+    prepare();
+    done = loadDone();
+    notes = loadNotes();
+    renderNav();
+    render();
+    bind();
+
+    return api;
   }
 
-  /* --- SPS: Navigace a vykreslování -------------------------------------- */
+  let spsCtrl = null;
+  let eltCtrl = null;
 
-  function renderSpsNav() {
-    if (!els.spsNavTree) return;
-    els.spsNavTree.innerHTML = SPS_DATA.map((dilObj) => {
-      const listId = `sps-nav-dil-${dilObj.dil}`;
-      const items = dilObj.kapitoly.map((kap) => {
-        const doneCls = spsDone.has(kap.id) ? ' is-done' : '';
-        return `<li data-sps-id="${esc(kap.id)}"><a href="#${esc(kap.id)}" class="nav-link${doneCls}" data-sps-id="${esc(kap.id)}">${esc(kap.nazev)}</a></li>`;
-      }).join('');
-      return `
-        <div class="nav-year" data-sps-dil="${dilObj.dil}">
-          <button type="button" class="nav-year-toggle" aria-expanded="true" aria-controls="${listId}">
-            <span>${esc(dilObj.nazev)}</span>
-            <span class="chev" aria-hidden="true">▾</span>
-          </button>
-          <ul class="nav-list" id="${listId}">${items}</ul>
-        </div>`;
-    }).join('');
-  }
+  /* --- Sdílený modál pro maturitní karty technických předmětů ------------ */
 
-  function renderSpsChapter(kap) {
-    const isDone = spsDone.has(kap.id);
-    const bodyHtml = (kap.body || []).map((b) => `
-      <div class="sps-item">
-        <div class="sps-item-title">${esc(b.nazev)}</div>
-        <p class="sps-item-desc">${esc(b.popis)}</p>
-      </div>`).join('');
-
-    const zasadyHtml = (kap.zasady && kap.zasady.length) ? `
-      <div class="sps-block">
-        <h3 class="sps-block-title">Konstrukční zásady</h3>
-        <ul class="sps-list">${kap.zasady.map((z) => `<li>${esc(z)}</li>`).join('')}</ul>
-      </div>` : '';
-
-    const prosConsHtml = ((kap.vyhody && kap.vyhody.length) || (kap.nevyhody && kap.nevyhody.length)) ? `
-      <div class="sps-proscons">
-        ${kap.vyhody && kap.vyhody.length ? `
-          <div class="sps-pc-col sps-pc-pros">
-            <h4>Výhody</h4>
-            <ul>${kap.vyhody.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>
-          </div>` : ''}
-        ${kap.nevyhody && kap.nevyhody.length ? `
-          <div class="sps-pc-col sps-pc-cons">
-            <h4>Nevýhody</h4>
-            <ul>${kap.nevyhody.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
-          </div>` : ''}
-      </div>` : '';
-
-    const formulasHtml = (kap.vzorce && kap.vzorce.length) ? `
-      <div class="sps-block">
-        <h3 class="sps-block-title">Důležité vzorce</h3>
-        <div class="sps-formulas">
-          ${kap.vzorce.map((v) => `
-            <div class="sps-formula-card">
-              <div class="sps-formula-name">${esc(v.nazev)}</div>
-              <div class="sps-formula-math" data-latex="${esc(v.latex)}">${esc(v.latex)}</div>
-              ${v.popis ? `<p class="sps-formula-desc">${esc(v.popis)}</p>` : ''}
-            </div>`).join('')}
-        </div>
-      </div>` : '';
-
-    const maturitaHtml = (kap.maturita && kap.maturita.length) ? `
-      <div class="sps-maturita-row">
-        <span class="sps-maturita-label">K ústní maturitě:</span>
-        <div class="sps-maturita-btns">
-          ${kap.maturita.map((m) => {
-            const hasNote = Boolean(spsNotes[m.id] && spsNotes[m.id].trim());
-            return `<button type="button" class="sps-maturita-btn" data-sps-card="${esc(m.id)}">
-              <span>${esc(m.nazev)}</span>
-              ${hasNote ? '<span class="note-dot" title="Obsahuje vlastní poznámku">●</span>' : ''}
-            </button>`;
-          }).join('')}
-        </div>
-      </div>` : '';
-
-    return `
-      <section class="chapter sps-chapter" id="${esc(kap.id)}">
-        <header class="chapter-head">
-          <div class="chapter-title-wrap">
-            <h2>${esc(kap.nazev)}</h2>
-            <span class="period">${esc(kap.podnazev)}</span>
-          </div>
-          <label class="done-toggle">
-            <input type="checkbox" data-sps-done="${esc(kap.id)}"${isDone ? ' checked' : ''}>
-            <span>Probráno</span>
-          </label>
-        </header>
-
-        <div class="traits sps-def">
-          <p>${esc(kap.definice)}</p>
-        </div>
-
-        <div class="sps-items">${bodyHtml}</div>
-        ${zasadyHtml}
-        ${prosConsHtml}
-        ${formulasHtml}
-        ${maturitaHtml}
-      </section>`;
-  }
-
-  function computeSpsView() {
-    return spsChaptersAll.filter((kap) => {
-      if (spsState.dil !== 'vse' && String(kap.dil) !== spsState.dil) return false;
-      if (spsState.undoneOnly && spsDone.has(kap.id)) return false;
-      if (spsState.tokens.length) {
-        return spsState.tokens.every((t) => kap._search.includes(t));
-      }
-      return true;
-    });
-  }
-
-  function renderSps() {
-    if (!els.spsChapters) return;
-    const list = computeSpsView();
-    els.spsChapters.innerHTML = list.map(renderSpsChapter).join('');
-
-    const visibleIds = new Set(list.map((k) => k.id));
-    els.spsNavTree.querySelectorAll('li[data-sps-id]').forEach((li) => {
-      li.hidden = !visibleIds.has(li.dataset.spsId);
-    });
-    els.spsNavTree.querySelectorAll('.nav-year').forEach((grp) => {
-      grp.hidden = !grp.querySelector('li[data-sps-id]:not([hidden])');
-    });
-
-    els.spsEmptyState.hidden = list.length > 0;
-
-    const filtered = spsState.dil !== 'vse' || spsState.undoneOnly || spsState.tokens.length > 0;
-    if (filtered) {
-      els.spsResultInfo.innerHTML = `<span>Zobrazeno <strong>${list.length}</strong> z ${spsChaptersAll.length} kapitol SPS.</span> <button type="button" class="link-btn" data-sps-action="reset">Zrušit filtry</button>`;
-      els.spsResultInfo.hidden = false;
-    } else {
-      els.spsResultInfo.hidden = true;
-    }
-
-    renderMathIn(els.spsChapters);
-    spsActiveId = null;
-    observeSpsChapters();
-  }
-
-  function setSpsActive(id) {
-    if (!id || id === spsActiveId) return;
-    spsActiveId = id;
-    els.spsNavTree.querySelectorAll('.nav-link').forEach((a) => {
-      const on = a.dataset.spsId === id;
-      a.classList.toggle('is-active', on);
-      if (on) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
-    });
-  }
-
-  function observeSpsChapters() {
-    if (spsObserver) spsObserver.disconnect();
-    spsIntersecting.clear();
-    if (currentRoute !== 'sps') return;
-    const sections = Array.from(els.spsChapters.querySelectorAll('.chapter'));
-    if (!sections.length || !('IntersectionObserver' in window)) return;
-    const top = els.topbar.offsetHeight + 12;
-    spsObserver = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) spsIntersecting.add(e.target.id);
-        else spsIntersecting.delete(e.target.id);
-      });
-      const first = sections.find((s) => spsIntersecting.has(s.id));
-      if (first) setSpsActive(first.id);
-    }, { rootMargin: `-${top}px 0px -60% 0px`, threshold: 0 });
-    sections.forEach((s) => spsObserver.observe(s));
-  }
-
-  function scrollToSpsChapter(id, smooth) {
-    let target = document.getElementById(id);
-    if (!target) {
-      resetSpsFilters();
-      target = document.getElementById(id);
-    }
-    if (!target) return;
-    target.scrollIntoView({ behavior: smooth && !reducedMotion.matches ? 'smooth' : 'auto', block: 'start' });
-    if (history.replaceState) history.replaceState(null, '', '#' + id);
-    setSpsActive(id);
-  }
-
-  function resetSpsFilters() {
-    spsState.dil = 'vse';
-    spsState.undoneOnly = false;
-    spsState.query = '';
-    spsState.tokens = [];
-    if (currentRoute === 'sps') els.search.value = '';
-    els.spsFilters.querySelectorAll('.pill-group[data-sps-filter="dil"] .pill').forEach((p) => {
-      p.setAttribute('aria-pressed', String(p.dataset.value === 'vse'));
-    });
-    els.spsUndoneFilter.setAttribute('aria-pressed', 'false');
-    renderSps();
-  }
-
-  /* --- Modální okno maturitní karty SPS ---------------------------------- */
-
-  function openSpsModal(cardId) {
-    const info = spsMaturitaMap.get(cardId);
+  function openTechModal(controller, cardId) {
+    const info = controller.getCard(cardId);
     if (!info) return;
-    currentSpsModalId = cardId;
+    activeModalContext = { controller, cardId };
     const { card, kap } = info;
 
     els.spsModalKicker.textContent = `${card.okruh} · ${kap.podnazev}`;
@@ -548,7 +565,7 @@
 
     renderMathIn(els.spsModalBody);
 
-    els.spsNoteInput.value = spsNotes[cardId] || '';
+    els.spsNoteInput.value = controller.getNote(cardId);
     els.spsNoteSaved.textContent = '';
 
     if (typeof els.spsModal.showModal === 'function') els.spsModal.showModal();
@@ -557,11 +574,97 @@
     els.root.classList.add('modal-open');
   }
 
-  function closeSpsModal() {
-    currentSpsModalId = null;
+  function closeTechModal() {
+    activeModalContext = null;
     if (typeof els.spsModal.close === 'function') els.spsModal.close();
     else els.spsModal.removeAttribute('open');
     els.root.classList.remove('modal-open');
+  }
+
+  /* --- Hub (Rozcestník předmětů) ----------------------------------------- */
+
+  function renderHub() {
+    if (!els.hubSubjects) return;
+    const litStats = window.LIT_APP ? window.LIT_APP.getStats() : { done: 0, total: 0, listCount: 0, listValid: false };
+    const spsStats = spsCtrl ? spsCtrl.getStats() : { done: 0, total: 0, maturitaCards: 0 };
+    const eltStats = eltCtrl ? eltCtrl.getStats() : { done: 0, total: 0, maturitaCards: 0 };
+
+    const readySubjects = SUBJECTS.filter((s) => s.stav === 'ready');
+    const plannedSubjects = SUBJECTS.filter((s) => s.stav !== 'ready');
+
+    if (els.hubSummary) {
+      els.hubSummary.textContent = `${readySubjects.length} aktivní předměty · ${plannedSubjects.length} připravujeme`;
+    }
+
+    const renderCard = (subj) => {
+      const isReady = subj.stav === 'ready';
+      let statsHtml = '';
+
+      if (subj.id === 'literatura') {
+        const pct = litStats.total ? Math.round((litStats.done / litStats.total) * 100) : 0;
+        statsHtml = `
+          <div class="hub-card-stats">
+            <div class="hub-stat-row">
+              <span>Probrané kapitoly</span>
+              <strong>${litStats.done} / ${litStats.total} (${pct} %)</strong>
+            </div>
+            <div class="hub-mini-bar"><div class="hub-mini-fill" style="width:${pct}%"></div></div>
+            <div class="hub-stat-row hub-stat-secondary">
+              <span>Maturitní seznam</span>
+              <strong class="${litStats.listValid ? 'is-ok' : ''}">${litStats.listCount} / 20 knih${litStats.listValid ? ' ✓' : ''}</strong>
+            </div>
+          </div>`;
+      } else if (subj.id === 'sps' || subj.id === 'elektrotechnika') {
+        const st = subj.id === 'sps' ? spsStats : eltStats;
+        const pct = st.total ? Math.round((st.done / st.total) * 100) : 0;
+        statsHtml = `
+          <div class="hub-card-stats">
+            <div class="hub-stat-row">
+              <span>Probrané kapitoly</span>
+              <strong>${st.done} / ${st.total} (${pct} %)</strong>
+            </div>
+            <div class="hub-mini-bar"><div class="hub-mini-fill" style="width:${pct}%"></div></div>
+            <div class="hub-stat-row hub-stat-secondary">
+              <span>Maturitní shrnutí a vzorce</span>
+              <strong>${st.maturitaCards} karet · KaTeX</strong>
+            </div>
+          </div>`;
+      }
+
+      if (isReady) {
+        return `
+          <article class="hub-card hub-card-ready" data-subject-id="${esc(subj.id)}" data-open-subject="${esc(subj.id)}" tabindex="0" role="button" aria-label="Otevřít předmět ${esc(subj.nazev)}">
+            <div class="hub-card-head">
+              <span class="hub-code">${esc(subj.zkratka)}</span>
+              <span class="hub-badge hub-badge-ready">Aktivní</span>
+            </div>
+            <h3 class="hub-card-title">${esc(subj.nazev)}</h3>
+            <p class="hub-card-sub">${esc(subj.podnazev)}</p>
+            <p class="hub-card-desc">${esc(subj.popis)}</p>
+            ${statsHtml}
+            <div class="hub-card-foot">
+              <span class="hub-source">${esc(subj.zdroj)}</span>
+              <span class="hub-cta">Otevřít →</span>
+            </div>
+          </article>`;
+      }
+
+      return `
+        <article class="hub-card hub-card-planned" data-subject-id="${esc(subj.id)}" aria-disabled="true">
+          <div class="hub-card-head">
+            <span class="hub-code">${esc(subj.zkratka)}</span>
+            <span class="hub-badge hub-badge-planned">Připravuje se</span>
+          </div>
+          <h3 class="hub-card-title">${esc(subj.nazev)}</h3>
+          <p class="hub-card-sub">${esc(subj.podnazev)}</p>
+          <p class="hub-card-desc">${esc(subj.popis)}</p>
+        </article>`;
+    };
+
+    els.hubSubjects.innerHTML = `
+      <div class="hub-grid-ready" data-count="${readySubjects.length}">${readySubjects.map(renderCard).join('')}</div>
+      ${plannedSubjects.length ? `<div class="hub-grid-planned" data-count="${plannedSubjects.length}">${plannedSubjects.map(renderCard).join('')}</div>` : ''}
+    `;
   }
 
   /* --- Zpětná vazba (Feedback) ------------------------------------------- */
@@ -583,7 +686,7 @@
       '**Popis:**',
       body || '(doplňte popis podnětu)',
       '',
-      `---`,
+      '---',
       `Odesláno z portálu SPŠ Mechatronika (${window.location.origin + window.location.pathname})`
     ].filter((l) => l !== null);
 
@@ -591,7 +694,7 @@
     const issueUrl = `https://github.com/${GH_REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(markdownBody)}`;
 
     const discordText = [
-      `**Zpětná vazba – SPŠ Mechatronika**`,
+      '**Zpětná vazba – SPŠ Mechatronika**',
       `• **Předmět:** ${subject}`,
       `• **Typ:** ${type}`,
       author ? `• **Od:** ${author}` : null,
@@ -603,8 +706,7 @@
 
   function updateFeedbackPreview() {
     if (!els.fbPreviewText) return;
-    const { discordText } = buildFeedbackPayload();
-    els.fbPreviewText.textContent = discordText;
+    els.fbPreviewText.textContent = buildFeedbackPayload().discordText;
   }
 
   async function copyText(text) {
@@ -612,7 +714,7 @@
       try {
         await navigator.clipboard.writeText(text);
         return true;
-      } catch (e) { /* fallback níže */ }
+      } catch (e) { /* fallback */ }
     }
     const ta = document.createElement('textarea');
     ta.value = text;
@@ -632,11 +734,20 @@
     home: '#domu',
     literatura: '#cestina',
     sps: '#sps',
+    elektrotechnika: '#elektrotechnika',
     feedback: '#zpetna-vazba'
   };
 
+  function syncTopbarHeight() {
+    if (!els.topbar) return;
+    requestAnimationFrame(() => {
+      const h = Math.ceil(els.topbar.getBoundingClientRect().height);
+      if (h > 0) els.root.style.setProperty('--topbar-actual-h', h + 'px');
+    });
+  }
+
   function setRoute(route, opts = {}) {
-    const valid = ['home', 'literatura', 'sps', 'feedback'];
+    const valid = ['home', 'literatura', 'sps', 'elektrotechnika', 'feedback'];
     const next = valid.includes(route) ? route : 'home';
     currentRoute = next;
     els.body.dataset.route = next;
@@ -645,7 +756,6 @@
       if (sec) sec.hidden = key !== next;
     });
 
-    // Horní navigace
     els.portalNav.querySelectorAll('[data-nav-route]').forEach((btn) => {
       const active = btn.dataset.navRoute === next;
       btn.classList.toggle('is-active', active);
@@ -653,16 +763,21 @@
       else btn.removeAttribute('aria-current');
     });
 
-    // Sidebar + search + progress podle aktivní sekce
-    const hasSidebar = next === 'literatura' || next === 'sps';
+    const hasSidebar = next === 'literatura' || next === 'sps' || next === 'elektrotechnika';
     els.searchWrap.hidden = !hasSidebar;
     els.progressWrap.hidden = !hasSidebar;
     els.menuToggle.hidden = !hasSidebar;
     els.litNavTree.hidden = next !== 'literatura';
     els.spsNavTree.hidden = next !== 'sps';
+    els.eltNavTree.hidden = next !== 'elektrotechnika';
 
     if (els.sidebarTitle) {
-      els.sidebarTitle.textContent = next === 'sps' ? 'Obsah · SPS' : 'Obsah · Čeština';
+      const titles = {
+        literatura: 'Obsah · Čeština',
+        sps: 'Obsah · SPS',
+        elektrotechnika: 'Obsah · Elektrotechnika'
+      };
+      els.sidebarTitle.textContent = titles[next] || 'Obsah';
     }
 
     if (window.LIT_APP && typeof window.LIT_APP.closeMenu === 'function') {
@@ -672,12 +787,10 @@
     if (next === 'literatura') {
       els.search.placeholder = 'Hledat autora, dílo, směr…';
       if (window.LIT_APP) window.LIT_APP.onActivate();
-    } else if (next === 'sps') {
-      els.search.placeholder = 'Hledat v SPS (spoje, ložiska, vzorce…)';
-      els.search.value = spsState.query;
-      updateSpsProgress();
-      renderMathIn(els.spsChapters);
-      observeSpsChapters();
+    } else if (next === 'sps' && spsCtrl) {
+      spsCtrl.onActivate();
+    } else if (next === 'elektrotechnika' && eltCtrl) {
+      eltCtrl.onActivate();
     } else if (next === 'home') {
       renderHub();
     } else if (next === 'feedback') {
@@ -691,14 +804,6 @@
     if (!opts.keepScroll) {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
-  }
-
-  function syncTopbarHeight() {
-    if (!els.topbar) return;
-    requestAnimationFrame(() => {
-      const h = Math.ceil(els.topbar.getBoundingClientRect().height);
-      if (h > 0) els.root.style.setProperty('--topbar-actual-h', h + 'px');
-    });
   }
 
   function resolveInitialRoute() {
@@ -721,13 +826,22 @@
       setRoute('sps', { keepHash: true });
       return;
     }
+    if (rawHash === 'elektrotechnika' || rawHash === 'elt') {
+      setRoute('elektrotechnika', { keepHash: true });
+      return;
+    }
     if (rawHash === 'zpetna-vazba' || rawHash === 'feedback') {
       setRoute('feedback', { keepHash: true });
       return;
     }
-    if (spsChaptersAll.some((k) => k.id === rawHash)) {
+    if (spsCtrl && spsCtrl.hasChapter(rawHash)) {
       setRoute('sps', { keepHash: true, keepScroll: true });
-      requestAnimationFrame(() => scrollToSpsChapter(rawHash, false));
+      requestAnimationFrame(() => spsCtrl.scrollToChapter(rawHash, false));
+      return;
+    }
+    if (eltCtrl && eltCtrl.hasChapter(rawHash)) {
+      setRoute('elektrotechnika', { keepHash: true, keepScroll: true });
+      requestAnimationFrame(() => eltCtrl.scrollToChapter(rawHash, false));
       return;
     }
     if (window.LIT_APP && window.LIT_APP.hasChapter(rawHash)) {
@@ -738,10 +852,9 @@
     setRoute('home', { keepHash: true });
   }
 
-  /* --- Události ---------------------------------------------------------- */
+  /* --- Globální události ------------------------------------------------- */
 
-  function bindEvents() {
-    // Přepínání sekcí (topbar + tlačítka s data-nav-route)
+  function bindGlobalEvents() {
     document.addEventListener('click', (e) => {
       const navTrigger = e.target.closest('[data-nav-route]');
       if (navTrigger) {
@@ -755,7 +868,6 @@
       }
     });
 
-    // Klávesnice pro karty v Hubu
     els.hubSubjects.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         const card = e.target.closest('[data-open-subject]');
@@ -766,102 +878,30 @@
       }
     });
 
-    // Hashchange (zpět/vpřed v prohlížeči)
     window.addEventListener('hashchange', resolveInitialRoute);
-
-    // Živá aktualizace statistik Hubu z Češtiny
     window.addEventListener('portal:stats-changed', () => {
       if (currentRoute === 'home') renderHub();
     });
 
-    // Vyhledávání v SPS
-    let spsSearchTimer = null;
-    els.search.addEventListener('input', () => {
-      if (currentRoute !== 'sps') return;
-      clearTimeout(spsSearchTimer);
-      spsSearchTimer = setTimeout(() => {
-        spsState.query = els.search.value;
-        spsState.tokens = norm(spsState.query).split(/\s+/).filter(Boolean);
-        renderSps();
-      }, 90);
-    });
-
-    // Filtry SPS
-    els.spsFilters.addEventListener('click', (e) => {
-      const pill = e.target.closest('.pill');
-      if (!pill) return;
-      if (pill === els.spsUndoneFilter) {
-        spsState.undoneOnly = !spsState.undoneOnly;
-        els.spsUndoneFilter.setAttribute('aria-pressed', String(spsState.undoneOnly));
-        renderSps();
-        return;
-      }
-      const grp = pill.closest('.pill-group[data-sps-filter="dil"]');
-      if (!grp) return;
-      spsState.dil = pill.dataset.value;
-      grp.querySelectorAll('.pill').forEach((p) => {
-        p.setAttribute('aria-pressed', String(p.dataset.value === spsState.dil));
-      });
-      renderSps();
-    });
-
-    els.spsResultInfo.addEventListener('click', (e) => {
-      if (e.target.closest('[data-sps-action="reset"]')) resetSpsFilters();
-    });
-
-    // SPS kapitoly: checkbox probráno + maturitní karty
-    els.spsChapters.addEventListener('change', (e) => {
-      const chk = e.target.closest('input[data-sps-done]');
-      if (chk) toggleSpsDone(chk.dataset.spsDone, chk.checked);
-    });
-
-    els.spsChapters.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-sps-card]');
-      if (btn) openSpsModal(btn.dataset.spsCard);
-    });
-
-    // SPS sidebar
-    els.spsNavTree.addEventListener('click', (e) => {
-      const toggle = e.target.closest('.nav-year-toggle');
-      if (toggle) {
-        const expanded = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', String(!expanded));
-        const list = document.getElementById(toggle.getAttribute('aria-controls'));
-        if (list) list.hidden = expanded;
-        return;
-      }
-      const link = e.target.closest('.nav-link[data-sps-id]');
-      if (link) {
-        e.preventDefault();
-        if (isMobile() && window.LIT_APP) window.LIT_APP.closeMenu();
-        scrollToSpsChapter(link.dataset.spsId, true);
-      }
-    });
-
-    // SPS modál
-    els.spsModalClose.addEventListener('click', closeSpsModal);
+    // Sdílený modál maturitních karet
+    els.spsModalClose.addEventListener('click', closeTechModal);
     els.spsModal.addEventListener('click', (e) => {
-      if (e.target === els.spsModal) closeSpsModal();
+      if (e.target === els.spsModal) closeTechModal();
     });
     els.spsModal.addEventListener('close', () => {
-      currentSpsModalId = null;
+      activeModalContext = null;
       els.root.classList.remove('modal-open');
     });
 
-    let spsNoteTimer = null;
+    let noteTimer = null;
     els.spsNoteInput.addEventListener('input', () => {
-      if (!currentSpsModalId) return;
-      const id = currentSpsModalId;
+      if (!activeModalContext) return;
+      const { controller, cardId } = activeModalContext;
       const val = els.spsNoteInput.value;
-      clearTimeout(spsNoteTimer);
-      spsNoteTimer = setTimeout(() => {
-        const had = Boolean(spsNotes[id] && spsNotes[id].trim());
-        const has = Boolean(val.trim());
-        if (has) spsNotes[id] = val;
-        else delete spsNotes[id];
-        storage.set(KEY_SPS_NOTES, JSON.stringify(spsNotes));
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => {
+        const has = controller.setNote(cardId, val);
         els.spsNoteSaved.textContent = has ? 'Uloženo' : 'Poznámka smazána';
-        if (had !== has) renderSps();
       }, 220);
     });
 
@@ -893,8 +933,7 @@
         els.fbBody.focus();
         return;
       }
-      const { discordText } = buildFeedbackPayload();
-      const ok = await copyText(discordText);
+      const ok = await copyText(buildFeedbackPayload().discordText);
       els.fbCopyStatus.textContent = ok
         ? '✓ Zpráva zkopírována do schránky!'
         : 'Nepodařilo se zkopírovat automaticky – použijte náhled níže.';
@@ -902,10 +941,10 @@
       setTimeout(() => { els.fbCopyStatus.textContent = ''; }, 3500);
     });
 
-    // Jakmile se dočte deferred KaTeX, přerenderujeme vzorce
     window.addEventListener('load', () => {
       syncTopbarHeight();
-      renderMathIn(els.spsChapters);
+      if (spsCtrl) renderMathIn(spsCtrl.chaptersEl);
+      if (eltCtrl) renderMathIn(eltCtrl.chaptersEl);
       if (els.spsModal.open) renderMathIn(els.spsModalBody);
     });
 
@@ -918,14 +957,41 @@
   /* --- Start ------------------------------------------------------------- */
 
   function init() {
-    prepareSpsData();
-    spsDone = loadSpsDone();
-    spsNotes = loadSpsNotes();
-    renderSpsNav();
-    renderSps();
+    spsCtrl = createTechSubject({
+      route: 'sps',
+      shortName: 'SPS',
+      data: window.SPS_DATA,
+      keyDone: 'sps-mechatronika:sps-probrano',
+      keyNotes: 'sps-mechatronika:sps-poznamky',
+      navTree: els.spsNavTree,
+      filtersEl: $('sps-filters'),
+      filterAttr: 'data-sps-filter',
+      undoneBtn: $('sps-undone-filter'),
+      resultInfoEl: $('sps-result-info'),
+      chaptersEl: $('sps-chapters'),
+      emptyEl: $('sps-empty-state'),
+      searchPlaceholder: 'Hledat v SPS (spoje, ložiska, vzorce…)'
+    });
+
+    eltCtrl = createTechSubject({
+      route: 'elektrotechnika',
+      shortName: 'ELT',
+      data: window.ELEKTROTECHNIKA_DATA,
+      keyDone: 'sps-mechatronika:elt-probrano',
+      keyNotes: 'sps-mechatronika:elt-poznamky',
+      navTree: els.eltNavTree,
+      filtersEl: $('elt-filters'),
+      filterAttr: 'data-elt-filter',
+      undoneBtn: $('elt-undone-filter'),
+      resultInfoEl: $('elt-result-info'),
+      chaptersEl: $('elt-chapters'),
+      emptyEl: $('elt-empty-state'),
+      searchPlaceholder: 'Hledat v ELT (Ohm, RLC, transformátor…)'
+    });
+
     renderHub();
     updateFeedbackPreview();
-    bindEvents();
+    bindGlobalEvents();
     resolveInitialRoute();
   }
 

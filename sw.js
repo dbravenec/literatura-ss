@@ -5,7 +5,7 @@
    ========================================================================== */
 'use strict';
 
-const CACHE = 'sps-mechatronika-v4';
+const CACHE = 'sps-mechatronika-v5';
 const PRECACHE = [
   './',
   './index.html',
@@ -15,6 +15,7 @@ const PRECACHE = [
   './data/index.js',
   './data/literatura.js',
   './data/sps.js',
+  './data/elektrotechnika.js',
   './manifest.json',
   './icons/icon.svg',
   './icons/icon-192.png',

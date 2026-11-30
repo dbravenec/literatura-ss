@@ -28,7 +28,7 @@
     })();
   </script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="./style.css?v=20261130-2">
+  <link rel="stylesheet" href="./style.css?v=20261130-3">
 </head>
 <body data-route="home">
   <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
@@ -41,6 +41,7 @@
       <button type="button" class="portal-nav-btn is-active" data-nav-route="home" aria-current="page">Domů</button>
       <button type="button" class="portal-nav-btn" data-nav-route="literatura">Čeština</button>
       <button type="button" class="portal-nav-btn" data-nav-route="sps">SPS</button>
+      <button type="button" class="portal-nav-btn" data-nav-route="elektrotechnika">Elektrotechnika</button>
       <button type="button" class="portal-nav-btn" data-nav-route="feedback">Zpětná vazba</button>
     </nav>
 
@@ -84,6 +85,7 @@
       </div>
       <div id="nav-tree" class="nav-tree"></div>
       <div id="sps-nav-tree" class="nav-tree" hidden></div>
+      <div id="elt-nav-tree" class="nav-tree" hidden></div>
     </nav>
     <div class="backdrop" id="backdrop" hidden></div>
 
@@ -212,7 +214,39 @@
         </section>
 
         <!-- ===============================================================
-             POHLED 4: ZPĚTNÁ VAZBA (FEEDBACK)
+             POHLED 4: ELEKTROTECHNIKA A ELEKTRONIKA
+             =============================================================== -->
+        <section class="portal-view" id="view-elektrotechnika" aria-labelledby="elt-intro-title" hidden>
+          <section class="intro" aria-labelledby="elt-intro-title">
+            <h1 id="elt-intro-title">Elektrotechnika a elektronika (ELT)</h1>
+            <p>Přehled učiva rozdělený do 5 okruhů podle školních podkladů: <em>stejnosměrné obvody, elektrostatika a kondenzátory, magnetismus a cívky, střídavé obvody RLC, výkon, třífázová soustava, transformátor a elektrické stroje</em>. Vzorce jsou sázeny přes KaTeX.</p>
+            <p class="legend">Kliknutím na kartu <span class="sps-chip-inline">Maturitní shrnutí</span> u každé kapitoly otevřete osnovu k ústní zkoušce, tip ke zkoušce, vzorce i vlastní poznámky. Hledání: <kbd>/</kbd> nebo <kbd>Ctrl</kbd>+<kbd>K</kbd>.</p>
+          </section>
+
+          <div class="filters" id="elt-filters">
+            <div class="pill-group" role="group" aria-label="Filtr podle okruhu Elektrotechniky" data-elt-filter="dil">
+              <button type="button" class="pill" data-value="vse" aria-pressed="true">Všechny okruhy</button>
+              <button type="button" class="pill" data-value="1" aria-pressed="false">1 · DC obvody</button>
+              <button type="button" class="pill" data-value="2" aria-pressed="false">2 · Elektrostatika</button>
+              <button type="button" class="pill" data-value="3" aria-pressed="false">3 · Magnetismus</button>
+              <button type="button" class="pill" data-value="4" aria-pressed="false">4 · AC obvody</button>
+              <button type="button" class="pill" data-value="5" aria-pressed="false">5 · Stroje a 3f</button>
+            </div>
+
+            <div class="filter-actions">
+              <button type="button" class="pill" id="elt-undone-filter" aria-pressed="false">Jen neprobrané</button>
+            </div>
+          </div>
+
+          <div class="result-info" id="elt-result-info" aria-live="polite" hidden></div>
+
+          <div id="elt-chapters" class="chapters"></div>
+
+          <p class="empty-state" id="elt-empty-state" hidden>Hledání ani filtrům neodpovídá žádná kapitola Elektrotechniky. Zkuste jiný výraz nebo filtry zrušte.</p>
+        </section>
+
+        <!-- ===============================================================
+             POHLED 5: ZPĚTNÁ VAZBA (FEEDBACK)
              =============================================================== -->
         <section class="portal-view" id="view-feedback" aria-labelledby="feedback-title" hidden>
           <section class="intro" aria-labelledby="feedback-title">
@@ -227,6 +261,7 @@
                 <select id="fb-subject">
                   <option value="Čeština">Čeština (Literatura)</option>
                   <option value="SPS">SPS (Stavba a provoz strojů)</option>
+                  <option value="Elektrotechnika">Elektrotechnika a elektronika</option>
                   <option value="Obecné / Web">Obecné / Web</option>
                 </select>
               </label>
@@ -267,7 +302,7 @@
         </section>
 
         <footer class="site-footer">
-          <p><strong>SPŠ Mechatronika – Studijní portál</strong> (SPŠ a VOŠ Brno, Sokolská, p. o.). Čeština: Didaktis 1.–4. roč. + Školní seznam 2026/2027. SPS: skripta SPS I–III (Ing. L. Roháček).</p>
+          <p><strong>SPŠ Mechatronika – Studijní portál</strong> (SPŠ a VOŠ Brno, Sokolská, p. o.). Čeština: Didaktis 1.–4. roč. + Školní seznam 2026/2027. SPS: skripta SPS I–III (Ing. L. Roháček). Elektrotechnika: školní podklady ELT (5 okruhů).</p>
         </footer>
       </div>
     </main>
@@ -427,10 +462,11 @@
 
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-  <script src="./data/index.js?v=20261130-2"></script>
-  <script src="./data/literatura.js?v=20261130-2"></script>
-  <script src="./data/sps.js?v=20261130-2"></script>
-  <script src="./app.js?v=20261130-2"></script>
-  <script src="./portal.js?v=20261130-2"></script>
+  <script src="./data/index.js?v=20261130-3"></script>
+  <script src="./data/literatura.js?v=20261130-3"></script>
+  <script src="./data/sps.js?v=20261130-3"></script>
+  <script src="./data/elektrotechnika.js?v=20261130-3"></script>
+  <script src="./app.js?v=20261130-3"></script>
+  <script src="./portal.js?v=20261130-3"></script>
 </body>
 </html>

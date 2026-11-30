@@ -14,8 +14,11 @@ Víceoborový studijní a maturitní portál pro studenty oboru **Mechatronika**
   - Kompletní zpracování skript **SPS I (Součásti)**, **SPS II (Převody a mechanismy)** a **SPS III (Strojní zařízení)** (Ing. Ladislav Roháček)
   - Klíčové definice, rozdělení, konstrukční zásady, výhody/nevýhody a vzorce vykreslené pomocí **KaTeX**
   - Rozklikávací maturitní karty s osnovou k ústní zkoušce a vlastními poznámkami
+- **Elektrotechnika a elektronika** (`data/elektrotechnika.js`)
+  - 5 ucelených okruhů (38 prezentací): stejnosměrné obvody, elektrostatika a kondenzátory, magnetismus a cívky, střídavé obvody RLC, výkon, třífázová soustava, transformátor a elektrické stroje
+  - Vzorce sázené přes **KaTeX** a maturitní karty s vlastními poznámkami
 - **Připravované předměty** (`data/index.js`)
-  - Mechanika, Elektrotechnika a elektronika, Automatizace
+  - Mechanika, Automatizace
 
 ## Zpětná vazba
 

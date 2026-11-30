@@ -43,10 +43,10 @@ window.PORTAL_SUBJECTS = [
     zkratka: 'ELT',
     navLabel: 'Elektrotechnika',
     nazev: 'Elektrotechnika a elektronika',
-    podnazev: 'Obvody · Elektrické stroje · Polovodiče · Měření',
-    popis: 'Stejnosměrné a střídavé obvody, třífázové soustavy, transformátory, asynchronní a synchronní motory, výkonová elektronika.',
-    zdroj: 'Připravuje se',
-    stav: 'planned'
+    podnazev: 'DC/AC obvody · Pole · 3f soustava · Elektrické stroje',
+    popis: 'Kompletní zpracování 5 okruhů: stejnosměrné obvody, elektrostatika a kondenzátory, magnetismus a cívky, střídavé obvody RLC, výkon, 3f soustava, transformátor a elektrické stroje v KaTeX.',
+    zdroj: 'Školní podklady ELT (5 okruhů, 38 prezentací)',
+    stav: 'ready'
   },
   {
     id: 'automatizace',

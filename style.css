@@ -2129,7 +2129,8 @@ mark {
 }
 
 body[data-route="literatura"] #appearance-dropdown,
-body[data-route="sps"] #appearance-dropdown {
+body[data-route="sps"] #appearance-dropdown,
+body[data-route="elektrotechnika"] #appearance-dropdown {
   margin-left: 0;
 }
 
@@ -2223,13 +2224,13 @@ body[data-route="feedback"] .content-inner {
 
 .hub-grid-ready {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 
 .hub-grid-planned {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -2751,12 +2752,15 @@ body[data-route="feedback"] .content-inner {
   .portal-nav {
     order: 3;
     width: 100%;
-    justify-content: space-between;
-    overflow-x: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
   }
 
   .portal-nav-btn {
     flex: 1 1 auto;
+    padding: 0 8px;
+    font-size: 0.8rem;
     text-align: center;
   }
 
@@ -2776,7 +2780,8 @@ body[data-route="feedback"] .content-inner {
 
   .content,
   body[data-route="literatura"] .content,
-  body[data-route="sps"] .content {
+  body[data-route="sps"] .content,
+  body[data-route="elektrotechnika"] .content {
     padding-top: calc(var(--topbar-actual-h, 136px) + 18px);
   }
 
@@ -2795,6 +2800,286 @@ body[data-route="feedback"] .content-inner {
   }
 
   .hub-grid-ready,
+  .hub-grid-planned {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   Barevná identita předmětů a vizuální oživení stránek (Tmavý / Světlý / Sépie)
+   ========================================================================== */
+
+/* --- Akcenty stránek podle aktivního předmětu (tmavý výchozí) ----------- */
+body[data-route="literatura"] {
+  --accent: #d98a4a;
+  --accent-text: #f0ab70;
+  --accent-bg: #2b2017;
+}
+
+body[data-route="sps"] {
+  --accent: #4f9d8a;
+  --accent-text: #72c4b0;
+  --accent-bg: #182b27;
+}
+
+body[data-route="elektrotechnika"] {
+  --accent: #4d94e6;
+  --accent-text: #7db8fa;
+  --accent-bg: #172536;
+}
+
+body[data-route="feedback"] {
+  --accent: #8c7ae6;
+  --accent-text: #aea0f5;
+  --accent-bg: #221f33;
+}
+
+/* --- Světlý motiv: čitelné kontrastní akcenty --------------------------- */
+[data-theme="light"] body[data-route="literatura"] {
+  --accent: #c46a22;
+  --accent-text: #9e5013;
+  --accent-bg: #fdf1e6;
+}
+
+[data-theme="light"] body[data-route="sps"] {
+  --accent: #277a67;
+  --accent-text: #1c6151;
+  --accent-bg: #e5f3ef;
+}
+
+[data-theme="light"] body[data-route="elektrotechnika"] {
+  --accent: #2563c2;
+  --accent-text: #1b4d9c;
+  --accent-bg: #e7f0fc;
+}
+
+[data-theme="light"] body[data-route="feedback"] {
+  --accent: #634cc7;
+  --accent-text: #4c37a8;
+  --accent-bg: #efecfc;
+}
+
+/* --- Sépiový motiv ------------------------------------------------------ */
+[data-theme="sepia"] body[data-route="literatura"] {
+  --accent: #b35e1e;
+  --accent-text: #8c4612;
+  --accent-bg: #f5e6d7;
+}
+
+[data-theme="sepia"] body[data-route="sps"] {
+  --accent: #367361;
+  --accent-text: #27594a;
+  --accent-bg: #e2ede8;
+}
+
+[data-theme="sepia"] body[data-route="elektrotechnika"] {
+  --accent: #2f62ad;
+  --accent-text: #224b8a;
+  --accent-bg: #e2eaf5;
+}
+
+[data-theme="sepia"] body[data-route="feedback"] {
+  --accent: #6650b8;
+  --accent-text: #4e3b96;
+  --accent-bg: #ebe6f7;
+}
+
+/* --- Jemný barevný proužek v topbaru podle předmětu --------------------- */
+.topbar {
+  border-bottom: 2px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.portal-nav-btn[data-nav-route="literatura"]:hover { color: #f0ab70; }
+.portal-nav-btn[data-nav-route="sps"]:hover { color: #72c4b0; }
+.portal-nav-btn[data-nav-route="elektrotechnika"]:hover { color: #7db8fa; }
+.portal-nav-btn[data-nav-route="feedback"]:hover { color: #aea0f5; }
+
+[data-theme="light"] .portal-nav-btn[data-nav-route="literatura"]:hover,
+[data-theme="sepia"] .portal-nav-btn[data-nav-route="literatura"]:hover { color: #9e5013; }
+[data-theme="light"] .portal-nav-btn[data-nav-route="sps"]:hover,
+[data-theme="sepia"] .portal-nav-btn[data-nav-route="sps"]:hover { color: #1c6151; }
+[data-theme="light"] .portal-nav-btn[data-nav-route="elektrotechnika"]:hover,
+[data-theme="sepia"] .portal-nav-btn[data-nav-route="elektrotechnika"]:hover { color: #1b4d9c; }
+[data-theme="light"] .portal-nav-btn[data-nav-route="feedback"]:hover,
+[data-theme="sepia"] .portal-nav-btn[data-nav-route="feedback"]:hover { color: #4c37a8; }
+
+/* --- Barevné karty předmětů na úvodním rozcestníku (Hub) ---------------- */
+.hub-hero {
+  padding: 24px 24px 26px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(ellipse 70% 110% at 15% 0%, color-mix(in srgb, #d98a4a 11%, transparent), transparent 65%),
+    radial-gradient(ellipse 70% 110% at 50% 0%, color-mix(in srgb, #4f9d8a 12%, transparent), transparent 65%),
+    radial-gradient(ellipse 70% 110% at 85% 0%, color-mix(in srgb, #4d94e6 12%, transparent), transparent 65%),
+    var(--surface);
+  margin-bottom: 26px;
+}
+
+.hub-card {
+  --card-accent: var(--accent);
+  --card-accent-text: var(--accent-text);
+  --card-accent-bg: var(--accent-bg);
+  border-top: 3px solid var(--card-accent);
+}
+
+.hub-card[data-subject-id="literatura"] {
+  --card-accent: #d98a4a;
+  --card-accent-text: #f0ab70;
+  --card-accent-bg: #2b2017;
+}
+
+.hub-card[data-subject-id="sps"] {
+  --card-accent: #4f9d8a;
+  --card-accent-text: #72c4b0;
+  --card-accent-bg: #182b27;
+}
+
+.hub-card[data-subject-id="elektrotechnika"] {
+  --card-accent: #4d94e6;
+  --card-accent-text: #7db8fa;
+  --card-accent-bg: #172536;
+}
+
+.hub-card[data-subject-id="mechanika"] {
+  --card-accent: #8c7ae6;
+  --card-accent-text: #aea0f5;
+  --card-accent-bg: #221f33;
+}
+
+.hub-card[data-subject-id="automatizace"] {
+  --card-accent: #55b06a;
+  --card-accent-text: #7bd18f;
+  --card-accent-bg: #182b1e;
+}
+
+[data-theme="light"] .hub-card[data-subject-id="literatura"],
+[data-theme="sepia"] .hub-card[data-subject-id="literatura"] {
+  --card-accent: #c46a22;
+  --card-accent-text: #9e5013;
+  --card-accent-bg: #fdf1e6;
+}
+
+[data-theme="light"] .hub-card[data-subject-id="sps"],
+[data-theme="sepia"] .hub-card[data-subject-id="sps"] {
+  --card-accent: #277a67;
+  --card-accent-text: #1c6151;
+  --card-accent-bg: #e5f3ef;
+}
+
+[data-theme="light"] .hub-card[data-subject-id="elektrotechnika"],
+[data-theme="sepia"] .hub-card[data-subject-id="elektrotechnika"] {
+  --card-accent: #2563c2;
+  --card-accent-text: #1b4d9c;
+  --card-accent-bg: #e7f0fc;
+}
+
+[data-theme="light"] .hub-card[data-subject-id="mechanika"],
+[data-theme="sepia"] .hub-card[data-subject-id="mechanika"] {
+  --card-accent: #634cc7;
+  --card-accent-text: #4c37a8;
+  --card-accent-bg: #efecfc;
+}
+
+[data-theme="light"] .hub-card[data-subject-id="automatizace"],
+[data-theme="sepia"] .hub-card[data-subject-id="automatizace"] {
+  --card-accent: #2f8545;
+  --card-accent-text: #226633;
+  --card-accent-bg: #e6f5ea;
+}
+
+.hub-card-ready:hover,
+.hub-card-ready:focus-visible {
+  border-color: var(--card-accent);
+  box-shadow: 0 6px 20px -10px color-mix(in srgb, var(--card-accent) 45%, transparent);
+}
+
+.hub-card .hub-code {
+  border-color: color-mix(in srgb, var(--card-accent) 55%, var(--border));
+  background: var(--card-accent-bg);
+  color: var(--card-accent-text);
+}
+
+.hub-card .hub-badge-ready {
+  background: var(--card-accent-bg);
+  color: var(--card-accent-text);
+  border-color: color-mix(in srgb, var(--card-accent) 65%, transparent);
+}
+
+.hub-card .hub-card-sub {
+  color: var(--card-accent-text);
+}
+
+.hub-card .hub-mini-fill {
+  background: var(--card-accent);
+}
+
+.hub-card .hub-cta {
+  color: var(--card-accent-text);
+}
+
+.hub-feedback-banner {
+  border-left-color: #8c7ae6;
+  background: linear-gradient(90deg, color-mix(in srgb, #8c7ae6 9%, var(--surface)), var(--surface) 55%);
+}
+
+/* --- Barevné oživení sekcí a kapitol uvnitř předmětů -------------------- */
+.intro {
+  max-width: none;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: linear-gradient(95deg, color-mix(in srgb, var(--accent) 10%, var(--surface)), var(--surface) 58%);
+  margin-bottom: 20px;
+}
+
+.chapter {
+  border-top: 2px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+
+.sps-def {
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface-2));
+}
+
+.sps-formula-card {
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 4%, var(--bg));
+}
+
+.sps-formula-name {
+  color: var(--accent-text);
+}
+
+.sps-pc-pros {
+  border-left: 3px solid #4ba367;
+  background: color-mix(in srgb, #4ba367 7%, var(--surface-2));
+}
+
+.sps-pc-pros h4 {
+  color: #6bc788;
+}
+
+[data-theme="light"] .sps-pc-pros h4,
+[data-theme="sepia"] .sps-pc-pros h4 {
+  color: #226b39;
+}
+
+.sps-pc-cons {
+  border-left: 3px solid var(--err);
+  background: color-mix(in srgb, var(--err) 7%, var(--surface-2));
+}
+
+.sps-pc-cons h4 {
+  color: var(--err);
+}
+
+@media (max-width: 899px) {
+  .hub-grid-ready {
+    grid-template-columns: 1fr;
+  }
   .hub-grid-planned {
     grid-template-columns: 1fr;
   }
