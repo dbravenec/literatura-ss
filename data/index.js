@@ -53,9 +53,9 @@ window.PORTAL_SUBJECTS = [
     zkratka: 'AUT',
     navLabel: 'Automatizace',
     nazev: 'Automatizace',
-    podnazev: 'PLC · Senzory · Pneumatika · Regulace',
-    popis: 'Logické řízení, programování PLC, snímače a akční členy, pneumatické a elektropneumatické obvody, zpětnovazební regulace PID.',
-    zdroj: 'Připravuje se',
-    stav: 'planned'
+    podnazev: 'Soustavy · Booleova algebra · K-mapy · PLC SIMATIC S7-1200',
+    popis: 'Kompletní zpracování 3 okruhů: číselné soustavy a datové typy, Booleova algebra, Karnaughovy mapy, sekvenční obvody, pracovní cyklus PLC, SIMATIC S7-1200, TIA Portal, časovače, čítače, PROFINET a HMI.',
+    zdroj: 'Školní podklady AUT + SIMATIC S7-1200 (3 okruhy)',
+    stav: 'ready'
   }
 ];

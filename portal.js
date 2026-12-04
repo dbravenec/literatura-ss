@@ -23,6 +23,7 @@
     litNavTree: $('nav-tree'),
     spsNavTree: $('sps-nav-tree'),
     eltNavTree: $('elt-nav-tree'),
+    autNavTree: $('aut-nav-tree'),
     search: $('search'),
     searchWrap: $('search-wrap'),
     progressWrap: $('progress-wrap'),
@@ -34,6 +35,7 @@
       literatura: $('view-literatura'),
       sps: $('view-sps'),
       elektrotechnika: $('view-elektrotechnika'),
+      automatizace: $('view-automatizace'),
       feedback: $('view-feedback')
     },
     hubSubjects: $('hub-subjects'),
@@ -84,6 +86,10 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function fmt(str) {
+    return esc(str).replace(/`([^`]+)`/g, '<code>$1</code>');
   }
 
   function isMobile() {
@@ -244,14 +250,14 @@
       const isDone = done.has(kap.id);
       const bodyHtml = (kap.body || []).map((b) => `
         <div class="sps-item">
-          <div class="sps-item-title">${esc(b.nazev)}</div>
-          <p class="sps-item-desc">${esc(b.popis)}</p>
+          <div class="sps-item-title">${fmt(b.nazev)}</div>
+          <p class="sps-item-desc">${fmt(b.popis)}</p>
         </div>`).join('');
 
       const zasadyHtml = (kap.zasady && kap.zasady.length) ? `
         <div class="sps-block">
           <h3 class="sps-block-title">Klíčové zásady a principy</h3>
-          <ul class="sps-list">${kap.zasady.map((z) => `<li>${esc(z)}</li>`).join('')}</ul>
+          <ul class="sps-list">${kap.zasady.map((z) => `<li>${fmt(z)}</li>`).join('')}</ul>
         </div>` : '';
 
       const prosConsHtml = ((kap.vyhody && kap.vyhody.length) || (kap.nevyhody && kap.nevyhody.length)) ? `
@@ -295,6 +301,16 @@
           </div>
         </div>` : '';
 
+      const visualObj = window.PORTAL_VISUALS && window.PORTAL_VISUALS[kap.id];
+      const visualHtml = visualObj ? `
+        <div class="sps-block visual-block">
+          <h3 class="sps-block-title">Vizualizace · ${esc(visualObj.title)}</h3>
+          <figure class="tech-visual">
+            <div class="tech-visual-svg">${visualObj.svg}</div>
+            ${visualObj.caption ? `<figcaption class="tech-visual-caption">${esc(visualObj.caption)}</figcaption>` : ''}
+          </figure>
+        </div>` : '';
+
       return `
         <section class="chapter sps-chapter" id="${esc(kap.id)}">
           <header class="chapter-head">
@@ -312,6 +328,7 @@
             <p>${esc(kap.definice)}</p>
           </div>
 
+          ${visualHtml}
           <div class="sps-items">${bodyHtml}</div>
           ${zasadyHtml}
           ${prosConsHtml}
@@ -519,6 +536,7 @@
 
   let spsCtrl = null;
   let eltCtrl = null;
+  let autCtrl = null;
 
   /* --- Sdílený modál pro maturitní karty technických předmětů ------------ */
 
@@ -553,12 +571,12 @@
         </div>
         <div class="rozbor-row">
           <dt>Osnova k ústní maturitě</dt>
-          <dd><ol class="sps-osnova">${(card.osnova || []).map((o) => `<li>${esc(o)}</li>`).join('')}</ol></dd>
+          <dd><ol class="sps-osnova">${(card.osnova || []).map((o) => `<li>${fmt(o)}</li>`).join('')}</ol></dd>
         </div>
         ${card.tip ? `
         <div class="rozbor-row">
           <dt>Tip ke zkoušce</dt>
-          <dd class="sps-tip-box">${esc(card.tip)}</dd>
+          <dd class="sps-tip-box">${fmt(card.tip)}</dd>
         </div>` : ''}
         ${formulasMini}
       </dl>`;
@@ -588,6 +606,7 @@
     const litStats = window.LIT_APP ? window.LIT_APP.getStats() : { done: 0, total: 0, listCount: 0, listValid: false };
     const spsStats = spsCtrl ? spsCtrl.getStats() : { done: 0, total: 0, maturitaCards: 0 };
     const eltStats = eltCtrl ? eltCtrl.getStats() : { done: 0, total: 0, maturitaCards: 0 };
+    const autStats = autCtrl ? autCtrl.getStats() : { done: 0, total: 0, maturitaCards: 0 };
 
     const readySubjects = SUBJECTS.filter((s) => s.stav === 'ready');
     const plannedSubjects = SUBJECTS.filter((s) => s.stav !== 'ready');
@@ -614,8 +633,8 @@
               <strong class="${litStats.listValid ? 'is-ok' : ''}">${litStats.listCount} / 20 knih${litStats.listValid ? ' ✓' : ''}</strong>
             </div>
           </div>`;
-      } else if (subj.id === 'sps' || subj.id === 'elektrotechnika') {
-        const st = subj.id === 'sps' ? spsStats : eltStats;
+      } else if (subj.id === 'sps' || subj.id === 'elektrotechnika' || subj.id === 'automatizace') {
+        const st = subj.id === 'sps' ? spsStats : (subj.id === 'elektrotechnika' ? eltStats : autStats);
         const pct = st.total ? Math.round((st.done / st.total) * 100) : 0;
         statsHtml = `
           <div class="hub-card-stats">
@@ -735,6 +754,7 @@
     literatura: '#cestina',
     sps: '#sps',
     elektrotechnika: '#elektrotechnika',
+    automatizace: '#automatizace',
     feedback: '#zpetna-vazba'
   };
 
@@ -747,7 +767,7 @@
   }
 
   function setRoute(route, opts = {}) {
-    const valid = ['home', 'literatura', 'sps', 'elektrotechnika', 'feedback'];
+    const valid = ['home', 'literatura', 'sps', 'elektrotechnika', 'automatizace', 'feedback'];
     const next = valid.includes(route) ? route : 'home';
     currentRoute = next;
     els.body.dataset.route = next;
@@ -763,19 +783,21 @@
       else btn.removeAttribute('aria-current');
     });
 
-    const hasSidebar = next === 'literatura' || next === 'sps' || next === 'elektrotechnika';
+    const hasSidebar = next === 'literatura' || next === 'sps' || next === 'elektrotechnika' || next === 'automatizace';
     els.searchWrap.hidden = !hasSidebar;
     els.progressWrap.hidden = !hasSidebar;
     els.menuToggle.hidden = !hasSidebar;
     els.litNavTree.hidden = next !== 'literatura';
     els.spsNavTree.hidden = next !== 'sps';
     els.eltNavTree.hidden = next !== 'elektrotechnika';
+    els.autNavTree.hidden = next !== 'automatizace';
 
     if (els.sidebarTitle) {
       const titles = {
         literatura: 'Obsah · Čeština',
         sps: 'Obsah · SPS',
-        elektrotechnika: 'Obsah · Elektrotechnika'
+        elektrotechnika: 'Obsah · Elektrotechnika',
+        automatizace: 'Obsah · Automatizace'
       };
       els.sidebarTitle.textContent = titles[next] || 'Obsah';
     }
@@ -791,6 +813,8 @@
       spsCtrl.onActivate();
     } else if (next === 'elektrotechnika' && eltCtrl) {
       eltCtrl.onActivate();
+    } else if (next === 'automatizace' && autCtrl) {
+      autCtrl.onActivate();
     } else if (next === 'home') {
       renderHub();
     } else if (next === 'feedback') {
@@ -830,6 +854,10 @@
       setRoute('elektrotechnika', { keepHash: true });
       return;
     }
+    if (rawHash === 'automatizace' || rawHash === 'aut') {
+      setRoute('automatizace', { keepHash: true });
+      return;
+    }
     if (rawHash === 'zpetna-vazba' || rawHash === 'feedback') {
       setRoute('feedback', { keepHash: true });
       return;
@@ -842,6 +870,11 @@
     if (eltCtrl && eltCtrl.hasChapter(rawHash)) {
       setRoute('elektrotechnika', { keepHash: true, keepScroll: true });
       requestAnimationFrame(() => eltCtrl.scrollToChapter(rawHash, false));
+      return;
+    }
+    if (autCtrl && autCtrl.hasChapter(rawHash)) {
+      setRoute('automatizace', { keepHash: true, keepScroll: true });
+      requestAnimationFrame(() => autCtrl.scrollToChapter(rawHash, false));
       return;
     }
     if (window.LIT_APP && window.LIT_APP.hasChapter(rawHash)) {
@@ -945,6 +978,7 @@
       syncTopbarHeight();
       if (spsCtrl) renderMathIn(spsCtrl.chaptersEl);
       if (eltCtrl) renderMathIn(eltCtrl.chaptersEl);
+      if (autCtrl) renderMathIn(autCtrl.chaptersEl);
       if (els.spsModal.open) renderMathIn(els.spsModalBody);
     });
 
@@ -987,6 +1021,22 @@
       chaptersEl: $('elt-chapters'),
       emptyEl: $('elt-empty-state'),
       searchPlaceholder: 'Hledat v ELT (Ohm, RLC, transformátor…)'
+    });
+
+    autCtrl = createTechSubject({
+      route: 'automatizace',
+      shortName: 'AUT',
+      data: window.AUTOMATIZACE_DATA,
+      keyDone: 'sps-mechatronika:aut-probrano',
+      keyNotes: 'sps-mechatronika:aut-poznamky',
+      navTree: els.autNavTree,
+      filtersEl: $('aut-filters'),
+      filterAttr: 'data-aut-filter',
+      undoneBtn: $('aut-undone-filter'),
+      resultInfoEl: $('aut-result-info'),
+      chaptersEl: $('aut-chapters'),
+      emptyEl: $('aut-empty-state'),
+      searchPlaceholder: 'Hledat v AUT (K-mapa, PLC, TON, S7-1200…)'
     });
 
     renderHub();

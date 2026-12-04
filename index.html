@@ -28,7 +28,7 @@
     })();
   </script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="./style.css?v=20261204-1">
+  <link rel="stylesheet" href="./style.css?v=20261204-2">
 </head>
 <body data-route="home">
   <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
@@ -42,6 +42,7 @@
       <button type="button" class="portal-nav-btn" data-nav-route="literatura">Čeština</button>
       <button type="button" class="portal-nav-btn" data-nav-route="sps">SPS</button>
       <button type="button" class="portal-nav-btn" data-nav-route="elektrotechnika">Elektrotechnika</button>
+      <button type="button" class="portal-nav-btn" data-nav-route="automatizace">Automatizace</button>
       <button type="button" class="portal-nav-btn" data-nav-route="feedback">Zpětná vazba</button>
     </nav>
 
@@ -86,6 +87,7 @@
       <div id="nav-tree" class="nav-tree"></div>
       <div id="sps-nav-tree" class="nav-tree" hidden></div>
       <div id="elt-nav-tree" class="nav-tree" hidden></div>
+      <div id="aut-nav-tree" class="nav-tree" hidden></div>
     </nav>
     <div class="backdrop" id="backdrop" hidden></div>
 
@@ -247,7 +249,37 @@
         </section>
 
         <!-- ===============================================================
-             POHLED 5: ZPĚTNÁ VAZBA (FEEDBACK)
+             POHLED 5: AUTOMATIZACE
+             =============================================================== -->
+        <section class="portal-view" id="view-automatizace" aria-labelledby="aut-intro-title" hidden>
+          <section class="intro" aria-labelledby="aut-intro-title">
+            <h1 id="aut-intro-title">Automatizace (AUT)</h1>
+            <p>Přehled učiva rozdělený do 3 okruhů podle školních podkladů: <em>číselné soustavy a datové typy, Booleova algebra, Karnaughovy mapy, sekvenční obvody, základy PLC a SIMATIC S7-1200 (TIA Portal, LAD/FBD, časovače, čítače, PROFINET, HMI)</em>.</p>
+            <p class="legend">Kliknutím na kartu <span class="sps-chip-inline">Maturitní shrnutí</span> u každé kapitoly otevřete osnovu k ústní zkoušce, tip ke zkoušce, vzorce i vlastní poznámky. Hledání: <kbd>/</kbd> nebo <kbd>Ctrl</kbd>+<kbd>K</kbd>.</p>
+          </section>
+
+          <div class="filters" id="aut-filters">
+            <div class="pill-group" role="group" aria-label="Filtr podle okruhu Automatizace" data-aut-filter="dil">
+              <button type="button" class="pill" data-value="vse" aria-pressed="true">Všechny okruhy</button>
+              <button type="button" class="pill" data-value="1" aria-pressed="false">1 · Soustavy a typy</button>
+              <button type="button" class="pill" data-value="2" aria-pressed="false">2 · Logika a K-mapy</button>
+              <button type="button" class="pill" data-value="3" aria-pressed="false">3 · PLC S7-1200</button>
+            </div>
+
+            <div class="filter-actions">
+              <button type="button" class="pill" id="aut-undone-filter" aria-pressed="false">Jen neprobrané</button>
+            </div>
+          </div>
+
+          <div class="result-info" id="aut-result-info" aria-live="polite" hidden></div>
+
+          <div id="aut-chapters" class="chapters"></div>
+
+          <p class="empty-state" id="aut-empty-state" hidden>Hledání ani filtrům neodpovídá žádná kapitola Automatizace. Zkuste jiný výraz nebo filtry zrušte.</p>
+        </section>
+
+        <!-- ===============================================================
+             POHLED 6: ZPĚTNÁ VAZBA (FEEDBACK)
              =============================================================== -->
         <section class="portal-view" id="view-feedback" aria-labelledby="feedback-title" hidden>
           <section class="intro" aria-labelledby="feedback-title">
@@ -263,6 +295,7 @@
                   <option value="Čeština">Čeština (Literatura)</option>
                   <option value="SPS">SPS (Stavba a provoz strojů)</option>
                   <option value="Elektrotechnika">Elektrotechnika</option>
+                  <option value="Automatizace">Automatizace</option>
                   <option value="Obecné / Web">Obecné / Web</option>
                 </select>
               </label>
@@ -303,7 +336,7 @@
         </section>
 
         <footer class="site-footer">
-          <p><strong>SPŠ Mechatronika – Studijní portál</strong> (SPŠ a VOŠ Brno, Sokolská, p. o.). Čeština: Didaktis 1.–4. roč. + Školní seznam 2026/2027. SPS: skripta SPS I–III (Ing. L. Roháček). Elektrotechnika: školní podklady ELT + Elektrotechnická měření (6 okruhů).</p>
+          <p><strong>SPŠ Mechatronika – Studijní portál</strong> (SPŠ a VOŠ Brno, Sokolská, p. o.). Čeština: Didaktis 1.–4. roč. + Školní seznam 2026/2027. SPS: skripta SPS I–III. Elektrotechnika: 6 okruhů (včetně měření). Automatizace: 3 okruhy (logika + SIMATIC S7-1200).</p>
         </footer>
       </div>
     </main>
@@ -350,7 +383,7 @@
       </header>
       <div class="modal-body" id="sps-modal-body"></div>
 
-      <section class="modal-notes" aria-label="Vlastní poznámky k tématu SPS">
+      <section class="modal-notes" aria-label="Vlastní poznámky k maturitnímu tématu">
         <div class="modal-notes-head">
           <label for="sps-note-input" class="box-title">Moje poznámky k tématu</label>
           <span class="note-saved" id="sps-note-saved" aria-live="polite"></span>
@@ -463,11 +496,13 @@
 
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-  <script src="./data/index.js?v=20261204-1"></script>
-  <script src="./data/literatura.js?v=20261204-1"></script>
-  <script src="./data/sps.js?v=20261204-1"></script>
-  <script src="./data/elektrotechnika.js?v=20261204-1"></script>
-  <script src="./app.js?v=20261204-1"></script>
-  <script src="./portal.js?v=20261204-1"></script>
+  <script src="./data/index.js?v=20261204-2"></script>
+  <script src="./data/literatura.js?v=20261204-2"></script>
+  <script src="./data/sps.js?v=20261204-2"></script>
+  <script src="./data/elektrotechnika.js?v=20261204-2"></script>
+  <script src="./data/automatizace.js?v=20261204-2"></script>
+  <script src="./visuals.js?v=20261204-2"></script>
+  <script src="./app.js?v=20261204-2"></script>
+  <script src="./portal.js?v=20261204-2"></script>
 </body>
 </html>

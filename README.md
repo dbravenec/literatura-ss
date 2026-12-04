@@ -17,8 +17,12 @@ Víceoborový studijní a maturitní portál pro studenty oboru **Mechatronika**
 - **Elektrotechnika** (`data/elektrotechnika.js`)
   - 6 ucelených okruhů: stejnosměrné obvody, elektrostatika a kondenzátory, magnetismus a cívky, střídavé obvody RLC, výkon, třífázová soustava, elektrické stroje a teorie elektrotechnických měření
   - Vzorce sázené přes **KaTeX** a maturitní karty s vlastními poznámkami
+- **Automatizace** (`data/automatizace.js`)
+  - 3 ucelené okruhy: číselné soustavy a datové typy, Booleova algebra, Karnaughovy mapy, sekvenční obvody, pracovní cyklus PLC, SIMATIC S7-1200, TIA Portal (LAD/FBD), časovače, čítače, PROFINET a HMI
+- **Technické SVG vizualizace** (`visuals.js`)
+  - 21 vektorových schémat, fázorových a časových diagramů pro SPS, Elektrotechniku a Automatizaci přizpůsobených tmavému, světlému i sépiovému motivu
 - **Připravované předměty** (`data/index.js`)
-  - Mechanika, Automatizace
+  - Mechanika
 
 ## Zpětná vazba
 

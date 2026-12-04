@@ -2130,7 +2130,8 @@ mark {
 
 body[data-route="literatura"] #appearance-dropdown,
 body[data-route="sps"] #appearance-dropdown,
-body[data-route="elektrotechnika"] #appearance-dropdown {
+body[data-route="elektrotechnika"] #appearance-dropdown,
+body[data-route="automatizace"] #appearance-dropdown {
   margin-left: 0;
 }
 
@@ -2781,7 +2782,8 @@ body[data-route="feedback"] .content-inner {
   .content,
   body[data-route="literatura"] .content,
   body[data-route="sps"] .content,
-  body[data-route="elektrotechnika"] .content {
+  body[data-route="elektrotechnika"] .content,
+  body[data-route="automatizace"] .content {
     padding-top: calc(var(--topbar-actual-h, 136px) + 18px);
   }
 
@@ -3081,6 +3083,87 @@ body[data-route="feedback"] {
     grid-template-columns: 1fr;
   }
   .hub-grid-planned {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* --- Automatizace: barevná identita + mřížka 4+1 + technické vizualizace -- */
+
+body[data-route="automatizace"] {
+  --accent: #55b06a;
+  --accent-text: #7bd18f;
+  --accent-bg: #182b1e;
+}
+
+[data-theme="light"] body[data-route="automatizace"] {
+  --accent: #2f8545;
+  --accent-text: #226633;
+  --accent-bg: #e6f5ea;
+}
+
+[data-theme="sepia"] body[data-route="automatizace"] {
+  --accent: #387a49;
+  --accent-text: #275c35;
+  --accent-bg: #e3efe5;
+}
+
+.portal-nav-btn[data-nav-route="automatizace"]:hover { color: #7bd18f; }
+[data-theme="light"] .portal-nav-btn[data-nav-route="automatizace"]:hover,
+[data-theme="sepia"] .portal-nav-btn[data-nav-route="automatizace"]:hover { color: #226633; }
+
+.hub-grid-ready[data-count="4"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hub-grid-planned[data-count="1"] {
+  grid-template-columns: minmax(0, 500px);
+  justify-content: center;
+}
+
+/* --- Technické SVG vizualizace v kapitolách ----------------------------- */
+
+.visual-block {
+  margin-bottom: 16px;
+}
+
+.tech-visual {
+  margin: 0;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--accent) 4%, var(--bg));
+}
+
+.tech-visual-svg {
+  width: 100%;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.tech-visual-svg svg {
+  display: block;
+  width: 100%;
+  max-width: 580px;
+  height: auto;
+  font-family: var(--font);
+}
+
+.tech-visual-caption {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.45;
+}
+
+@media (max-width: 899px) {
+  .hub-grid-ready[data-count="4"],
+  .hub-grid-planned[data-count="1"] {
     grid-template-columns: 1fr;
   }
 }
