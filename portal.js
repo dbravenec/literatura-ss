@@ -144,8 +144,8 @@
   function fmt(str, tokens) {
     const src = String(str == null ? '' : str);
     if (!src) return '';
-    // Oddělí inline KaTeX ($...$) a inline kód (`...`), aby <mark> nikdy nerozbilo KaTeX
-    const re = /(\$[^$]+\$|`[^`]+`)/g;
+    // Oddělí inline KaTeX ($...$), inline kód (`...`) a tučný text (**...**), aby <mark> nikdy nerozbilo KaTeX
+    const re = /(\$[^$]+\$|`[^`]+`|\*\*[^*]+\*\*)/g;
     let out = '';
     let last = 0;
     let m;
@@ -154,6 +154,8 @@
       const tok = m[0];
       if (tok.startsWith('$')) {
         out += esc(tok);
+      } else if (tok.startsWith('**')) {
+        out += '<strong>' + hlPlain(tok.slice(2, -2), tokens) + '</strong>';
       } else {
         out += '<code>' + hlPlain(tok.slice(1, -1), tokens) + '</code>';
       }
