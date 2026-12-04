@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="cs" data-theme="light">
+<html lang="cs" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SPŠ Mechatronika – Studijní portál</title>
   <meta name="description" content="Víceoborový studijní portál SPŠ a VOŠ Brno, Sokolská (obor Mechatronika) – Čeština, SPS, Elektrotechnika, Automatizace a STT se vzorci v KaTeX.">
-  <meta name="theme-color" content="#fbf8f3">
+  <meta name="theme-color" content="#13110e">
   <link rel="manifest" href="./manifest.json?v=4">
   <link rel="shortcut icon" href="./favicon.ico?v=4">
   <link rel="icon" href="./icons/favicon-32.png?v=4" type="image/png" sizes="32x32">
@@ -16,22 +16,11 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Mechatronika">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <script>
-    (function () {
-      try {
-        var r = document.documentElement;
-        var t = localStorage.getItem('literatura-ss:tema');
-        if (t === 'light' || t === 'dark' || t === 'sepia') r.setAttribute('data-theme', t);
-        var v = localStorage.getItem('literatura-ss:vzhled');
-        if (v === 'compact' || v === 'reading') r.setAttribute('data-view', v);
-      } catch (e) { /* localStorage nemusí být dostupné */ }
-    })();
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Quicksand:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="./style.css?v=20261204-6">
+  <link rel="stylesheet" href="./style.css?v=20261204-7">
 </head>
 <body data-route="home">
   <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
@@ -59,24 +48,6 @@
       <span class="progress-text" id="progress-text">Probráno: 0 / 0</span>
       <div class="progress-bar" id="progress-bar" role="progressbar" aria-label="Pokrok ve studiu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div class="progress-fill" id="progress-fill"></div>
-      </div>
-    </div>
-
-    <div class="dropdown" id="appearance-dropdown">
-      <button type="button" class="btn dropdown-trigger" id="appearance-btn" aria-haspopup="true" aria-expanded="false" aria-controls="appearance-menu">Vzhled <span class="caret" aria-hidden="true">▾</span></button>
-      <div class="dropdown-menu dropdown-menu-right" id="appearance-menu" hidden>
-        <div class="dropdown-section">
-          <div class="dropdown-label">Barevný motiv</div>
-          <button type="button" class="dropdown-item" data-set-theme="dark">Tmavý</button>
-          <button type="button" class="dropdown-item" data-set-theme="light">Světlý</button>
-          <button type="button" class="dropdown-item" data-set-theme="sepia">Sépie</button>
-        </div>
-        <div class="dropdown-section">
-          <div class="dropdown-label">Režim čtení</div>
-          <button type="button" class="dropdown-item" data-set-view="default">Výchozí</button>
-          <button type="button" class="dropdown-item" data-set-view="compact">Kompaktní</button>
-          <button type="button" class="dropdown-item" data-set-view="reading">Čtecí (patkové)</button>
-        </div>
       </div>
     </div>
   </header>
@@ -530,13 +501,13 @@
 
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-  <script src="./data/index.js?v=20261204-6"></script>
-  <script src="./data/literatura.js?v=20261204-6"></script>
-  <script src="./data/sps.js?v=20261204-6"></script>
-  <script src="./data/elektrotechnika.js?v=20261204-6"></script>
-  <script src="./data/automatizace.js?v=20261204-6"></script>
-  <script src="./visuals.js?v=20261204-6"></script>
-  <script src="./app.js?v=20261204-6"></script>
-  <script src="./portal.js?v=20261204-6"></script>
+  <script src="./data/index.js?v=20261204-7"></script>
+  <script src="./data/literatura.js?v=20261204-7"></script>
+  <script src="./data/sps.js?v=20261204-7"></script>
+  <script src="./data/elektrotechnika.js?v=20261204-7"></script>
+  <script src="./data/automatizace.js?v=20261204-7"></script>
+  <script src="./visuals.js?v=20261204-7"></script>
+  <script src="./app.js?v=20261204-7"></script>
+  <script src="./portal.js?v=20261204-7"></script>
 </body>
 </html>

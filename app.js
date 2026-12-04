@@ -1467,26 +1467,12 @@
       render();
     });
 
-    els.appearanceBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleDropdown(els.appearanceBtn, els.appearanceMenu);
-    });
-
-    els.appearanceMenu.addEventListener('click', (e) => {
-      const themeBtn = e.target.closest('[data-set-theme]');
-      if (themeBtn) {
-        const next = themeBtn.dataset.setTheme;
-        applyTheme(next);
-        storage.set(KEY_THEME, next);
-        return;
-      }
-      const viewBtn = e.target.closest('[data-set-view]');
-      if (viewBtn) {
-        const next = viewBtn.dataset.setView;
-        applyView(next);
-        storage.set(KEY_VIEW, next);
-      }
-    });
+    if (els.appearanceBtn && els.appearanceMenu) {
+      els.appearanceBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDropdown(els.appearanceBtn, els.appearanceMenu);
+      });
+    }
 
     els.toolsMenu.addEventListener('click', (e) => {
       if (e.target.closest('#open-quiz-btn')) {
@@ -1743,8 +1729,8 @@
   /* --- Start ------------------------------------------------------------- */
 
   function init() {
-    applyTheme(storage.get(KEY_THEME) || 'light');
-    applyView(storage.get(KEY_VIEW) || 'default');
+    applyTheme('dark');
+    applyView('default');
     if (!DATA.length) {
       els.chapters.innerHTML = '<p class="empty-state">Data učiva se nepodařilo načíst (soubor data/literatura.js).</p>';
       return;
