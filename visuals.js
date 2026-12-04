@@ -24,7 +24,7 @@ window.PORTAL_VISUALS = {
       <line x1="40" y1="180" x2="480" y2="55" stroke="var(--accent)" stroke-width="2.5"/>
       <path d="M 110 180 A 70 70 0 0 0 107 161" fill="none" stroke="var(--accent-text)" stroke-width="1.5"/>
       <text x="120" y="173" fill="var(--accent-text)" font-size="13" font-weight="600">ψ (úhel stoupání)</text>
-      <text x="488" y="122" fill="var(--muted)" font-size="12">P_h (stoupání)</text>
+      <text x="488" y="122" fill="var(--muted)" font-size="12">P<tspan dy=\"3\" font-size=\"75%\">h</tspan><tspan dy=\"-3\">&#8203;</tspan> (stoupání)</text>
       <text x="235" y="198" fill="var(--muted)" font-size="12">π · d₂ (střední obvod závitu)</text>
       <g transform="translate(270,115) rotate(-15.9)">
         <rect x="-26" y="-28" width="52" height="28" rx="3" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="2"/>
@@ -35,7 +35,7 @@ window.PORTAL_VISUALS = {
       <line x1="175" y1="100" x2="238" y2="100" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#arr-a)"/>
       <text x="68" y="104" fill="var(--accent-text)" font-size="13" font-weight="600">F₁ = F₀·tg(ψ+ρ')</text>
       <line x1="270" y1="115" x2="294" y2="170" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-t)"/>
-      <text x="302" y="168" fill="var(--muted)" font-size="12">F_N (normálová)</text>
+      <text x="302" y="168" fill="var(--muted)" font-size="12">F<tspan dy=\"3\" font-size=\"75%\">N</tspan><tspan dy=\"-3\">&#8203;</tspan> (normálová)</text>
     </svg>`
   },
 
@@ -58,21 +58,21 @@ window.PORTAL_VISUALS = {
       <rect x="102" y="66" width="8" height="12" fill="var(--text)"/>
       <rect x="158" y="66" width="8" height="12" fill="var(--text)"/>
       <text x="134" y="24" text-anchor="middle" fill="var(--accent-text)" font-size="12" font-weight="650">PEVNÉ LOŽISKO</text>
-      <text x="134" y="170" text-anchor="middle" fill="var(--muted)" font-size="11">přenáší F_r + F_a</text>
+      <text x="134" y="170" text-anchor="middle" fill="var(--muted)" font-size="11">přenáší F<tspan dy=\"3\" font-size=\"75%\">r</tspan><tspan dy=\"-3\">&#8203;</tspan> + F<tspan dy=\"3\" font-size=\"75%\">a</tspan><tspan dy=\"-3\">&#8203;</tspan></text>
       <!-- Posuvné ložisko vpravo -->
       <rect x="395" y="42" width="48" height="36" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2"/>
       <rect x="395" y="112" width="48" height="36" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2"/>
       <rect x="405" y="50" width="28" height="20" rx="2" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1.5"/>
       <rect x="405" y="120" width="28" height="20" rx="2" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1.5"/>
       <text x="419" y="24" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="650">POSUVNÉ (NU)</text>
-      <text x="419" y="170" text-anchor="middle" fill="var(--muted)" font-size="11">přenáší jen F_r · volná dilatace ↔</text>
+      <text x="419" y="170" text-anchor="middle" fill="var(--muted)" font-size="11">přenáší jen F<tspan dy=\"3\" font-size=\"75%\">r</tspan><tspan dy=\"-3\">&#8203;</tspan> · volná dilatace ↔</text>
       <text x="275" y="100" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Hřídel</text>
     </svg>`
   },
 
   'sps1-brzdy': {
     title: 'Jednoduchá pásová brzda (Eulerův vztah)',
-    caption: 'Napětí v nabíhající větvi F_s1 = F_s2 · e^(μ·α), kde α je úhel opásání bubnu v radiánech.',
+    caption: 'Napětí v nabíhající větvi $F_{s1} = F_{s2} \\cdot e^{\\mu\\alpha}$, kde $\\alpha$ je úhel opásání bubnu v radiánech.',
     svg: `<svg viewBox="0 0 560 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma pásové brzdy">
       <circle cx="195" cy="105" r="64" fill="var(--surface-2)" stroke="var(--text)" stroke-width="2"/>
       <circle cx="195" cy="105" r="9" fill="var(--bg)" stroke="var(--text)" stroke-width="2"/>
@@ -92,8 +92,8 @@ window.PORTAL_VISUALS = {
       <!-- Popisky -->
       <text x="195" y="74" text-anchor="middle" fill="var(--accent-text)" font-size="12" font-weight="600">α (opásání)</text>
       <text x="195" y="138" text-anchor="middle" fill="var(--muted)" font-size="11">buben R₂</text>
-      <text x="108" y="168" fill="var(--text)" font-size="12" font-weight="600">F_s1</text>
-      <text x="266" y="168" fill="var(--text)" font-size="12" font-weight="600">F_s2</text>
+      <text x="108" y="168" fill="var(--text)" font-size="12" font-weight="600">F<tspan dy=\"3\" font-size=\"75%\">s1</tspan><tspan dy=\"-3\">&#8203;</tspan></text>
+      <text x="266" y="168" fill="var(--text)" font-size="12" font-weight="600">F<tspan dy=\"3\" font-size=\"75%\">s2</tspan><tspan dy=\"-3\">&#8203;</tspan></text>
       <text x="200" y="205" text-anchor="middle" fill="var(--muted)" font-size="11">rameno a</text>
       <text x="355" y="205" text-anchor="middle" fill="var(--muted)" font-size="11">rameno l</text>
     </svg>`
@@ -101,7 +101,7 @@ window.PORTAL_VISUALS = {
 
   'sps2-ozubeni': {
     title: 'Geometrie čelního evolventního ozubení (profil Z)',
-    caption: 'Základní kružnice a rozměry zubu: modul m = p/π, výška hlavy h_a = m, výška paty h_f = 1,25m, úhel záběru α = 20°.',
+    caption: 'Základní kružnice a rozměry zubu: modul $m = p/\\pi$, výška hlavy $h_a = m$, výška paty $h_f = 1{,}25m$, úhel záběru $\\alpha = 20^\\circ$.',
     svg: `<svg viewBox="0 0 560 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Geometrie zubu čelního ozubeného kola">
       <!-- Kružnice (zjednodušeně rovné čáry na výseči) -->
       <line x1="30" y1="50" x2="430" y2="50" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="5 4"/>
@@ -110,17 +110,17 @@ window.PORTAL_VISUALS = {
       <!-- Profil 2 zubů -->
       <path d="M 40 162 L 95 162 L 122 50 L 178 50 L 205 162 L 265 162 L 292 50 L 348 50 L 375 162 L 425 162" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="2.5"/>
       <!-- Kóty vpravo -->
-      <text x="440" y="54" fill="var(--accent-text)" font-size="12" font-weight="600">hlavová d_a</text>
+      <text x="440" y="54" fill="var(--accent-text)" font-size="12" font-weight="600">hlavová d<tspan dy=\"3\" font-size=\"75%\">a</tspan><tspan dy=\"-3\">&#8203;</tspan></text>
       <text x="440" y="104" fill="var(--text)" font-size="12" font-weight="600">roztečná d = z·m</text>
-      <text x="440" y="166" fill="var(--muted)" font-size="12">patní d_f</text>
+      <text x="440" y="166" fill="var(--muted)" font-size="12">patní d<tspan dy=\"3\" font-size=\"75%\">f</tspan><tspan dy=\"-3\">&#8203;</tspan></text>
       <!-- Rozteč p -->
       <line x1="150" y1="30" x2="320" y2="30" stroke="var(--text)" stroke-width="1.5"/>
       <line x1="150" y1="24" x2="150" y2="48" stroke="var(--muted)" stroke-width="1"/>
       <line x1="320" y1="24" x2="320" y2="48" stroke="var(--muted)" stroke-width="1"/>
       <text x="235" y="23" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="650">rozteč p = π·m</text>
       <!-- Výšky ha, hf -->
-      <text x="235" y="80" text-anchor="middle" fill="var(--accent-text)" font-size="11" font-weight="600">h_a = m</text>
-      <text x="235" y="135" text-anchor="middle" fill="var(--muted)" font-size="11">h_f = 1,25·m</text>
+      <text x="235" y="80" text-anchor="middle" fill="var(--accent-text)" font-size="11" font-weight="600">h<tspan dy=\"3\" font-size=\"75%\">a</tspan><tspan dy=\"-3\">&#8203;</tspan> = m</text>
+      <text x="235" y="135" text-anchor="middle" fill="var(--muted)" font-size="11">h<tspan dy=\"3\" font-size=\"75%\">f</tspan><tspan dy=\"-3\">&#8203;</tspan> = 1,25·m</text>
       <text x="235" y="196" text-anchor="middle" fill="var(--muted)" font-size="11">Celková výška zubu h = 2,25·m · hlavová vůle c = 0,25·m</text>
     </svg>`
   },
@@ -193,7 +193,7 @@ window.PORTAL_VISUALS = {
 
   'elt1-kirchhoff-delice': {
     title: 'Nezatížený vs. zatížený odporový dělič napětí',
-    caption: 'Připojením zátěže R_Z paralelně k R₂ klesne výsledný odpor dolní větve a tím i výstupní napětí U₂.',
+    caption: 'Připojením zátěže $R_Z$ paralelně k $R_2$ klesne výsledný odpor dolní větve a tím i výstupní napětí $U_2$.',
     svg: `<svg viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nezatížený a zatížený dělič napětí">
       <!-- Levý: Nezatížený -->
       <text x="130" y="20" text-anchor="middle" fill="var(--accent-text)" font-size="12" font-weight="650">Nezatížený dělič</text>
@@ -211,7 +211,7 @@ window.PORTAL_VISUALS = {
       <text x="48" y="103" text-anchor="end" fill="var(--text)" font-size="12" font-weight="600">U</text>
       <text x="180" y="134" fill="var(--accent-text)" font-size="12" font-weight="650">U₂</text>
       <!-- Pravý: Zatížený -->
-      <text x="415" y="20" text-anchor="middle" fill="var(--accent-text)" font-size="12" font-weight="650">Zatížený dělič (R₂ ∥ R_Z)</text>
+      <text x="415" y="20" text-anchor="middle" fill="var(--accent-text)" font-size="12" font-weight="650">Zatížený dělič (R₂ ∥ R<tspan dy=\"3\" font-size=\"75%\">Z</tspan><tspan dy=\"-3\">&#8203;</tspan>)</text>
       <line x1="330" y1="36" x2="480" y2="36" stroke="var(--text)" stroke-width="2"/>
       <line x1="330" y1="162" x2="480" y2="162" stroke="var(--text)" stroke-width="2"/>
       <line x1="385" y1="36" x2="385" y2="54" stroke="var(--text)" stroke-width="2"/>
@@ -225,14 +225,14 @@ window.PORTAL_VISUALS = {
       <rect x="453" y="110" width="24" height="36" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="2"/>
       <line x1="465" y1="146" x2="465" y2="162" stroke="var(--accent)" stroke-width="2"/>
       <circle cx="385" cy="100" r="3.5" fill="var(--accent)"/>
-      <text x="486" y="132" fill="var(--accent-text)" font-size="12" font-weight="650">R_Z</text>
+      <text x="486" y="132" fill="var(--accent-text)" font-size="12" font-weight="650">R<tspan dy=\"3\" font-size=\"75%\">Z</tspan><tspan dy=\"-3\">&#8203;</tspan></text>
       <text x="318" y="103" text-anchor="end" fill="var(--text)" font-size="12" font-weight="600">U</text>
     </svg>`
   },
 
   'elt3-indukce-latky': {
     title: 'Hysterezní smyčka B(H) feromagnetického materiálu',
-    caption: 'B_r = remanentní indukce (při H = 0), H_k = koercitivní intenzita (nutná k odmagnetování). Plocha smyčky odpovídá ztrátám.',
+    caption: '$B_r$ = remanentní indukce (při $H = 0$), $H_k$ = koercitivní intenzita (nutná k odmagnetování). Plocha smyčky odpovídá ztrátám.',
     svg: `<svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hysterezní smyčka B(H)">
       <line x1="70" y1="110" x2="490" y2="110" stroke="var(--muted)" stroke-width="1.5"/>
       <line x1="280" y1="18" x2="280" y2="202" stroke="var(--muted)" stroke-width="1.5"/>
@@ -244,9 +244,9 @@ window.PORTAL_VISUALS = {
       <path d="M 280 110 C 315 104 345 62 425 42" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-dasharray="5 3"/>
       <!-- Body Br, Hk -->
       <circle cx="280" cy="65" r="4.5" fill="var(--accent)"/>
-      <text x="290" y="61" fill="var(--accent-text)" font-size="12" font-weight="650">+B_r (remanence)</text>
+      <text x="290" y="61" fill="var(--accent-text)" font-size="12" font-weight="650">+B<tspan dy=\"3\" font-size=\"75%\">r</tspan><tspan dy=\"-3\">&#8203;</tspan> (remanence)</text>
       <circle cx="222" cy="110" r="4.5" fill="var(--err)"/>
-      <text x="155" y="102" fill="var(--err)" font-size="12" font-weight="650">-H_k (koercivita)</text>
+      <text x="155" y="102" fill="var(--err)" font-size="12" font-weight="650">-H<tspan dy=\"3\" font-size=\"75%\">k</tspan><tspan dy=\"-3\">&#8203;</tspan> (koercivita)</text>
       <text x="432" y="45" fill="var(--muted)" font-size="11">nasycení</text>
       <text x="345" y="96" fill="var(--muted)" font-size="10.5">prvotní křivka</text>
     </svg>`
@@ -254,17 +254,17 @@ window.PORTAL_VISUALS = {
 
   'elt4-rc': {
     title: 'Fázorový diagram sériového obvodu RC',
-    caption: 'Řídicím fázorem je společný proud I. Napětí U_C se za proudem opožďuje o 90° (směřuje kolmo dolů).',
+    caption: 'Řídicím fázorem je společný proud $I$. Napětí $U_C$ se za proudem opožďuje o $90^\\circ$ (směřuje kolmo dolů).',
     svg: `<svg viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fázorový diagram sériového RC obvodu">
       <line x1="90" y1="55" x2="365" y2="55" stroke="var(--text)" stroke-width="2.5"/>
       <polygon points="370,55 358,49 358,61" fill="var(--text)"/>
-      <text x="378" y="59" fill="var(--text)" font-size="13" font-weight="650">I, U_R</text>
+      <text x="378" y="59" fill="var(--text)" font-size="13" font-weight="650">I, U<tspan dy=\"3\" font-size=\"75%\">R</tspan><tspan dy=\"-3\">&#8203;</tspan></text>
       <line x1="320" y1="55" x2="320" y2="152" stroke="var(--accent)" stroke-width="2.5"/>
       <polygon points="320,158 314,146 326,146" fill="var(--accent)"/>
-      <text x="330" y="114" fill="var(--accent-text)" font-size="13" font-weight="650">U_C (-90°)</text>
+      <text x="330" y="114" fill="var(--accent-text)" font-size="13" font-weight="650">U<tspan dy=\"3\" font-size=\"75%\">C</tspan><tspan dy=\"-3\">&#8203;</tspan> (-90°)</text>
       <line x1="90" y1="55" x2="314" y2="155" stroke="var(--accent-text)" stroke-width="2.6"/>
       <polygon points="319,157 306,158 311,147" fill="var(--accent-text)"/>
-      <text x="180" y="128" fill="var(--accent-text)" font-size="13" font-weight="650">U = √(U_R² + U_C²)</text>
+      <text x="180" y="128" fill="var(--accent-text)" font-size="13" font-weight="650">U = √(U<tspan dy=\"3\" font-size=\"75%\">R</tspan><tspan dy=\"-3\">&#8203;</tspan>² + U<tspan dy=\"3\" font-size=\"75%\">C</tspan><tspan dy=\"-3\">&#8203;</tspan>²)</text>
       <path d="M 155 55 A 65 65 0 0 1 149 82" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
       <text x="163" y="75" fill="var(--muted)" font-size="12" font-weight="600">φ</text>
     </svg>`
@@ -272,17 +272,17 @@ window.PORTAL_VISUALS = {
 
   'elt4-rl': {
     title: 'Fázorový diagram sériového obvodu RL',
-    caption: 'Řídicím fázorem je společný proud I. Napětí U_L předbíhá proud o 90° (směřuje kolmo nahoru).',
+    caption: 'Řídicím fázorem je společný proud $I$. Napětí $U_L$ předbíhá proud o $90^\\circ$ (směřuje kolmo nahoru).',
     svg: `<svg viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fázorový diagram sériového RL obvodu">
       <line x1="90" y1="145" x2="365" y2="145" stroke="var(--text)" stroke-width="2.5"/>
       <polygon points="370,145 358,139 358,151" fill="var(--text)"/>
-      <text x="378" y="149" fill="var(--text)" font-size="13" font-weight="650">I, U_R</text>
+      <text x="378" y="149" fill="var(--text)" font-size="13" font-weight="650">I, U<tspan dy=\"3\" font-size=\"75%\">R</tspan><tspan dy=\"-3\">&#8203;</tspan></text>
       <line x1="320" y1="145" x2="320" y2="45" stroke="var(--accent)" stroke-width="2.5"/>
       <polygon points="320,39 314,51 326,51" fill="var(--accent)"/>
-      <text x="330" y="96" fill="var(--accent-text)" font-size="13" font-weight="650">U_L (+90°)</text>
+      <text x="330" y="96" fill="var(--accent-text)" font-size="13" font-weight="650">U<tspan dy=\"3\" font-size=\"75%\">L</tspan><tspan dy=\"-3\">&#8203;</tspan> (+90°)</text>
       <line x1="90" y1="145" x2="314" y2="43" stroke="var(--accent-text)" stroke-width="2.6"/>
       <polygon points="319,41 306,40 311,51" fill="var(--accent-text)"/>
-      <text x="168" y="80" fill="var(--accent-text)" font-size="13" font-weight="650">U = √(U_R² + U_L²)</text>
+      <text x="168" y="80" fill="var(--accent-text)" font-size="13" font-weight="650">U = √(U<tspan dy=\"3\" font-size=\"75%\">R</tspan><tspan dy=\"-3\">&#8203;</tspan>² + U<tspan dy=\"3\" font-size=\"75%\">L</tspan><tspan dy=\"-3\">&#8203;</tspan>²)</text>
       <path d="M 155 145 A 65 65 0 0 0 149 118" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
       <text x="164" y="135" fill="var(--muted)" font-size="12" font-weight="600">φ</text>
     </svg>`
@@ -290,31 +290,31 @@ window.PORTAL_VISUALS = {
 
   'elt4-rlc': {
     title: 'Rezonanční křivky sériového obvodu RLC: Z(f) a I(f)',
-    caption: 'Při rezonanční frekvenci f₀ = 1/(2π√LC) má impedance ostré minimum Z = R a proud ostré maximum I_max = U/R.',
+    caption: 'Při rezonanční frekvenci $f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$ má impedance ostré minimum $Z = R$ a proud ostré maximum $I_{\\max} = U/R$.',
     svg: `<svg viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rezonanční křivky Z(f) a I(f)">
       <line x1="55" y1="175" x2="515" y2="175" stroke="var(--muted)" stroke-width="1.5"/>
       <line x1="55" y1="22" x2="55" y2="175" stroke="var(--muted)" stroke-width="1.5"/>
       <!-- Rezonanční osa f0 -->
       <line x1="275" y1="26" x2="275" y2="175" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="5 4"/>
-      <text x="275" y="194" text-anchor="middle" fill="var(--accent-text)" font-size="12.5" font-weight="650">f₀ (X_L = X_C)</text>
+      <text x="275" y="194" text-anchor="middle" fill="var(--accent-text)" font-size="12.5" font-weight="650">f₀ (X<tspan dy=\"3\" font-size=\"75%\">L</tspan><tspan dy=\"-3\">&#8203;</tspan> = X<tspan dy=\"3\" font-size=\"75%\">C</tspan><tspan dy=\"-3\">&#8203;</tspan>)</text>
       <text x="515" y="194" text-anchor="end" fill="var(--muted)" font-size="12">frekvence f</text>
       <!-- Křivka impedance Z(f) -->
       <path d="M 75 40 Q 175 142 275 142 Q 375 142 485 52" fill="none" stroke="var(--err)" stroke-width="2.5"/>
       <text x="452" y="48" fill="var(--err)" font-size="12" font-weight="650">Z(f)</text>
       <circle cx="275" cy="142" r="4" fill="var(--err)"/>
-      <text x="285" y="156" fill="var(--err)" font-size="11">Z_min = R</text>
+      <text x="285" y="156" fill="var(--err)" font-size="11">Z<tspan dy=\"3\" font-size=\"75%\">min</tspan><tspan dy=\"-3\">&#8203;</tspan> = R</text>
       <!-- Křivka proudu I(f) -->
       <path d="M 75 164 Q 210 158 248 92 Q 275 34 302 92 Q 340 158 485 165" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
       <circle cx="275" cy="36" r="4" fill="var(--accent)"/>
-      <text x="286" y="42" fill="var(--accent-text)" font-size="12" font-weight="650">I_max = U/R</text>
-      <text x="135" y="168" fill="var(--muted)" font-size="10.5">kapacitní (X_C &gt; X_L)</text>
-      <text x="355" y="168" fill="var(--muted)" font-size="10.5">indukční (X_L &gt; X_C)</text>
+      <text x="286" y="42" fill="var(--accent-text)" font-size="12" font-weight="650">I<tspan dy=\"3\" font-size=\"75%\">max</tspan><tspan dy=\"-3\">&#8203;</tspan> = U/R</text>
+      <text x="135" y="168" fill="var(--muted)" font-size="10.5">kapacitní (X<tspan dy=\"3\" font-size=\"75%\">C</tspan><tspan dy=\"-3\">&#8203;</tspan> &gt; X<tspan dy=\"3\" font-size=\"75%\">L</tspan><tspan dy=\"-3\">&#8203;</tspan>)</text>
+      <text x="355" y="168" fill="var(--muted)" font-size="10.5">indukční (X<tspan dy=\"3\" font-size=\"75%\">L</tspan><tspan dy=\"-3\">&#8203;</tspan> &gt; X<tspan dy=\"3\" font-size=\"75%\">C</tspan><tspan dy=\"-3\">&#8203;</tspan>)</text>
     </svg>`
   },
 
   'elt5-vykon': {
     title: 'Trojúhelník výkonů a kompenzace účiníku',
-    caption: 'Paralelní kondenzátor dodá Q_k, čímž sníží výsledný jalový výkon (Q → Q\') i zdánlivý výkon (S → S\') při stejném činném výkonu P.',
+    caption: 'Paralelní kondenzátor dodá $Q_k$, čímž sníží výsledný jalový výkon ($Q \\to Q\'$) i zdánlivý výkon ($S \\to S\'$) při stejném činném výkonu $P$.',
     svg: `<svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trojúhelník výkonů a kompenzace účiníku">
       <line x1="80" y1="165" x2="365" y2="165" stroke="var(--text)" stroke-width="2.6"/>
       <text x="220" y="185" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="650">P = U·I·cos φ [W]</text>
@@ -329,14 +329,14 @@ window.PORTAL_VISUALS = {
       <!-- Šipka Qk -->
       <line x1="388" y1="38" x2="388" y2="112" stroke="var(--accent-text)" stroke-width="2.2"/>
       <polygon points="388,116 383,105 393,105" fill="var(--accent-text)"/>
-      <text x="398" y="78" fill="var(--accent-text)" font-size="12" font-weight="650">Q_k (kondenzátor)</text>
+      <text x="398" y="78" fill="var(--accent-text)" font-size="12" font-weight="650">Q<tspan dy=\"3\" font-size=\"75%\">k</tspan><tspan dy=\"-3\">&#8203;</tspan> (kondenzátor)</text>
       <text x="398" y="144" fill="var(--muted)" font-size="12">Q' [var]</text>
     </svg>`
   },
 
   'elt5-3f-prenos': {
     title: 'Třífázová soustava: Hvězda (Y) vs. Trojúhelník (Δ)',
-    caption: 'V síti NN: fázové napětí U_f = 230 V (L–N), sdružené napětí U_s = √3 · U_f ≈ 400 V (mezi fázemi).',
+    caption: 'V síti NN: fázové napětí $U_f = 230\\,\\text{V}$ ($L$–$N$), sdružené napětí $U_s = \\sqrt{3}\\,U_f \\approx 400\\,\\text{V}$ (mezi fázemi).',
     svg: `<svg viewBox="0 0 560 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zapojení třífázové soustavy do hvězdy a trojúhelníku">
       <!-- Hvězda Y -->
       <text x="145" y="22" text-anchor="middle" fill="var(--accent-text)" font-size="13" font-weight="650">Hvězda (Y) – 4 vodiče</text>
@@ -349,7 +349,7 @@ window.PORTAL_VISUALS = {
       <text x="72" y="162" fill="var(--text)" font-size="12" font-weight="600">L₂</text>
       <text x="208" y="162" fill="var(--text)" font-size="12" font-weight="600">L₃</text>
       <text x="232" y="112" fill="var(--muted)" font-size="12" font-weight="600">N (uzel)</text>
-      <text x="145" y="188" text-anchor="middle" fill="var(--muted)" font-size="11">cívky na U_f = 230 V</text>
+      <text x="145" y="188" text-anchor="middle" fill="var(--muted)" font-size="11">cívky na U<tspan dy=\"3\" font-size=\"75%\">f</tspan><tspan dy=\"-3\">&#8203;</tspan> = 230 V</text>
       <!-- Trojúhelník Δ -->
       <text x="415" y="22" text-anchor="middle" fill="var(--accent-text)" font-size="13" font-weight="650">Trojúhelník (Δ) – 3 vodiče</text>
       <polygon points="415,44 352,152 478,152" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="2.5"/>
@@ -359,46 +359,46 @@ window.PORTAL_VISUALS = {
       <text x="415" y="36" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">L₁</text>
       <text x="336" y="162" fill="var(--text)" font-size="12" font-weight="600">L₂</text>
       <text x="484" y="162" fill="var(--text)" font-size="12" font-weight="600">L₃</text>
-      <text x="415" y="188" text-anchor="middle" fill="var(--muted)" font-size="11">cívky na U_s = 400 V (vyšší výkon)</text>
+      <text x="415" y="188" text-anchor="middle" fill="var(--muted)" font-size="11">cívky na U<tspan dy=\"3\" font-size=\"75%\">s</tspan><tspan dy=\"-3\">&#8203;</tspan> = 400 V (vyšší výkon)</text>
     </svg>`
   },
 
   'elt6-mereni-r-z': {
     title: 'Nepřímá Ohmova metoda: zapojení pro malé vs. velké odpory',
-    caption: 'Pro malé odpory je voltmetr přímo na R_x (přesné U); pro velké odpory je ampérmetr přímo v sérii s R_x (přesné I).',
+    caption: 'Pro malé odpory je voltmetr přímo na $R_x$ (přesné $U$); pro velké odpory je ampérmetr přímo v sérii s $R_x$ (přesné $I$).',
     svg: `<svg viewBox="0 0 560 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ohmova metoda pro malé a velké odpory">
       <!-- Malé odpory -->
-      <text x="140" y="20" text-anchor="middle" fill="var(--accent-text)" font-size="12" font-weight="650">Malé odpory (R_x ≪ R_V)</text>
+      <text x="140" y="20" text-anchor="middle" fill="var(--accent-text)" font-size="12" font-weight="650">Malé odpory (R<tspan dy=\"3\" font-size=\"75%\">x</tspan><tspan dy=\"-3\">&#8203;</tspan> ≪ R<tspan dy=\"3\" font-size=\"75%\">V</tspan><tspan dy=\"-3\">&#8203;</tspan>)</text>
       <line x1="35" y1="62" x2="245" y2="62" stroke="var(--text)" stroke-width="2"/>
       <line x1="35" y1="142" x2="245" y2="142" stroke="var(--text)" stroke-width="2"/>
       <circle cx="88" cy="62" r="15" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
       <text x="88" y="67" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="650">A</text>
       <rect x="155" y="51" width="52" height="22" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="2"/>
-      <text x="181" y="66" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="600">R_x</text>
+      <text x="181" y="66" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="600">R<tspan dy=\"3\" font-size=\"75%\">x</tspan><tspan dy=\"-3\">&#8203;</tspan></text>
       <polyline points="135,62 135,112 228,112 228,62" fill="none" stroke="var(--muted)" stroke-width="1.8"/>
       <circle cx="181" cy="112" r="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
       <text x="181" y="117" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="650">V</text>
       <line x1="245" y1="62" x2="245" y2="142" stroke="var(--text)" stroke-width="2"/>
-      <text x="140" y="168" text-anchor="middle" fill="var(--muted)" font-size="11">V přímo na R_x → přesné napětí</text>
+      <text x="140" y="168" text-anchor="middle" fill="var(--muted)" font-size="11">V přímo na R<tspan dy=\"3\" font-size=\"75%\">x</tspan><tspan dy=\"-3\">&#8203;</tspan> → přesné napětí</text>
       <!-- Velké odpory -->
-      <text x="420" y="20" text-anchor="middle" fill="var(--accent-text)" font-size="12" font-weight="650">Velké odpory (R_x ≫ R_A)</text>
+      <text x="420" y="20" text-anchor="middle" fill="var(--accent-text)" font-size="12" font-weight="650">Velké odpory (R<tspan dy=\"3\" font-size=\"75%\">x</tspan><tspan dy=\"-3\">&#8203;</tspan> ≫ R<tspan dy=\"3\" font-size=\"75%\">A</tspan><tspan dy=\"-3\">&#8203;</tspan>)</text>
       <line x1="315" y1="62" x2="525" y2="62" stroke="var(--text)" stroke-width="2"/>
       <line x1="315" y1="142" x2="525" y2="142" stroke="var(--text)" stroke-width="2"/>
       <circle cx="395" cy="62" r="15" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
       <text x="395" y="67" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="650">A</text>
       <rect x="438" y="51" width="52" height="22" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="2"/>
-      <text x="464" y="66" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="600">R_x</text>
+      <text x="464" y="66" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="600">R<tspan dy=\"3\" font-size=\"75%\">x</tspan><tspan dy=\"-3\">&#8203;</tspan></text>
       <polyline points="350,62 350,112 508,112 508,62" fill="none" stroke="var(--muted)" stroke-width="1.8"/>
       <circle cx="429" cy="112" r="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
       <text x="429" y="117" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="650">V</text>
       <line x1="525" y1="62" x2="525" y2="142" stroke="var(--text)" stroke-width="2"/>
-      <text x="420" y="168" text-anchor="middle" fill="var(--muted)" font-size="11">A přímo s R_x → přesný proud</text>
+      <text x="420" y="168" text-anchor="middle" fill="var(--muted)" font-size="11">A přímo s R<tspan dy=\"3\" font-size=\"75%\">x</tspan><tspan dy=\"-3\">&#8203;</tspan> → přesný proud</text>
     </svg>`
   },
 
   'elt6-va-charakteristiky': {
     title: 'Porovnání statických VA charakteristik I(U)',
-    caption: 'Přímka rezistoru, ohnutá křivka žárovky, propustný směr Si diody (~0,65 V) a LED, a stabilizační průraz Zenerovy diody (U_Z).',
+    caption: 'Přímka rezistoru, ohnutá křivka žárovky, propustný směr Si diody ($\\approx 0{,}65\\,\\text{V}$) a LED, a stabilizační průraz Zenerovy diody ($U_Z$).',
     svg: `<svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Statické VA charakteristiky prvků">
       <line x1="40" y1="125" x2="520" y2="125" stroke="var(--muted)" stroke-width="1.5"/>
       <line x1="250" y1="18" x2="250" y2="205" stroke="var(--muted)" stroke-width="1.5"/>
@@ -410,7 +410,7 @@ window.PORTAL_VISUALS = {
       <!-- Si dioda + Zenerova v III. kvadrantu -->
       <path d="M 110 200 L 118 132 L 250 125 L 305 123 Q 320 120 330 30" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
       <text x="336" y="38" fill="var(--accent-text)" font-size="11.5" font-weight="650">Si dioda (~0,65 V)</text>
-      <text x="52" y="196" fill="var(--accent-text)" font-size="11.5" font-weight="650">Zenerův průraz (U_Z)</text>
+      <text x="52" y="196" fill="var(--accent-text)" font-size="11.5" font-weight="650">Zenerův průraz (U<tspan dy=\"3\" font-size=\"75%\">Z</tspan><tspan dy=\"-3\">&#8203;</tspan>)</text>
       <!-- LED -->
       <path d="M 250 125 L 368 124 Q 382 120 392 36" fill="none" stroke="var(--err)" stroke-width="2.2"/>
       <text x="398" y="54" fill="var(--err)" font-size="11.5" font-weight="650">LED (1,6–3,6 V)</text>
@@ -419,7 +419,7 @@ window.PORTAL_VISUALS = {
 
   'elt6-usmernovace-osciloskop': {
     title: 'Průběh usměrněného napětí a filtrace kondenzátorem',
-    caption: 'Dvoucestný (Graetzův) usměrňovač využívá obě půlvlny (100 Hz); filtrační kondenzátor snižuje zvlnění ΔU = U_max − U_min.',
+    caption: 'Dvoucestný (Graetzův) usměrňovač využívá obě půlvlny ($100\\,\\text{Hz}$); filtrační kondenzátor snižuje zvlnění $\\Delta U = U_{\\max} - U_{\\min}$.',
     svg: `<svg viewBox="0 0 560 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Průběh napětí usměrňovače s filtrací">
       <line x1="40" y1="150" x2="520" y2="150" stroke="var(--muted)" stroke-width="1.5"/>
       <line x1="40" y1="22" x2="40" y2="165" stroke="var(--muted)" stroke-width="1.5"/>
