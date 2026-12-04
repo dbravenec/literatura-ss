@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#111315"/>
-  <path d="M231.6 122.2 L233.9 81.4 L278.1 81.4 L280.4 122.2 L333.3 144.1 L363.9 116.9 L395.1 148.1 L367.9 178.7 L389.8 231.6 L430.6 233.9 L430.6 278.1 L389.8 280.4 L367.9 333.3 L395.1 363.9 L363.9 395.1 L333.3 367.9 L280.4 389.8 L278.1 430.6 L233.9 430.6 L231.6 389.8 L178.7 367.9 L148.1 395.1 L116.9 363.9 L144.1 333.3 L122.2 280.4 L81.4 278.1 L81.4 233.9 L122.2 231.6 L144.1 178.7 L116.9 148.1 L148.1 116.9 L178.7 144.1 Z" fill="#4f9d8a"/>
-  <circle cx="256" cy="256" r="88" fill="#111315"/>
-  <rect x="206" y="206" width="100" height="100" rx="18" fill="#6fb8a5"/>
-  <rect x="228" y="228" width="56" height="56" rx="10" fill="#111315"/>
-  <circle cx="256" cy="256" r="14" fill="#e6e8eb"/>
-  <rect x="248" y="176" width="16" height="28" rx="4" fill="#6fb8a5"/>
-  <rect x="248" y="308" width="16" height="28" rx="4" fill="#6fb8a5"/>
-  <rect x="176" y="248" width="28" height="16" rx="4" fill="#6fb8a5"/>
-  <rect x="308" y="248" width="28" height="16" rx="4" fill="#6fb8a5"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#221c16"/>
+      <stop offset="100%" stop-color="#13110e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f09e67"/>
+      <stop offset="50%" stop-color="#d97a41"/>
+      <stop offset="100%" stop-color="#b0561f"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="url(#accent)" stroke-width="14" opacity="0.9"/>
+  <path d="M 128 366 L 128 156 L 256 276 L 384 156 L 384 366" fill="none" stroke="#f3ede4" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="366" r="18" fill="#d97a41"/>
+  <circle cx="384" cy="366" r="18" fill="#d97a41"/>
+  <circle cx="256" cy="276" r="22" fill="#ffb23f"/>
 </svg>

@@ -5,7 +5,7 @@
    ========================================================================== */
 'use strict';
 
-const CACHE = 'sps-mechatronika-v12';
+const CACHE = 'sps-mechatronika-v13';
 const PRECACHE = [
   './',
   './index.html',
