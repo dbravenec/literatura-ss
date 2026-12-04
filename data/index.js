@@ -54,7 +54,7 @@ window.PORTAL_SUBJECTS = [
     navLabel: 'STT',
     nazev: 'Strojírenská technologie',
     podnazev: 'Materiály · Slévání · Tváření · Obrábění · Svařování',
-    popis: 'Externí studijní web pro předmět Strojírenská technologie (STT) od Miroslava Slaiše.',
+    popis: 'Externí studijní web pro předmět Strojírenská technologie (STT) od Miroslava Šlaise.',
     zdroj: 'miroslavslais.github.io/stt',
     url: 'https://miroslavslais.github.io/stt',
     stav: 'external'
