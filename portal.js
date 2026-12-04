@@ -88,8 +88,68 @@
       .replace(/'/g, '&#39;');
   }
 
-  function fmt(str) {
-    return esc(str).replace(/`([^`]+)`/g, '<code>$1</code>');
+  function hlPlain(src, tokens) {
+    const text = String(src == null ? '' : src);
+    if (!tokens || !tokens.length || !text) return esc(text);
+
+    let normalized = '';
+    const map = [];
+    for (let i = 0; i < text.length; i++) {
+      const n = norm(text[i]);
+      for (let k = 0; k < n.length; k++) {
+        normalized += n[k];
+        map.push(i);
+      }
+    }
+
+    const ranges = [];
+    tokens.forEach((token) => {
+      let from = 0;
+      let idx;
+      while ((idx = normalized.indexOf(token, from)) !== -1) {
+        ranges.push([map[idx], map[idx + token.length - 1] + 1]);
+        from = idx + token.length;
+      }
+    });
+    if (!ranges.length) return esc(text);
+
+    ranges.sort((a, b) => a[0] - b[0]);
+    const merged = [ranges[0].slice()];
+    for (let i = 1; i < ranges.length; i++) {
+      const last = merged[merged.length - 1];
+      if (ranges[i][0] <= last[1]) last[1] = Math.max(last[1], ranges[i][1]);
+      else merged.push(ranges[i].slice());
+    }
+
+    let out = '';
+    let pos = 0;
+    merged.forEach(([start, end]) => {
+      out += esc(text.slice(pos, start)) + '<mark>' + esc(text.slice(start, end)) + '</mark>';
+      pos = end;
+    });
+    return out + esc(text.slice(pos));
+  }
+
+  function fmt(str, tokens) {
+    const src = String(str == null ? '' : str);
+    if (!src) return '';
+    // Oddělí inline KaTeX ($...$) a inline kód (`...`), aby <mark> nikdy nerozbilo KaTeX
+    const re = /(\$[^$]+\$|`[^`]+`)/g;
+    let out = '';
+    let last = 0;
+    let m;
+    while ((m = re.exec(src)) !== null) {
+      if (m.index > last) out += hlPlain(src.slice(last, m.index), tokens);
+      const tok = m[0];
+      if (tok.startsWith('$')) {
+        out += esc(tok);
+      } else {
+        out += '<code>' + hlPlain(tok.slice(1, -1), tokens) + '</code>';
+      }
+      last = m.index + tok.length;
+    }
+    if (last < src.length) out += hlPlain(src.slice(last), tokens);
+    return out;
   }
 
   function isMobile() {
@@ -248,16 +308,17 @@
 
     function renderChapter(kap) {
       const isDone = done.has(kap.id);
+      const t = state.tokens;
       const bodyHtml = (kap.body || []).map((b) => `
         <div class="sps-item">
-          <div class="sps-item-title">${fmt(b.nazev)}</div>
-          <p class="sps-item-desc">${fmt(b.popis)}</p>
+          <div class="sps-item-title">${fmt(b.nazev, t)}</div>
+          <p class="sps-item-desc">${fmt(b.popis, t)}</p>
         </div>`).join('');
 
       const zasadyHtml = (kap.zasady && kap.zasady.length) ? `
         <div class="sps-block">
           <h3 class="sps-block-title">Klíčové zásady a principy</h3>
-          <ul class="sps-list">${kap.zasady.map((z) => `<li>${fmt(z)}</li>`).join('')}</ul>
+          <ul class="sps-list">${kap.zasady.map((z) => `<li>${fmt(z, t)}</li>`).join('')}</ul>
         </div>` : '';
 
       const prosConsHtml = ((kap.vyhody && kap.vyhody.length) || (kap.nevyhody && kap.nevyhody.length)) ? `
@@ -265,12 +326,12 @@
           ${kap.vyhody && kap.vyhody.length ? `
             <div class="sps-pc-col sps-pc-pros">
               <h4>Výhody</h4>
-              <ul>${kap.vyhody.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>
+              <ul>${kap.vyhody.map((v) => `<li>${fmt(v, t)}</li>`).join('')}</ul>
             </div>` : ''}
           ${kap.nevyhody && kap.nevyhody.length ? `
             <div class="sps-pc-col sps-pc-cons">
               <h4>Nevýhody</h4>
-              <ul>${kap.nevyhody.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+              <ul>${kap.nevyhody.map((n) => `<li>${fmt(n, t)}</li>`).join('')}</ul>
             </div>` : ''}
         </div>` : '';
 
@@ -280,9 +341,9 @@
           <div class="sps-formulas">
             ${kap.vzorce.map((v) => `
               <div class="sps-formula-card">
-                <div class="sps-formula-name">${esc(v.nazev)}</div>
+                <div class="sps-formula-name">${fmt(v.nazev, t)}</div>
                 <div class="sps-formula-math" data-latex="${esc(v.latex)}">${esc(v.latex)}</div>
-                ${v.popis ? `<p class="sps-formula-desc">${esc(v.popis)}</p>` : ''}
+                ${v.popis ? `<p class="sps-formula-desc">${fmt(v.popis, t)}</p>` : ''}
               </div>`).join('')}
           </div>
         </div>` : '';
@@ -294,7 +355,7 @@
             ${kap.maturita.map((m) => {
               const hasNote = Boolean(notes[m.id] && notes[m.id].trim());
               return `<button type="button" class="sps-maturita-btn" data-tech-card="${esc(m.id)}">
-                <span>${esc(m.nazev)}</span>
+                <span>${fmt(m.nazev, t)}</span>
                 ${hasNote ? '<span class="note-dot" title="Obsahuje vlastní poznámku">●</span>' : ''}
               </button>`;
             }).join('')}
@@ -304,10 +365,10 @@
       const visualObj = window.PORTAL_VISUALS && window.PORTAL_VISUALS[kap.id];
       const visualHtml = visualObj ? `
         <div class="sps-block visual-block">
-          <h3 class="sps-block-title">Vizualizace · ${esc(visualObj.title)}</h3>
+          <h3 class="sps-block-title">Vizualizace · ${fmt(visualObj.title, t)}</h3>
           <figure class="tech-visual">
             <div class="tech-visual-svg">${visualObj.svg}</div>
-            ${visualObj.caption ? `<figcaption class="tech-visual-caption">${esc(visualObj.caption)}</figcaption>` : ''}
+            ${visualObj.caption ? `<figcaption class="tech-visual-caption">${fmt(visualObj.caption, t)}</figcaption>` : ''}
           </figure>
         </div>` : '';
 
@@ -315,8 +376,8 @@
         <section class="chapter sps-chapter" id="${esc(kap.id)}">
           <header class="chapter-head">
             <div class="chapter-title-wrap">
-              <h2>${esc(kap.nazev)}</h2>
-              <span class="period">${esc(kap.podnazev)}</span>
+              <h2>${fmt(kap.nazev, t)}</h2>
+              <span class="period">${fmt(kap.podnazev, t)}</span>
             </div>
             <label class="done-toggle">
               <input type="checkbox" data-tech-done="${esc(kap.id)}"${isDone ? ' checked' : ''}>
@@ -325,7 +386,7 @@
           </header>
 
           <div class="traits sps-def">
-            <p>${esc(kap.definice)}</p>
+            <p>${fmt(kap.definice, t)}</p>
           </div>
 
           ${visualHtml}
