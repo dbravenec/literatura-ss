@@ -3724,3 +3724,24 @@ body[data-route="feedback"] {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Symetrická vycentrovaná mřížka pro 5 aktivních karet (3 nahoře + 2 uprostřed dole) */
+.hub-grid-ready[data-count="5"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.hub-grid-ready[data-count="5"] > .hub-card {
+  flex: 0 1 calc((100% - 32px) / 3);
+  min-width: 280px;
+}
+
+@media (max-width: 899px) {
+  .hub-grid-ready[data-count="5"] > .hub-card {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}

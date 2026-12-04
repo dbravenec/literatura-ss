@@ -680,15 +680,15 @@
     const eltStats = eltCtrl ? eltCtrl.getStats() : { done: 0, total: 0, maturitaCards: 0 };
     const autStats = autCtrl ? autCtrl.getStats() : { done: 0, total: 0, maturitaCards: 0 };
 
-    const readySubjects = SUBJECTS.filter((s) => s.stav === 'ready');
-    const secondarySubjects = SUBJECTS.filter((s) => s.stav !== 'ready');
+    const readySubjects = SUBJECTS.filter((s) => s.stav === 'ready' || s.stav === 'external');
+    const secondarySubjects = SUBJECTS.filter((s) => s.stav === 'planned');
 
     if (els.hubSummary) {
-      const extCount = secondarySubjects.filter((s) => s.stav === 'external').length;
-      const planCount = secondarySubjects.length - extCount;
-      const parts = [`${readySubjects.length} aktivní předměty`];
+      const internalCount = readySubjects.filter((s) => s.stav === 'ready').length;
+      const extCount = readySubjects.filter((s) => s.stav === 'external').length;
+      const parts = [`${internalCount} aktivní předměty`];
       if (extCount) parts.push(`${extCount} externí`);
-      if (planCount) parts.push(`${planCount} připravujeme`);
+      if (secondarySubjects.length) parts.push(`${secondarySubjects.length} připravujeme`);
       els.hubSummary.textContent = parts.join(' · ');
     }
 

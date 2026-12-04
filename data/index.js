@@ -29,6 +29,17 @@ window.PORTAL_SUBJECTS = [
     stav: 'ready'
   },
   {
+    id: 'stt',
+    zkratka: 'STT',
+    navLabel: 'STT',
+    nazev: 'Strojírenská technologie',
+    podnazev: 'Materiály · Slévání · Tváření · Obrábění · Svařování',
+    popis: 'Externí studijní web pro předmět Strojírenská technologie (STT) od Miroslava Šlaise.',
+    zdroj: 'miroslavslais.github.io/stt',
+    url: 'https://miroslavslais.github.io/stt',
+    stav: 'external'
+  },
+  {
     id: 'elektrotechnika',
     zkratka: 'ELT',
     navLabel: 'Elektrotechnika',
@@ -47,16 +58,5 @@ window.PORTAL_SUBJECTS = [
     popis: 'Kompletní zpracování 3 okruhů: číselné soustavy a datové typy, Booleova algebra, Karnaughovy mapy, sekvenční obvody, pracovní cyklus PLC, SIMATIC S7-1200, TIA Portal, časovače, čítače, PROFINET a HMI.',
     zdroj: 'Školní podklady AUT + SIMATIC S7-1200 (3 okruhy)',
     stav: 'ready'
-  },
-  {
-    id: 'stt',
-    zkratka: 'STT',
-    navLabel: 'STT',
-    nazev: 'Strojírenská technologie',
-    podnazev: 'Materiály · Slévání · Tváření · Obrábění · Svařování',
-    popis: 'Externí studijní web pro předmět Strojírenská technologie (STT) od Miroslava Šlaise.',
-    zdroj: 'miroslavslais.github.io/stt',
-    url: 'https://miroslavslais.github.io/stt',
-    stav: 'external'
   }
 ];
