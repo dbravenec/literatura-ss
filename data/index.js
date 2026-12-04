@@ -42,10 +42,10 @@ window.PORTAL_SUBJECTS = [
     id: 'elektrotechnika',
     zkratka: 'ELT',
     navLabel: 'Elektrotechnika',
-    nazev: 'Elektrotechnika a elektronika',
-    podnazev: 'DC/AC obvody · Pole · 3f soustava · Elektrické stroje',
-    popis: 'Kompletní zpracování 5 okruhů: stejnosměrné obvody, elektrostatika a kondenzátory, magnetismus a cívky, střídavé obvody RLC, výkon, 3f soustava, transformátor a elektrické stroje v KaTeX.',
-    zdroj: 'Školní podklady ELT (5 okruhů, 38 prezentací)',
+    nazev: 'Elektrotechnika',
+    podnazev: 'DC/AC obvody · Pole · Stroje · Elektrotechnická měření',
+    popis: 'Kompletní zpracování 6 okruhů: stejnosměrné a střídavé obvody RLC, elektrostatika, magnetismus, 3f soustava, elektrické stroje a teorie elektrotechnických měření (přístroje, metody, VA charakteristiky, usměrňovače, osciloskop) v KaTeX.',
+    zdroj: 'Školní podklady ELT + Elektrotechnická měření (6 okruhů)',
     stav: 'ready'
   },
   {

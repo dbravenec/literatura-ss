@@ -1,11 +1,12 @@
 /* ==========================================================================
-   SPŠ Mechatronika – Elektrotechnika a elektronika (ELT)
-   Zpracováno podle školních podkladů (_zdroje/Elektrotechnika, 38 prezentací):
+   SPŠ Mechatronika – Elektrotechnika (ELT)
+   Zpracováno podle školních podkladů (_zdroje/Elektrotechnika a _zdroje/Elektrotechnicka mereni):
    - Okruh 1: Stejnosměrné obvody a základy elektrotechniky
    - Okruh 2: Elektrostatické pole a kondenzátory
    - Okruh 3: Magnetické pole, indukce a cívky
    - Okruh 4: Střídavé obvody (R, L, C, RC, RL, RLC)
    - Okruh 5: Výkon, třífázová soustava, přenos energie a elektrické stroje
+   - Okruh 6: Elektrotechnická měření (teorie měření, přístroje, metody, VA, usměrňovače)
    ========================================================================== */
 
 window.ELEKTROTECHNIKA_DATA = [
@@ -927,6 +928,304 @@ window.ELEKTROTECHNIKA_DATA = [
               'Krokové motory: typy, režimy řízení (celý/půl/mikrokrok) a použití v mechatronice.'
             ],
             tip: 'Klasická otázka komise: „Proč asynchronní motor nemůže běžet při $s = 0$?“ Protože by vymizel relativní pohyb pole vůči rotoru, neindukovalo by se napětí ani proud v kotvě a zanikl by točivý moment.'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    dil: 6,
+    nazev: '6 · Elektrotechnická měření',
+    podnazev: 'Teorie měření, chyby a přístroje, měření U/I/R/Z, VA charakteristiky, usměrňovače a osciloskop',
+    kapitoly: [
+      {
+        id: 'elt6-zaklady-mereni',
+        nazev: 'Základní pojmy měření, chyby, třída přesnosti a měřicí přístroje',
+        podnazev: 'ELM 1 · Teorie měření a analogové vs. digitální přístroje',
+        definice: 'Měření je proces určení číselné hodnoty fyzikální veličiny jejím porovnáním s měřicí jednotkou. Související činnosti jsou kalibrování (zjištění odchylky), justování (seřízení odchylky), cejchování (úřední ověření) a zkoušení.',
+        body: [
+          {
+            nazev: 'Rozdělení měřicích metod',
+            popis: 'Podle podstaty: absolutní a porovnávací. Podle způsobu určení: přímé (odečet přímo na přístroji, např. ohmmetr) a nepřímé (výpočet z jiných změřených veličin). Podle funkce přístroje: výchylkové a nulové (můstky, kompenzátory).'
+          },
+          {
+            nazev: 'Druhy chyb měření a vlastní spotřeba',
+            popis: 'Soustavné (dány přístrojem nebo metodou – lze početně korigovat), nahodilé (nepravidelné vlivy – omezují se opakováním a průměrováním) a omyly (hrubé chyby obsluhy). Vlastní spotřeba přístroje ovlivňuje měřený obvod (odběr proudu u voltmetru, úbytek napětí u ampérmetru).'
+          },
+          {
+            nazev: 'Analogové měřicí soustavy',
+            popis: 'Magnetoelektrická (otočná cívka v poli permanentního magnetu – jen ss, lineární stupnice, vysoká přesnost, malá spotřeba), elektromagnetická/feromagnetická (otočné železo – ss i st efektivní hodnota, nelineární stupnice, odolná), elektrodynamická (pevná a pohyblivá cívka, $M_p \\sim I_1 I_2$ – wattmetry), indukční (jen st – elektroměry), elektrostatická (vysoká napětí bez spotřeby) a rezonanční (frekvence).'
+          },
+          {
+            nazev: 'Číselník, třída přesnosti a digitální multimetr',
+            popis: 'Na číselníku jsou značky druhu proudu ($=$, $\\sim$), měřicího systému, pracovní polohy, zkušebního napětí a třídy přesnosti (dovolená chyba v % z rozsahu). Digitální multimetr převádí napětí na šířku impulsu a čítá hodinové impulsy; má konstantní vysoký vstupní odpor ($1\\text{–}10\\,\\text{M}\\Omega$) bez chyby paralaxy.'
+          }
+        ],
+        vyhody: [
+          'Magnetoelektrická soustava: vysoká přesnost (tř. 0,5), lineární stupnice, nepatrná spotřeba ($1\\text{–}100\\,\\mu\\text{W}$)',
+          'Digitální multimetry: snadný odečet bez paralaxy, konstantní vysoký vstupní odpor nezávislý na rozsahu'
+        ],
+        nevyhody: [
+          'Magnetoelektrická soustava měří bez usměrňovače jen ss veličiny a je citlivá na přetížení',
+          'Feromagnetická soustava má nelineární stupnici, větší spotřebu a při ss chybu vlivem hystereze'
+        ],
+        vzorce: [
+          {
+            nazev: 'Absolutní, relativní a procentní chyba měření',
+            latex: '\\Delta a = N - S, \\qquad \\Delta_r = \\frac{\\Delta a}{S} = \\frac{N - S}{S}, \\qquad \\delta_s = \\frac{N - S}{S}\\cdot 100\\,\\%',
+            popis: '$N$ naměřená hodnota, $S$ skutečná (správná) hodnota.'
+          },
+          {
+            nazev: 'Konstanta měřicího přístroje a citlivost',
+            latex: 'K = \\frac{M}{\\alpha_{\\max}}, \\qquad K_p = n\\cdot K, \\qquad C = \\frac{1}{K} = \\frac{\\alpha_{\\max}}{M}',
+            popis: '$M$ měřicí rozsah, $\\alpha_{\\max}$ počet dílků stupnice, $n$ násobek zvětšení rozsahu příslušenstvím.'
+          }
+        ],
+        maturita: [
+          {
+            id: 'mat-elm-zaklady',
+            nazev: 'Chyby měření, třída přesnosti a analogové měřicí systémy',
+            okruh: 'ELT 6 · Elektrotechnická měření',
+            shrnuti: 'Klasifikace měřicích metod a chyb, značky na přístrojích a porovnání hlavních analogových soustav s digitálním multimetrem.',
+            osnova: [
+              'Definice měření, kalibrace, justování, cejchování; metody přímé/nepřímé a výchylkové/nulové.',
+              'Chyby soustavné, nahodilé a omyly; absolutní, relativní a procentní chyba.',
+              'Porovnání magnetoelektrické, feromagnetické, elektrodynamické a indukční soustavy.',
+              'Údaje na číselníku (třída přesnosti, poloha, zkušební napětí) a princip digitálního voltmetru.'
+            ],
+            tip: 'Zdůrazni rozdíl mezi magnetoelektrickým systémem (jen ss, lineární stupnice, malá spotřeba) a feromagnetickým (ss i st efektivní hodnota, nelineární stupnice, odolný).'
+          }
+        ]
+      },
+      {
+        id: 'elt6-mereni-u-i',
+        nazev: 'Měření elektrického napětí a proudu',
+        podnazev: 'ELM 2 · Voltmetr, ampérmetr, MTP/MTN a klešťový ampérmetr',
+        definice: 'Měření napětí (voltmetr) a proudu (ampérmetr) musí co nejméně ovlivňovat poměry v obvodu. Pro velké rozsahy se v DC používají předřadníky a bočníky, v AC silnoproudu měřicí transformátory napětí (MTN) a proudu (MTP).',
+        body: [
+          {
+            nazev: 'Voltmetr a ampérmetr – zapojení a vnitřní odpor',
+            popis: 'Voltmetr se zapojuje vždy paralelně a má mít co největší vnitřní odpor ($R_V \\to \\infty$; digitální $1\\text{–}10\\,\\text{M}\\Omega$). Ampérmetr se zapojuje vždy sériově a má mít co nejmenší vnitřní odpor ($R_A \\to 0\\,\\Omega$). Zvětšení rozsahu: sériový předřadník $R_p$ (V), paralelní bočník $R_B$ (A).'
+          },
+          {
+            nazev: 'Měřicí transformátory napětí (MTN) a proudu (MTP)',
+            popis: 'Používají se jen v AC obvodech pro velké proudy a vysoká napětí (galvanické oddělení a bezpečnost). MTN má normované sekundární napětí $U_{2N} = 100\\,\\text{V}$ (výjimečně $110\\,\\text{V}$); MTP má normovaný sekundární proud $I_{2N} = 5\\,\\text{A}$ nebo $1\\,\\text{A}$.'
+          },
+          {
+            nazev: 'Klešťový ampérmetr a Hallova sonda',
+            popis: 'Měří proud bez rozpojení obvodu (rozevírací jádro obepne vodič). Klasické transformátorové kleště měří jen AC proud; kleště s Hallovou sondou měří i DC proud.'
+          }
+        ],
+        zasady: [
+          'Před měřením nastavit vždy největší rozsah a postupně jej snižovat; ampérmetr se nesmí nikdy připojit paralelně na zdroj (zkrat!).',
+          'Sekundární vinutí MTN i MTP musí být jednopólově uzemněno. Sekundár MTP se za provozu nesmí nikdy rozpojit (hrozí nebezpečné přepětí), sekundár MTN se nesmí zkratovat.',
+          'Magnetoelektrický přístroj s usměrňovačem je cejchován v efektivní hodnotě pro sinusový průběh – u nesinusových signálů vzniká chyba tvaru.'
+        ],
+        vyhody: [
+          'MTP/MTN zajišťují galvanické oddělení od VN, malé ztráty a možnost umístit měřidlo daleko od vodiče',
+          'Klešťový ampérmetr umožňuje měření za provozu bez rozpojení obvodu'
+        ],
+        nevyhody: [
+          'MTP/MTN fungují jen pro střídavý proud a vnášejí chybu převodu i fázovou chybu',
+          'Klešťový ampérmetr má nižší přesnost než klasický sériový ampérmetr'
+        ],
+        vzorce: [
+          {
+            nazev: 'Předřadník voltmetru ($R_p$) a bočník ampérmetru ($R_B$)',
+            latex: 'R_p = R_V\\,(n - 1) \\;\\left(n = \\frac{U}{U_V}\\right), \\qquad R_B = \\frac{R_A}{n - 1} \\;\\left(n = \\frac{I}{I_A}\\right)',
+            popis: '$R_V, R_A$ vnitřní odpory měřidel, $n$ násobek rozšíření měřicího rozsahu.'
+          },
+          {
+            nazev: 'Převody MTN, MTP a Hallovo napětí',
+            latex: 'k_U = \\frac{U_{1N}}{U_{2N}}, \\; U_1 = k_U U_2, \\qquad k_I = \\frac{I_{1N}}{I_{2N}}, \\; I_1 = k_I I_2, \\qquad U_H = k\\,I\\,B',
+            popis: '$k_U, k_I$ jmenovité převody měřicích transformátorů; $U_H$ napětí Hallovy sondy.'
+          }
+        ],
+        maturita: [
+          {
+            id: 'mat-elm-u-i',
+            nazev: 'Měření napětí a proudu, zvětšování rozsahů a měřicí transformátory',
+            okruh: 'ELT 6 · Elektrotechnická měření',
+            shrnuti: 'Zapojení V-metru a A-metru, návrh předřadníku a bočníku, bezpečnostní pravidla MTP/MTN a princip klešťového ampérmetru.',
+            osnova: [
+              'Zapojení a požadavky na vnitřní odpor voltmetru ($R_V \\to \\infty$) a ampérmetru ($R_A \\to 0$).',
+              'Výpočet předřadníku $R_p$ a bočníku $R_B$.',
+              'Měřicí transformátory MTN ($100\\,\\text{V}$) a MTP ($5\\,\\text{A} / 1\\,\\text{A}$) a klíčové bezpečnostní zásady.',
+              'Klešťový ampérmetr (AC transformátorový vs. DC/AC s Hallovou sondou).'
+            ],
+            tip: 'Klasická maturitní dvojice bezpečnostních otázek: nikdy nerozpojovat sekundár MTP (vznikne vysoké přepětí a přesycení jádra) a nikdy nezkratovat sekundár MTN!'
+          }
+        ]
+      },
+      {
+        id: 'elt6-mereni-r-z',
+        nazev: 'Měření elektrického odporu, impedance, L a C',
+        podnazev: 'ELM 3 · Ohmova metoda, můstky, izolace a AC měření',
+        definice: 'Elektrické odpory se měří v rozsahu $10^{-6}\\,\\Omega$ až $10^{14}\\,\\Omega$ (malé do $1\\,\\Omega$, střední $1\\,\\Omega\\text{–}10^6\\,\\Omega$, velké nad $10^6\\,\\Omega$) přímými, nepřímými (Ohmova metoda), porovnávacími nebo přesnými můstkovými metodami.',
+        body: [
+          {
+            nazev: 'Přímé měření ohmmetrem',
+            popis: 'Analogový ohmmetr (baterie + měřidlo, nutnost seřízení elektrické nuly při zkratu) nebo digitální ohmmetr (měří úbytek napětí při konstantním proudu). Měří se zásadně při vypnutém napájení mimo obvod.'
+          },
+          {
+            nazev: 'Nepřímá Ohmova metoda (malé vs. velké odpory)',
+            popis: 'Pro malé odpory ($R_x \\ll R_V$) připojujeme voltmetr přímo paralelně k $R_x$ (měří přesné napětí). Pro velké odpory ($R_x \\gg R_A$) připojujeme ampérmetr přímo do série s $R_x$ (měří přesný proud). Pro velmi malé odpory se užívá čtyřsvorkové zapojení (vyloučí odpor přívodů).'
+          },
+          {
+            nazev: 'Můstkové (nulové) metody a měření izolace/zemnění',
+            popis: 'Wheatstoneův můstek (střední odpory $0{,}1\\,\\Omega\\text{–}10^6\\,\\Omega$, přesnost až $\\pm 0{,}06\\,\\%$, v rovnováze teče indikátorem nulový proud $I_G = 0$). Thomsonův můstek (přesné měření malých odporů). Izolační odpory se měří vysokým ss napětím ($500\\text{–}5000\\,\\text{V}$, odečet po 1 min); zemní odpor s pomocnými sondami.'
+          },
+          {
+            nazev: 'Měření impedance, indukčnosti L a kapacity C v AC',
+            popis: 'VA metodou změříme $Z = U_{\\text{stř}}/I_{\\text{stř}}$; u cívky navíc ss proudem změříme činný odpor vinutí $R$ a vypočteme $X_L$ a $L$. Přesněji střídavými můstky (Maxwellův-Wienův, Owenův).'
+          }
+        ],
+        vyhody: [
+          'Wheatstoneův můstek: velmi vysoká přesnost díky nulovému odběru indikátoru v rovnováze',
+          'Ohmova metoda: umožňuje měřit odpor za provozního zatížení (vliv proudu a teploty)'
+        ],
+        nevyhody: [
+          'Ohmmetr: nižší přesnost a nutnost odpojit součástku od napájení',
+          'Ohmova metoda: chyba vlastní spotřeby měřidel vyžadující správnou volbu zapojení nebo korekci'
+        ],
+        vzorce: [
+          {
+            nazev: 'Ohmova metoda s korekcí vlastní spotřeby',
+            latex: 'R_x = \\frac{U}{I_A - \\frac{U}{R_V}} \\;(\\text{malé }R), \\qquad R_x = \\frac{U_V}{I} - R_A \\;(\\text{velké }R)',
+            popis: 'Korekce odčítá proud tekoucí voltmetrem (u malých $R$) nebo odpor ampérmetru (u velkých $R$).'
+          },
+          {
+            nazev: 'Wheatstoneův můstek a porovnávací metoda',
+            latex: 'R_1 R_4 = R_2 R_3 \\implies R_x = R_2\\frac{R_3}{R_4}, \\qquad R_x = R_N\\frac{U_x}{U_N}',
+            popis: 'Rovnovážná podmínka Wheatstoneova můstku (při $I_G = 0$).'
+          },
+          {
+            nazev: 'VA metoda pro indukčnost $L$ a kapacitu $C$',
+            latex: 'Z = \\frac{U_{\\text{stř}}}{I_{\\text{stř}}}, \\quad X_L = \\sqrt{Z^2 - R^2}, \\quad L = \\frac{X_L}{2\\pi f}, \\qquad C = \\frac{I}{2\\pi f U}',
+            popis: 'Činný odpor cívky $R = U_{\\text{ss}}/I_{\\text{ss}}$ se musí změřit stejnosměrným proudem.'
+          }
+        ],
+        maturita: [
+          {
+            id: 'mat-elm-odpor',
+            nazev: 'Metody měření odporu (Ohmova metoda, můstky) a impedance',
+            okruh: 'ELT 6 · Elektrotechnická měření',
+            shrnuti: 'Dvě varianty Ohmovy metody, Wheatstoneův a Thomsonův můstek, měření izolačního odporu a určení $L, C$ v AC.',
+            osnova: [
+              'Rozdělení odporů dle velikosti a přímé měření ohmmetrem (pravidlo odpojeného napájení).',
+              'Nepřímá Ohmova metoda – schéma pro malé vs. velké odpory, korekce vlastní spotřeby, čtyřsvorkové měření.',
+              'Wheatstoneův (střední $R$) a Thomsonův (malé $R$) můstek.',
+              'Měření izolačních/zemních odporů a měření $Z, L, C$ v AC obvodu.'
+            ],
+            tip: 'Pamatuj jednoduché pravidlo pro Ohmovu metodu: u malého odporu chci změřit přesně malé napětí (voltmetr přímo na $R_x$); u velkého odporu chci změřit přesně malý proud (ampérmetr přímo u $R_x$).'
+          }
+        ]
+      },
+      {
+        id: 'elt6-va-charakteristiky',
+        nazev: 'Teorie měření voltampérových (VA) charakteristik',
+        podnazev: 'ELM 4 · Teorie: rezistor, žárovka, Si/Schottkyho/Zenerova dioda a LED',
+        definice: 'Voltampérová charakteristika je grafická závislost proudu protékajícího dvojpólem na přiloženém napětí $I = f(U)$. Při měření bod po bodu za ustálených ss podmínek získáváme statickou VA charakteristiku.',
+        body: [
+          {
+            nazev: 'Lineární rezistor vs. nelineární žárovka',
+            popis: 'Lineární rezistor má přímkovou charakteristiku procházející počátkem se strmostí $1/R$. U žárovky roste teplota wolframového vlákna a s ní odpor ($11\\text{–}13\\times$ vyšší než za studena) → křivka se ohýbá a její strmost s napětím klesá.'
+          },
+          {
+            nazev: 'Polovodičová dioda (propustný a závěrný směr)',
+            popis: 'Jeden PN přechod (anoda A = P, katoda K = N). V propustném směru ($+$ na A) po překročení prahového napětí ($U_T \\approx 0{,}65\\,\\text{V}$ u Si, nižší u Ge) proud strmě roste. V závěrném směru teče jen nepatrný proud minoritních nosičů ($<1\\,\\mu\\text{A}$ u Si). Nesmí se překročit max. závěrné napětí, max. proud a ztrátový výkon.'
+          },
+          {
+            nazev: 'Speciální diody: Schottkyho, Zenerova a LED',
+            popis: 'Schottkyho dioda (kov–polovodič): rychlá (spínané zdroje), nižší úbytek napětí než Si, ale větší závěrný proud a menší závěrné napětí. Zenerova dioda: využívá nedestruktivní průraz v závěrném směru při Zenerově napětí $U_Z$ → stabilizace napětí. LED: vyzařuje světlo, vyšší prahové napětí ($1{,}6\\,\\text{V}$ červená, $3{,}3\\text{–}3{,}6\\,\\text{V}$ bílá), nízká závěrná odolnost, musí se napájet přes proudové omezení.'
+          }
+        ],
+        zasady: [
+          'Měření vychází z nepřímé Ohmovy metody (nastavitelný ss zdroj + voltmetr + ampérmetr).',
+          'Při měření nelineárních prvků se strmým nárůstem proudu (diody, LED, Zenerova dioda) je nutný omezovací sériový rezistor nebo zdroj proudu, jinak dojde ke zničení součástky.'
+        ],
+        vzorce: [
+          {
+            nazev: 'Lineární charakteristika a ztrátový výkon dvojpólu',
+            latex: 'I = \\frac{1}{R}\\cdot U, \\qquad P = U\\cdot I',
+            popis: 'Strmost přímky rezistoru je $1/R$; u diod hlídáme mezní ztrátový výkon pouzdra $P_{\\max}$.'
+          }
+        ],
+        maturita: [
+          {
+            id: 'mat-elm-va',
+            nazev: 'Voltampérové charakteristiky pasivních a polovodičových prvků',
+            okruh: 'ELT 6 · Elektrotechnická měření',
+            shrnuti: 'Tvary statických VA charakteristik rezistoru, žárovky, Si, Schottkyho, Zenerovy a LED diody a zásady jejich měření.',
+            osnova: [
+              'Definice statické VA charakteristiky $I = f(U)$ a zásada proudové ochrany při měření diod.',
+              'Rezistor (přímka se strmostí $1/R$) vs. žárovka (ohřev wolframu, zakřivení).',
+              'Křemíková dioda: propustný směr ($U_T \\approx 0{,}65\\,\\text{V}$), závěrný směr, mezní hodnoty.',
+              'Porovnání Schottkyho diody (rychlá, nízký úbytek), Zenerovy diody (stabilizace v III. kvadrantu) a LED.'
+            ],
+            tip: 'Uměj načrtnout do jednoho grafu všechny 4 diody – zejména Zenerovu diodu se strmým zlomem v III. kvadrantu při $U_Z$ a vyšší prahové napětí LED v I. kvadrantu.'
+          }
+        ]
+      },
+      {
+        id: 'elt6-usmernovace-osciloskop',
+        nazev: 'Teorie usměrňovačů, měření výkonu a osciloskop',
+        podnazev: 'ELM 5 · Teorie: jednocestný/Graetzův usměrňovač, filtrace, wattmetr a osciloskop',
+        definice: 'Diodový usměrňovač přeměňuje střídavé napětí na tepavé stejnosměrné napětí (základ napájecích zdrojů). Osciloskop zobrazuje časový průběh napěťových signálů; wattmetr a indukční elektroměr měří výkon a elektrickou práci.',
+        body: [
+          {
+            nazev: 'Jednocestný a dvoucestný (Graetzův) usměrňovač',
+            popis: 'Jednocestný (1 dioda): propouští jen jednu půlvlnu ($f_{\\text{výst}} = f_{\\text{vst}}$), silné zvlnění. Dvoucestný můstkový – Graetzův (4 diody): využívá obě půlvlny ($f_{\\text{výst}} = 2 f_{\\text{vst}}$), dvojnásobná ss složka, ale úbytek na 2 diodách a nemá společnou zem vstupu a výstupu. Dvoucestný se 2 diodami vyžaduje transformátor se středovou odbočkou.'
+          },
+          {
+            nazev: 'Filtrace kondenzátorem a diodový omezovač',
+            popis: 'Paralelní filtrační (elektrolytický) kondenzátor dodává proud zátěži v poklesech půlvln, zvyšuje střední hodnotu $U_{AV}$ a zmenšuje zvlnění $\\Delta U = U_{\\max} - U_{\\min}$. Diodový omezovač ořezává špičky signálu na definovanou úroveň.'
+          },
+          {
+            nazev: 'Měření výkonu (wattmetr) a práce (indukční elektroměr)',
+            popis: 'Činný výkon měří elektrodynamický wattmetr (svorky s tečkou se spojují na přívodu od zdroje). Indukční elektroměr pracuje jako asynchronní motor s hliníkovým kotoučem a brzdným magnetem; otáčky jsou úměrné výkonu (konstanta udává otáčky na $1\\,\\text{kWh}$).'
+          },
+          {
+            nazev: 'Osciloskop – princip a zásady měření',
+            popis: 'Analogový osciloskop má vakuovou Braunovu obrazovku (katoda, Wehneltův válec, vychylovací destičky X a Y), Y-zesilovač a časovou základnu (pilové napětí na osu X). Má vysoký vstupní odpor ($1\\,\\text{M}\\Omega$, se sondou $10:1$ pak $10\\,\\text{M}\\Omega$).'
+          }
+        ],
+        zasady: [
+          'Běžný osciloskop měří napětí proti společné zemi (kostře) – u Graetzova můstku proto nelze současně měřit vstup i výstup bez oddělovacího transformátoru nebo izolovaných vstupů!',
+          'U filtračního elektrolytického kondenzátoru je nutné striktně dodržet polaritu.'
+        ],
+        vyhody: [
+          'Graetzův usměrňovač: využívá obě půlvlny, dvojnásobná frekvence zvlnění (stačí menší filtrační kondenzátor) a symetrické zatížení transformátoru'
+        ],
+        nevyhody: [
+          'Graetzův usměrňovač: dvojnásobný úbytek napětí (2 diody v sérii) a chybějící společná zem vstupu a výstupu',
+          'Jednocestný usměrňovač: velké zvlnění a nesymetrické zatížení transformátoru ss složkou'
+        ],
+        vzorce: [
+          {
+            nazev: 'Efektivní a střední hodnota usměrněného napětí (bez filtrace)',
+            latex: '\\text{Jednocestný: } U_{EF} = \\frac{U_M}{2}, \\; U_{AV} = \\frac{U_M}{\\pi} \\qquad \\text{Dvoucestný: } U_{EF} = \\frac{U_M}{\\sqrt{2}}, \\; U_{AV} = \\frac{2 U_M}{\\pi}',
+            popis: 'U čistého sinusu je $U_{AV} = 0$; zvlnění po filtraci $\\Delta U = U_{\\max} - U_{\\min}$.'
+          },
+          {
+            nazev: 'Odečet napětí a frekvence z obrazovky osciloskopu',
+            latex: 'U_{\\text{šš}} = d_Y\\cdot K_{VZ}, \\qquad U_{\\max} = \\frac{U_{\\text{šš}}}{2}, \\qquad T = d_X\\cdot K_{\\text{ČZ}}, \\qquad f = \\frac{1}{T}',
+            popis: '$d_Y, d_X$ počet dílků na svislé a vodorovné ose, $K_{VZ}$ citlivost ($\\text{V/dílek}$), $K_{\\text{ČZ}}$ časová základna ($\\text{s/dílek}$).'
+          }
+        ],
+        maturita: [
+          {
+            id: 'mat-elm-usmernovace',
+            nazev: 'Diodové usměrňovače, filtrace kondenzátorem a měření osciloskopem',
+            okruh: 'ELT 6 · Elektrotechnická měření',
+            shrnuti: 'Porovnání jednocestného a dvoucestného usměrňovače, funkce filtračního kondenzátoru, wattmetr/elektroměr a odečet na osciloskopu.',
+            osnova: [
+              'Efektivní ($U_{EF}$) vs. střední ($U_{AV}$) hodnota časově proměnného signálu.',
+              'Jednocestný vs. Graetzův usměrňovač vs. dvoucestný se středovou odbočkou (schémata, výstupní frekvence, úbytky).',
+              'Vyhlazování kondenzátorem a definice zvlnění $\\Delta U$.',
+              'Princip osciloskopu, odečet $U_{\\text{šš}}$ a $f$ z rastru a problém společné země u Graetzova můstku.'
+            ],
+            tip: 'Pamatuj si chyták s osciloskopem: zemní svorky kanálů CH1 a CH2 jsou uvnitř osciloskopu propojené s ochranným vodičem PE – zapojení obou zemí na různá místa Graetzova můstku způsobí zkrat diody!'
           }
         ]
       }
