@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="cs" data-theme="dark">
+<html lang="cs" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SPŠ Mechatronika – Studijní portál</title>
-  <meta name="description" content="Víceoborový studijní portál SPŠ a VOŠ Brno, Sokolská (obor Mechatronika) – Český jazyk a literatura (Didaktis + maturita 2026/2027) a Stavba a provoz strojů (SPS I–III) se vzorci v KaTeX.">
-  <meta name="theme-color" content="#111315">
+  <meta name="description" content="Víceoborový studijní portál SPŠ a VOŠ Brno, Sokolská (obor Mechatronika) – Čeština, SPS, Elektrotechnika, Automatizace a STT se vzorci v KaTeX.">
+  <meta name="theme-color" content="#fbf8f3">
   <link rel="manifest" href="./manifest.json?v=4">
   <link rel="shortcut icon" href="./favicon.ico?v=4">
   <link rel="icon" href="./icons/favicon-32.png?v=4" type="image/png" sizes="32x32">
@@ -27,8 +27,11 @@
       } catch (e) { /* localStorage nemusí být dostupné */ }
     })();
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Quicksand:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="./style.css?v=20261204-5">
+  <link rel="stylesheet" href="./style.css?v=20261204-6">
 </head>
 <body data-route="home">
   <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
@@ -98,10 +101,31 @@
              POHLED 1: ÚVODNÍ ROZCESTNÍK (HUB)
              =============================================================== -->
         <section class="portal-view" id="view-home" aria-labelledby="hub-title">
-          <div class="hub-hero">
-            <p class="hub-kicker">SPŠ a VOŠ Brno, Sokolská, p. o. · Obor Mechatronika</p>
-            <h1 id="hub-title">SPŠ Mechatronika – Studijní portál</h1>
-            <p class="hub-lead">Přehledné maturitní a studijní podklady na jednom místě. Funguje plně offline jako PWA, ukládá váš pokrok i poznámky přímo v prohlížeči.</p>
+          <div class="hub-top-header">
+            <div>
+              <p class="hub-kicker">SPŠ a VOŠ Brno, Sokolská, p. o. · Obor Mechatronika</p>
+              <h1 id="hub-title">SPŠ Mechatronika</h1>
+            </div>
+            <button type="button" class="hub-about-link" data-nav-route="feedback">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>O projektu &amp; Zpětná vazba</span>
+            </button>
+          </div>
+
+          <div class="hub-hero-card">
+            <div class="hub-ticker" aria-label="Novinky portálu">
+              <span class="hub-ticker-tag">INFO</span>
+              <span class="hub-ticker-text">Přidána Automatizace (S7-1200), Elektrotechnická měření a 21 SVG vizualizací · Funguje offline jako PWA</span>
+            </div>
+            <div class="hub-hero-body">
+              <div class="hub-hero-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+              </div>
+              <div class="hub-hero-copy">
+                <h2>Studijní a maturitní portál pro obor Mechatronika</h2>
+                <p>Přehledy učiva, vzorce v typografické kvalitě KaTeX, technické vizualizace a maturitní karty s vlastními poznámkami. Pokrok se ukládá automaticky v prohlížeči.</p>
+              </div>
+            </div>
           </div>
 
           <div class="hub-section-head">
@@ -110,14 +134,6 @@
           </div>
 
           <div class="hub-grid" id="hub-subjects"></div>
-
-          <section class="hub-feedback-banner" aria-labelledby="hub-fb-title">
-            <div>
-              <h3 id="hub-fb-title">Našli jste chybu ve vzorci nebo chcete doplnit téma?</h3>
-              <p>Nahlaste chybu v učivu, navrhněte nové maturitní téma nebo pošlete nápad přes GitHub Issue či zkopírovanou zprávu na Discord.</p>
-            </div>
-            <button type="button" class="btn btn-accent" data-nav-route="feedback">Otevřít zpětnou vazbu →</button>
-          </section>
         </section>
 
         <!-- ===============================================================
@@ -279,60 +295,78 @@
         </section>
 
         <!-- ===============================================================
-             POHLED 6: ZPĚTNÁ VAZBA (FEEDBACK)
+             POHLED 6: O PROJEKTU & ZPĚTNÁ VAZBA (inspirováno STT o-projektu)
              =============================================================== -->
         <section class="portal-view" id="view-feedback" aria-labelledby="feedback-title" hidden>
-          <section class="intro" aria-labelledby="feedback-title">
-            <h1 id="feedback-title">Zpětná vazba</h1>
-            <p>Nahlášení chyby v látce či vzorci, návrh na doplnění maturitního tématu nebo nápad na novou funkci portálu. Web běží staticky na GitHub Pages – podnět můžete odeslat jedním kliknutím jako <strong>GitHub Issue</strong>, nebo jej zkopírovat a poslat na <strong>Discord / do zprávy</strong>.</p>
-          </section>
+          <div class="hub-top-header">
+            <div>
+              <p class="hub-kicker">SPŠ Mechatronika · O projektu</p>
+              <h1 id="feedback-title">O projektu a zpětná vazba</h1>
+            </div>
+          </div>
 
-          <form class="feedback-card" id="feedback-form" novalidate>
-            <div class="feedback-grid">
+          <div class="about-grid">
+            <article class="about-card">
+              <h2>O studijním portálu</h2>
+              <p>Portál <strong>SPŠ Mechatronika</strong> sdružuje přehledné zápisy, maturitní rozbory, vzorce v typografické kvalitě <strong>KaTeX</strong> a technické vizualizace pro studenty SPŠ a VOŠ Brno, Sokolská.</p>
+              <p>Celý web funguje jako statická progresivní webová aplikace (<strong>PWA</strong>) na GitHub Pages — po prvním načtení funguje i bez připojení k internetu a ukládá váš pokrok, poznámky i maturitní seznam přímo v prohlížeči.</p>
+              <ul class="about-list">
+                <li><strong>Čeština:</strong> osnova Didaktis 1.–4. roč., rozbory děl SPŠ Sokolská 2026/2027, kartičky, časová osa a sestavovač 20 maturitních knih.</li>
+                <li><strong>SPS:</strong> kompletní skripta SPS I–III (Součásti, Převody a mechanismy, Strojní zařízení).</li>
+                <li><strong>Elektrotechnika:</strong> 6 okruhů (DC/AC obvody, pole, 3f soustava, elektrické stroje a teorie elektrotechnických měření).</li>
+                <li><strong>Automatizace:</strong> číselné soustavy, datové typy, Booleova algebra, Karnaughovy mapy, sekvenční obvody a PLC SIMATIC S7-1200.</li>
+                <li><strong>STT:</strong> přímý odkaz na interaktivní výuku Strojírenské technologie od Miroslava Šlaise.</li>
+              </ul>
+            </article>
+
+            <form class="feedback-card stt-feedback-card" id="feedback-form" novalidate>
+              <h3>Zpětná vazba a nápady</h3>
+              <p class="fb-subtitle">Našel jsi chybu, nebo máš nápad na vylepšení? Napiš mi.</p>
+
+              <div class="fb-cat-group" id="fb-cat-group" role="group" aria-label="Kategorie zpětné vazby">
+                <button type="button" class="fb-cat-btn" data-fb-cat="Bug" aria-pressed="false">Bug</button>
+                <button type="button" class="fb-cat-btn is-active" data-fb-cat="Nápad" aria-pressed="true">Nápad</button>
+                <button type="button" class="fb-cat-btn" data-fb-cat="Pochvala" aria-pressed="false">Pochvala</button>
+              </div>
+
+              <div class="fb-row-inline">
+                <label class="field">
+                  <span class="sr-only">Předmět</span>
+                  <select id="fb-subject" aria-label="Předmět">
+                    <option value="Obecné / Web">Předmět: Obecné / Web</option>
+                    <option value="Čeština">Předmět: Čeština</option>
+                    <option value="SPS">Předmět: SPS</option>
+                    <option value="Elektrotechnika">Předmět: Elektrotechnika</option>
+                    <option value="Automatizace">Předmět: Automatizace</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span class="sr-only">Jméno nebo přezdívka</span>
+                  <input type="text" id="fb-author" placeholder="Jméno / přezdívka (volitelné)" autocomplete="nickname">
+                </label>
+              </div>
+
               <label class="field">
-                <span>Předmět</span>
-                <select id="fb-subject">
-                  <option value="Čeština">Čeština (Literatura)</option>
-                  <option value="SPS">SPS (Stavba a provoz strojů)</option>
-                  <option value="Elektrotechnika">Elektrotechnika</option>
-                  <option value="Automatizace">Automatizace</option>
-                  <option value="Obecné / Web">Obecné / Web</option>
-                </select>
+                <span class="sr-only">Popis podnětu</span>
+                <textarea id="fb-body" class="note-textarea fb-textarea" rows="5" required placeholder="Popiš chybu nebo nápad…"></textarea>
               </label>
 
-              <label class="field">
-                <span>Typ podnětu</span>
-                <select id="fb-type">
-                  <option value="Chyba v učivu">Chyba v učivu / vzorci</option>
-                  <option value="Chybějící látka">Chybějící látka / téma</option>
-                  <option value="Návrh na vylepšení">Návrh na vylepšení webu</option>
-                </select>
-              </label>
-            </div>
+              <p class="fb-error" id="fb-error" role="alert" hidden></p>
 
-            <label class="field">
-              <span>Popis podnětu <span class="req" aria-hidden="true">*</span></span>
-              <textarea id="fb-body" class="note-textarea" rows="5" required placeholder="Popište prosím, v jaké kapitole je chyba, co opravit nebo jakou funkci/téma doplnit…"></textarea>
-            </label>
+              <button type="submit" class="fb-submit-btn" id="fb-github-btn">Odeslat</button>
 
-            <label class="field">
-              <span>Jméno nebo přezdívka (volitelné)</span>
-              <input type="text" id="fb-author" placeholder="Např. Honza 4.M nebo přezdívka na Discordu" autocomplete="nickname">
-            </label>
+              <div class="fb-secondary-row">
+                <button type="button" class="btn btn-sm" id="fb-copy-btn">Zkopírovat pro Discord / zprávu</button>
+                <span class="copy-feedback" id="fb-copy-status" aria-live="polite"></span>
+              </div>
 
-            <p class="fb-error" id="fb-error" role="alert" hidden></p>
-
-            <div class="feedback-actions">
-              <button type="submit" class="btn btn-accent" id="fb-github-btn">Otevřít předvyplněný GitHub Issue ↗</button>
-              <button type="button" class="btn" id="fb-copy-btn">Zkopírovat zprávu pro Discord / zprávu</button>
-              <span class="copy-feedback" id="fb-copy-status" aria-live="polite"></span>
-            </div>
-
-            <details class="fb-preview">
-              <summary>Náhled vygenerované zprávy</summary>
-              <pre id="fb-preview-text"></pre>
-            </details>
-          </form>
+              <details class="fb-preview">
+                <summary>Náhled zprávy (GitHub Issue / Discord)</summary>
+                <pre id="fb-preview-text"></pre>
+              </details>
+            </form>
+          </div>
         </section>
 
         <footer class="site-footer">
@@ -496,13 +530,13 @@
 
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-  <script src="./data/index.js?v=20261204-5"></script>
-  <script src="./data/literatura.js?v=20261204-5"></script>
-  <script src="./data/sps.js?v=20261204-5"></script>
-  <script src="./data/elektrotechnika.js?v=20261204-5"></script>
-  <script src="./data/automatizace.js?v=20261204-5"></script>
-  <script src="./visuals.js?v=20261204-5"></script>
-  <script src="./app.js?v=20261204-5"></script>
-  <script src="./portal.js?v=20261204-5"></script>
+  <script src="./data/index.js?v=20261204-6"></script>
+  <script src="./data/literatura.js?v=20261204-6"></script>
+  <script src="./data/sps.js?v=20261204-6"></script>
+  <script src="./data/elektrotechnika.js?v=20261204-6"></script>
+  <script src="./data/automatizace.js?v=20261204-6"></script>
+  <script src="./visuals.js?v=20261204-6"></script>
+  <script src="./app.js?v=20261204-6"></script>
+  <script src="./portal.js?v=20261204-6"></script>
 </body>
 </html>

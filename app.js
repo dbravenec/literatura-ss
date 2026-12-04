@@ -15,7 +15,7 @@
 
   const THEMES = ['dark', 'light', 'sepia'];
   const THEME_LABELS = { dark: 'Tmavý', light: 'Světlý', sepia: 'Sépie' };
-  const THEME_COLORS = { dark: '#111315', light: '#f8f9fa', sepia: '#f4efe6' };
+  const THEME_COLORS = { dark: '#13110e', light: '#fbf8f3', sepia: '#f4efe6' };
 
   const VIEWS = ['default', 'compact', 'reading'];
   const VIEW_LABELS = { default: 'Výchozí', compact: 'Kompaktní', reading: 'Čtecí' };
@@ -1743,7 +1743,7 @@
   /* --- Start ------------------------------------------------------------- */
 
   function init() {
-    applyTheme(storage.get(KEY_THEME) || 'dark');
+    applyTheme(storage.get(KEY_THEME) || 'light');
     applyView(storage.get(KEY_VIEW) || 'default');
     if (!DATA.length) {
       els.chapters.innerHTML = '<p class="empty-state">Data učiva se nepodařilo načíst (soubor data/literatura.js).</p>';

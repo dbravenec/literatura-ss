@@ -3175,3 +3175,552 @@ body[data-route="automatizace"] {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   Designový systém inspirovaný miroslavslais.github.io/STT
+   Teplý krémový papír (#fbf8f3), Quicksand + IBM Plex Sans/Mono,
+   pastelové ikonové dlaždice, jemné stíny a STT zpětná vazba.
+   ========================================================================== */
+
+:root {
+  --bg: #13110e;
+  --surface: #1b1814;
+  --surface-2: #24201a;
+  --border: #332d25;
+  --border-strong: #463e33;
+  --text: #f3ede4;
+  --muted: #a89e8f;
+  --accent: #d97a41;
+  --accent-text: #f09e67;
+  --accent-bg: #2c2017;
+
+  --font: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Quicksand", "IBM Plex Sans", -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 18px;
+  --radius-sm: 10px;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-hover: 0 10px 26px -12px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="light"] {
+  --bg: #fbf8f3;
+  --surface: #ffffff;
+  --surface-2: #f6f1e9;
+  --border: #e5ded2;
+  --border-strong: #d8cebe;
+  --text: #231d16;
+  --muted: #6b6255;
+  --accent: #b0561f;
+  --accent-text: #964516;
+  --accent-bg: #f6e3d3;
+  --err: #bd3c30;
+  --err-bg: #fdece9;
+  --mark-bg: #fbe2a4;
+  --mark-text: #231d16;
+  --backdrop: rgba(35, 29, 22, 0.42);
+  --shadow-card: 0 1px 3px rgba(35, 29, 22, 0.06);
+  --shadow-hover: 0 12px 28px -14px rgba(35, 29, 22, 0.16);
+}
+
+[data-theme="sepia"] {
+  --shadow-card: 0 1px 3px rgba(43, 36, 28, 0.08);
+  --shadow-hover: 0 10px 24px -12px rgba(43, 36, 28, 0.16);
+}
+
+h1, h2, h3, h4,
+.brand,
+.portal-nav-btn,
+.pill,
+.btn,
+.hub-card-title,
+.sps-maturita-btn,
+.fb-cat-btn,
+.fb-submit-btn {
+  font-family: var(--font-display);
+}
+
+h1, h2, h3, h4 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* --- Topbar a zaoblená navigace ----------------------------------------- */
+
+.topbar {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.portal-nav {
+  border-radius: 999px;
+  padding: 4px;
+  gap: 3px;
+  background: var(--surface-2);
+}
+
+.portal-nav-btn {
+  border-radius: 999px;
+  padding: 0 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.search {
+  min-width: 170px;
+}
+
+.pill {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.btn {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.search input {
+  border-radius: 12px;
+}
+
+/* --- Úvodní stránka (Hub) ve stylu STT ---------------------------------- */
+
+body[data-route="home"] .content-inner {
+  max-width: 1080px;
+}
+
+body[data-route="feedback"] .content-inner {
+  max-width: 1040px;
+}
+
+.hub-top-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 22px;
+}
+
+.hub-top-header h1 {
+  font-size: clamp(1.9rem, 3.6vw, 2.55rem);
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.hub-about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.hub-about-link:hover {
+  color: var(--accent-text);
+  border-bottom-color: var(--accent);
+}
+
+/* Hero karta + LED ticker pás ze STT */
+.hub-hero-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 34px;
+}
+
+.hub-ticker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 38px;
+  padding: 6px 16px;
+  background: #1b1813;
+  color: #ffb23f;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+}
+
+.hub-ticker-tag {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: #b0561f;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.hub-ticker-text {
+  line-height: 1.35;
+}
+
+.hub-hero-body {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 22px 28px;
+}
+
+.hub-hero-icon {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: #fbe9c4;
+  color: #9a6a00;
+}
+
+[data-theme="dark"] .hub-hero-icon {
+  background: #332814;
+  color: #f3c460;
+}
+
+.hub-hero-copy h2 {
+  font-size: 1.25rem;
+  margin-bottom: 5px;
+  color: var(--text);
+}
+
+.hub-hero-copy p {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Karty předmětů na Hubu s pastelovými ikonovými dlaždicemi */
+.hub-card {
+  border-radius: 22px;
+  padding: 24px 24px 20px;
+  border: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.hub-card-ready:hover,
+.hub-card-ready:focus-visible {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--card-accent) 55%, var(--border));
+  box-shadow: var(--shadow-hover);
+}
+
+.hub-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.hub-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hub-card-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-icon-bg, var(--card-accent-bg));
+  color: var(--card-icon-fg, var(--card-accent));
+  flex: none;
+}
+
+/* Pastelové ikonové čtverce (světlý & sépiový režim – přesně styl STT) */
+[data-theme="light"] .hub-card[data-subject-id="literatura"],
+[data-theme="sepia"] .hub-card[data-subject-id="literatura"] {
+  --card-accent: #b0561f;
+  --card-accent-text: #964516;
+  --card-accent-bg: #f6e3d3;
+  --card-icon-bg: #f8ddc9;
+  --card-icon-fg: #b0561f;
+}
+
+[data-theme="light"] .hub-card[data-subject-id="sps"],
+[data-theme="sepia"] .hub-card[data-subject-id="sps"] {
+  --card-accent: #1f7a73;
+  --card-accent-text: #17615b;
+  --card-accent-bg: #d6ecea;
+  --card-icon-bg: #d6ecea;
+  --card-icon-fg: #1f7a73;
+}
+
+[data-theme="light"] .hub-card[data-subject-id="elektrotechnika"],
+[data-theme="sepia"] .hub-card[data-subject-id="elektrotechnika"] {
+  --card-accent: #006495;
+  --card-accent-text: #004f78;
+  --card-accent-bg: #cee9fd;
+  --card-icon-bg: #cee9fd;
+  --card-icon-fg: #006495;
+}
+
+[data-theme="light"] .hub-card[data-subject-id="automatizace"],
+[data-theme="sepia"] .hub-card[data-subject-id="automatizace"] {
+  --card-accent: #2e7d57;
+  --card-accent-text: #226142;
+  --card-accent-bg: #d9ecdf;
+  --card-icon-bg: #d9ecdf;
+  --card-icon-fg: #2e7d57;
+}
+
+[data-theme="light"] .hub-card[data-subject-id="stt"],
+[data-theme="sepia"] .hub-card[data-subject-id="stt"] {
+  --card-accent: #5d55a9;
+  --card-accent-text: #49418f;
+  --card-accent-bg: #e8e9ff;
+  --card-icon-bg: #e8e9ff;
+  --card-icon-fg: #5d55a9;
+}
+
+/* Tmavý režim ikonových dlaždic */
+[data-theme="dark"] .hub-card[data-subject-id="literatura"] {
+  --card-icon-bg: #312116;
+  --card-icon-fg: #f0ab70;
+}
+[data-theme="dark"] .hub-card[data-subject-id="sps"] {
+  --card-icon-bg: #172d29;
+  --card-icon-fg: #72c4b0;
+}
+[data-theme="dark"] .hub-card[data-subject-id="elektrotechnika"] {
+  --card-icon-bg: #15273b;
+  --card-icon-fg: #7db8fa;
+}
+[data-theme="dark"] .hub-card[data-subject-id="automatizace"] {
+  --card-icon-bg: #172e1e;
+  --card-icon-fg: #7bd18f;
+}
+[data-theme="dark"] .hub-card[data-subject-id="stt"] {
+  --card-icon-bg: #242038;
+  --card-icon-fg: #aea0f5;
+}
+
+.hub-card-title {
+  font-size: 1.32rem;
+  margin-bottom: 4px;
+}
+
+/* --- Karty kapitol, intro a modály ve stylu STT ------------------------- */
+
+.intro {
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.chapter {
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.sps-item,
+.sps-pc-col,
+.sps-formula-card,
+.tech-visual {
+  border-radius: 14px;
+}
+
+.modal {
+  border-radius: 20px;
+}
+
+/* --- O projektu & Zpětná vazba přesně podle o-projektu.html na STT ------ */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.about-card,
+.stt-feedback-card {
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.about-card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+}
+
+.about-card p {
+  font-size: 0.94rem;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+
+.about-list {
+  margin: 14px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.stt-feedback-card {
+  gap: 14px;
+}
+
+.stt-feedback-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 2px;
+}
+
+.fb-subtitle {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: -8px;
+}
+
+.fb-cat-group {
+  display: flex;
+  gap: 8px;
+}
+
+.fb-cat-btn {
+  flex: 1 1 0;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.fb-cat-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.fb-cat-btn.is-active {
+  background: var(--accent-bg);
+  color: var(--accent-text);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+
+[data-theme="light"] .fb-cat-btn.is-active {
+  background: oklch(0.92 0.05 40);
+  color: oklch(0.48 0.14 40);
+  border-color: oklch(0.84 0.07 40);
+}
+
+.fb-row-inline {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.stt-feedback-card select,
+.stt-feedback-card input[type="text"],
+.fb-textarea {
+  border-radius: 12px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  font-size: 0.9rem;
+}
+
+.fb-textarea {
+  min-height: 124px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+.fb-submit-btn {
+  width: 100%;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: oklch(0.55 0.16 40);
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.1s ease;
+}
+
+.fb-submit-btn:hover {
+  background: oklch(0.50 0.16 40);
+}
+
+.fb-submit-btn:active {
+  transform: scale(0.99);
+}
+
+.fb-submit-btn.is-sent {
+  background: oklch(0.58 0.14 150);
+}
+
+.fb-secondary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* --- Terakotový akcent pro Zpětnou vazbu (sladěno se STT) --------------- */
+body[data-route="feedback"] {
+  --accent: #d97a41;
+  --accent-text: #f09e67;
+  --accent-bg: #2c2017;
+}
+
+[data-theme="light"] body[data-route="feedback"],
+[data-theme="sepia"] body[data-route="feedback"] {
+  --accent: #b0561f;
+  --accent-text: #964516;
+  --accent-bg: #f6e3d3;
+}
+
+@media (max-width: 899px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-hero-body {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 20px;
+    gap: 14px;
+  }
+
+  .fb-row-inline {
+    grid-template-columns: 1fr;
+  }
+}

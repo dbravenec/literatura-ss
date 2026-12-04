@@ -48,14 +48,25 @@
     spsNoteInput: $('sps-note-input'),
     spsNoteSaved: $('sps-note-saved'),
     fbForm: $('feedback-form'),
+    fbCatGroup: $('fb-cat-group'),
     fbSubject: $('fb-subject'),
-    fbType: $('fb-type'),
     fbBody: $('fb-body'),
     fbAuthor: $('fb-author'),
     fbError: $('fb-error'),
+    fbSubmitBtn: $('fb-github-btn'),
     fbCopyBtn: $('fb-copy-btn'),
     fbCopyStatus: $('fb-copy-status'),
     fbPreviewText: $('fb-preview-text')
+  };
+
+  let fbCategory = 'Nápad';
+
+  const HUB_ICONS = {
+    literatura: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+    sps: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    elektrotechnika: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    automatizace: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>',
+    stt: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
   };
 
   let currentRoute = 'home';
@@ -717,12 +728,17 @@
           </div>`;
       }
 
+      const iconHtml = `<div class="hub-card-icon" aria-hidden="true">${HUB_ICONS[subj.id] || ''}</div>`;
+
       if (isReady) {
         return `
           <article class="hub-card hub-card-ready" data-subject-id="${esc(subj.id)}" data-open-subject="${esc(subj.id)}" tabindex="0" role="button" aria-label="Otevřít předmět ${esc(subj.nazev)}">
             <div class="hub-card-head">
-              <span class="hub-code">${esc(subj.zkratka)}</span>
-              <span class="hub-badge hub-badge-ready">Aktivní</span>
+              ${iconHtml}
+              <div class="hub-card-badges">
+                <span class="hub-code">${esc(subj.zkratka)}</span>
+                <span class="hub-badge hub-badge-ready">Aktivní</span>
+              </div>
             </div>
             <h3 class="hub-card-title">${esc(subj.nazev)}</h3>
             <p class="hub-card-sub">${esc(subj.podnazev)}</p>
@@ -739,8 +755,11 @@
         return `
           <a class="hub-card hub-card-ready hub-card-external" data-subject-id="${esc(subj.id)}" href="${esc(subj.url)}" target="_blank" rel="noopener noreferrer" aria-label="Otevřít externí web ${esc(subj.nazev)}">
             <div class="hub-card-head">
-              <span class="hub-code">${esc(subj.zkratka)}</span>
-              <span class="hub-badge hub-badge-ready">Externí web ↗</span>
+              ${iconHtml}
+              <div class="hub-card-badges">
+                <span class="hub-code">${esc(subj.zkratka)}</span>
+                <span class="hub-badge hub-badge-ready">Externí web ↗</span>
+              </div>
             </div>
             <h3 class="hub-card-title">${esc(subj.nazev)}</h3>
             <p class="hub-card-sub">${esc(subj.podnazev)}</p>
@@ -774,7 +793,7 @@
 
   function buildFeedbackPayload() {
     const subject = els.fbSubject.value;
-    const type = els.fbType.value;
+    const type = fbCategory;
     const body = els.fbBody.value.trim();
     const author = els.fbAuthor.value.trim();
 
@@ -1022,7 +1041,21 @@
       }, 220);
     });
 
-    // Zpětná vazba
+    // Zpětná vazba (přepínač kategorií Bug / Nápad / Pochvala ve stylu STT)
+    if (els.fbCatGroup) {
+      els.fbCatGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-fb-cat]');
+        if (!btn) return;
+        fbCategory = btn.dataset.fbCat;
+        els.fbCatGroup.querySelectorAll('[data-fb-cat]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        updateFeedbackPreview();
+      });
+    }
+
     ['change', 'input'].forEach((ev) => {
       els.fbForm.addEventListener(ev, () => {
         els.fbError.hidden = true;
@@ -1030,16 +1063,28 @@
       });
     });
 
+    let fbSentTimer = null;
     els.fbForm.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!els.fbBody.value.trim()) {
-        els.fbError.textContent = 'Vyplňte prosím popis podnětu.';
+        els.fbError.textContent = 'Popiš prosím chybu, nápad nebo pochvalu.';
         els.fbError.hidden = false;
         els.fbBody.focus();
         return;
       }
       const { issueUrl } = buildFeedbackPayload();
       window.open(issueUrl, '_blank', 'noopener,noreferrer');
+      els.fbBody.value = '';
+      updateFeedbackPreview();
+      if (els.fbSubmitBtn) {
+        els.fbSubmitBtn.textContent = 'Odesláno, díky!';
+        els.fbSubmitBtn.classList.add('is-sent');
+        clearTimeout(fbSentTimer);
+        fbSentTimer = setTimeout(() => {
+          els.fbSubmitBtn.textContent = 'Odeslat';
+          els.fbSubmitBtn.classList.remove('is-sent');
+        }, 3000);
+      }
       showToast('Otevírám předvyplněný GitHub Issue…');
     });
 
