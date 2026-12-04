@@ -80,8 +80,8 @@ window.SPS_DATA = [
         definice: 'Rozebíratelné spoje umožňují opakovanou montáž a demontáž bez poškození spojovaných součástí. Síly přenášejí tvarovým stykem (normálová napětí), silovým stykem (tření od přítlaku) nebo jejich kombinací.',
         body: [
           {
-            nazev: 'Šroubové spoje a druhy závitů',
-            popis: 'Šroub s maticí, šroub zašroubovaný do součásti, závrtný šroub. Závity spojovací (metrický M, Whitworthův W, trubkový G/R, oblý Rd) a pohybové (lichoběžníkový Tr, nerovnoramenný S, čtvercový). Pevnostní třídy ISO 898 (např. 8.8: $R_m = 800\\,\\text{MPa}$, $R_e = 640\\,\\text{MPa}$).'
+            nazev: 'Šroubové spoje, druhy a lícování závitů',
+            popis: 'Šroub s maticí, do součásti, závrtný. Závity spojovací (M, W, trubkový G/R, oblý Rd) a pohybové (Tr, S, čtvercový); pravý vs. levý (`LH`), vícechodý ($P_h = P\\cdot n$). Lícování dle ČSN (jednotná matice): uložení s vůlí (např. `4H5H/4g`), přechodné i s přesahem (závrtné šrouby). Pevnostní třídy ISO 898 (8.8: $R_m = 800\\,\\text{MPa}$, $R_e = 640\\,\\text{MPa}$).'
           },
           {
             nazev: 'Pojišťování šroubů proti povolení',
@@ -89,15 +89,15 @@ window.SPS_DATA = [
           },
           {
             nazev: 'Kolíkové a čepové spoje',
-            popis: 'Kolíky válcové, kuželové (kuželovitost $1:50$), pružné a rýhované; použití příčné, podélné (spárové) a střižné. Čepy umožňují vzájemné natáčení součástí (hladké, s hlavou, duté) a pojišťují se závlačkou nebo pojistným kroužkem.'
+            popis: 'Kolíky válcové, kuželové ($1:50$), pružné a rýhované (příčné, podélné, střižné). Čepy (hladké, s hlavou, se závitem, duté, s pojistnou drážkou) umožňují natáčení a počítají se na ohyb + střih + otlačení.'
           },
           {
             nazev: 'Pera, klíny a drážkové spoje',
             popis: 'Pera těsná, výměnná (posuvný náboj) a kotoučová (Woodruffova). Klíny mají úkos $1:100$ (tangenciální $1:100$ až $1:60$) a vytvářejí silový styk. Drážkové spoje (rovnoboké, evolventní, jemné) přenášejí velké krouticí momenty.'
           },
           {
-            nazev: 'Svěrné spoje',
-            popis: 'Přenášejí moment třením na válcové (dělený nebo rozříznutý náboj) nebo kuželové stykové ploše ($K = 1:5$ až $1:10$); doplňují je spoje vzpěrné.'
+            nazev: 'Svěrné a vzpěrné spoje',
+            popis: 'Přenášejí moment třením na válcové ploše (dělený/rozříznutý náboj), kuželové ploše ($K = 1:5$ až $1:10$) nebo přes výměnné rozříznuté kuželové pouzdro; doplňují je **vzpěrné spoje** (stavěcí šroub, rozpěrný kužel).'
           }
         ],
         zasady: [
@@ -123,8 +123,8 @@ window.SPS_DATA = [
           },
           {
             nazev: 'Pevnostní kontrola šroubu (tah, krut, otlačení, předpětí)',
-            latex: '\\sigma_t = \\frac{F}{A_s} \\le \\sigma_{t,D}, \\quad \\sigma_{\\text{red}} = \\sqrt{\\sigma_t^2 + 3\\tau_k^2} \\le \\sigma_D, \\quad p = \\frac{F}{\\pi d_2 H_1 z} \\le p_D, \\quad F_s = F_0 + \\chi F',
-            popis: '$A_s$ výpočtový průřez jádra, $H_1$ nosná výška závitu, $z$ počet závitů v matici, $\\chi$ silový součinitel předepnutého spoje.'
+            latex: '\\sigma_t = \\frac{F}{A_s} \\le \\sigma_{t,D}, \\quad A_j \\ge \\frac{F}{0{,}75\\,\\sigma_D}, \\quad \\sigma_{\\text{red}} = \\sqrt{\\sigma_t^2 + 3\\tau_k^2}, \\quad p = \\frac{F}{\\pi d_2 H_1 z}, \\quad F_s = F_0 + \\chi F',
+            popis: '$A_j \\ge F/(0{,}75\\sigma_D)$ zjednodušený návrh šroubu utahovaného pod zatížením; $\\tan\\psi = P_h/(\\pi d_2)$.'
           },
           {
             nazev: 'Kolíkové spoje (střih a otlačení)',
@@ -137,9 +137,9 @@ window.SPS_DATA = [
             popis: '$b, l$ šířka a nosná délka pera, $t_1$ hloubka drážky v náboji, $A\'$ nosná plocha drážkování na $1\\,\\text{mm}$ délky.'
           },
           {
-            nazev: 'Válcový svěrný spoj (dělený náboj)',
-            latex: 'F_1 = \\frac{k\\,M_k}{m\\,i\\,d\\,\\mu}, \\qquad l = \\frac{k\\,M_k}{m\\,d^2 p_D \\mu}',
-            popis: '$i$ počet šroubů na jedné straně, $k \\ge 2$ bezpečnost proti prokluzu, $m = 1{,}2\\text{–}1{,}4$ součinitel styku.'
+            nazev: 'Válcový a kuželový svěrný spoj',
+            latex: 'F_1 = \\frac{k\\,M_k}{m\\,i\\,d\\,\\mu}, \\qquad F_{\\text{kuž}} \\approx \\pi p d_s l (\\tan\\beta + \\tan\\rho), \\qquad M_{k,\\text{kuž}} \\approx \\frac{\\pi d_s^2 l p_D \\mu}{2 k \\cos\\beta}',
+            popis: '$i$ počet šroubů na jedné straně, $k \\ge 2$ bezpečnost proti prokluzu, $m = 1{,}2\\text{–}1{,}4$, $\\tan\\beta = 1/(2K)$.'
           }
         ],
         maturita: [
@@ -182,8 +182,8 @@ window.SPS_DATA = [
             popis: 'Lisování za studena nebo za tepla (ohřev náboje, podchlazení hřídele). Doporučená uložení H7/p6, H7/r6, H7/s6, H7/u7; sražení hran $5^\\circ\\text{–}15^\\circ$ proti zadření.'
           },
           {
-            nazev: 'Svarové spoje a svařitelnost',
-            popis: 'Svařování tavné (obloukové, plamenem, plazmou) a tlakové (odporové, třením, ultrazvukem). Styky tupé, přeplátované, koutové, rohové, křížové. Svařitelnost ocelí posuzujeme stupni 1a–3 a uhlíkovým ekvivalentem $C_e$ (při $C_e > 0{,}45$ nutný předehřev).'
+            nazev: 'Svarové spoje, svařitelnost a přídavné materiály',
+            popis: 'Svařování tavné (oblouk, plamen, plazma) a tlakové (odporové, třením, ultrazvukem); přídavné materiály: obalené elektrody (ruční) vs. dráty (poměděné/mořené – automatizace). **Stupně svařitelnosti ocelí:** `1a` zaručená (dynamické), `1b` podmíněně zaručená (statické), `2` dobrá (podřadné/opravy), `3` obtížná; při $C_e > 0{,}45$ nutný předehřev.'
           },
           {
             nazev: 'Lepené spoje',
@@ -219,9 +219,9 @@ window.SPS_DATA = [
             popis: '$p$ stykový tlak z přesahu, $\\mu$ součinitel tření, $k$ bezpečnost proti prokluzu.'
           },
           {
-            nazev: 'Tupý svar (tah, smyk, ohyb)',
-            latex: '\\sigma_t = \\frac{F_\\perp}{s\\,l_v} \\le 0{,}85\\,\\sigma_D, \\qquad \\tau_s = \\frac{F_\\parallel}{s\\,l_v} \\le 0{,}7\\,\\sigma_D, \\qquad l_v = l - 2s',
-            popis: '$s$ tloušťka slabšího plechu, $l_v$ výpočtová délka svaru bez kráterů.'
+            nazev: 'Uhlíkový ekvivalent $C_e$ a tupý svar (tah, smyk, ohyb)',
+            latex: 'C_e = \\text{C} + \\frac{\\text{Mn}}{6} + \\frac{\\text{Cr}+\\text{Mo}+\\text{V}}{5} + \\frac{\\text{Cu}+\\text{Ni}}{15}, \\qquad \\sigma_t = \\frac{F_\\perp}{s\\,l_v} \\le 0{,}85\\,\\sigma_D, \\quad \\tau_s = \\frac{F_\\parallel}{s\\,l_v} \\le 0{,}7\\,\\sigma_D, \\quad \\sigma_o = \\frac{6 M_o}{s^2 l_v} \\le 0{,}85\\,\\sigma_D',
+            popis: 'Při $C_e > 0{,}45$ nutný předehřev; $s$ tloušťka slabšího plechu, výpočtová délka $l_v = l - 2s$ (bez kráterů).'
           },
           {
             nazev: 'Koutový svar (smyk v krčním průřezu)',
@@ -271,14 +271,14 @@ window.SPS_DATA = [
         ],
         zasady: [
           'Jednoduchá ohýbaná pružina má ideální tvar trojúhelníku (stejná pevnost); rozřezáním na pásy a složením vzniká kompaktní svazek pružnic.',
-          'Tlačná šroubovitá pružina musí mít na obou koncích přihnuté a zabroušené závěrné závity a při max. stlačení vůli mezi závity $a_{\\min} = 0{,}1 d$.',
+          'Tlačná šroubovitá pružina musí mít přihnuté a zabroušené závěrné závity a vůli $a_{\\min} = 0{,}1 d$. Indexy stavů: `0` nezatížený, `1` předpružený, `8` plné zatížení, `9` max. zatížení (nadoraz).',
           'U šroubovitých pružin se volí poměr vinutí $i = D/d$ a uvažuje se korekční součinitel zakřivení $K$.'
         ],
         vzorce: [
           {
-            nazev: 'Jednoduchá ohýbaná pružina (obdélníkový průřez)',
-            latex: '\\sigma_o = \\frac{6 F l}{b h^2} \\le \\sigma_{o,D}, \\qquad s = \\frac{F l^3}{3 E J} = \\frac{4 F l^3}{E b h^3}, \\qquad k = \\frac{F}{s} = \\frac{E b h^3}{4 l^3}',
-            popis: '$l$ délka pružiny, $b, h$ šířka a tloušťka, $E$ modul pružnosti v tahu, $k$ tuhost pružiny.'
+            nazev: 'Jednoduchá ohýbaná pružina a svazek pružnic',
+            latex: '\\sigma_o = \\frac{6 F l}{b h^2} \\le \\sigma_{o,D}, \\quad s = \\frac{4 F l^3}{E b h^3}, \\qquad \\text{Svazek: } \\sigma_o = \\frac{6 F l}{B h^2}, \\quad s = \\varphi\\frac{F l^3}{3 E J_o}, \\quad k = \\frac{3 E J_o}{\\varphi l^3}',
+            popis: '$B$ celková šířka pásů svazku pružnic, $\\varphi$ tvarový součinitel, $E$ modul pružnosti, $k = F/s$ tuhost.'
           },
           {
             nazev: 'Šroubovitá tlačná / tažná pružina (namáhaná na krut)',
@@ -322,12 +322,12 @@ window.SPS_DATA = [
             popis: 'Bodový nebo čárový styk přes valivá tělíska: kuličková (jednořadá, kosoúhlá, naklápěcí), válečková (N, NU, NJ, NUP), jehlová, kuželíková, soudečková, axiální. Příklad značení `6204`: `6` jednořadé kuličkové, `20` rozměrová řada, `04` vrtání $4 \\times 5 = 20\\,\\text{mm}$.'
           },
           {
-            nazev: 'Konstrukční zásady uložení',
-            popis: 'Tepelnou dilataci hřídele řeší jedno ložisko pevné (přenáší $F_r$ i $F_a$) a druhé posuvné (např. válečkové NU). Kroužek s obvodovým zatížením (obvykle rotující vnitřní) se ukládá pevně; kroužek s bodovým zatížením posuvně.'
+            nazev: 'Konstrukční zásady axiálního uložení',
+            popis: '3 varianty axiálního uložení páru ložisek: 1) **pevné + posuvné** (dilatace hřídele, např. válečkové NU), 2) **obě opřená s montážní vůlí**, 3) **seřiditelná maticemi KM/MB** (kuželíková do O nebo X). Kroužek s obvodovým zatížením (obvykle rotující vnitřní) se ukládá pevně; s bodovým zatížením posuvně.'
           },
           {
             nazev: 'Mazání, těsnění a montáž',
-            popis: 'Mazání plastickým mazivem nebo olejem (odvádí teplo). Těsnění bezdotykové (štěrbinové, labyrintové – pro vysoké otáčky) a dotykové (gufero, plstěný kroužek, O-kroužek). Při montáži působit silou vždy pouze na nalisovávaný kroužek!'
+            popis: 'Maziva: plastická maziva, oleje (odvádí teplo; maznice Staufferova vs. samočinná), **tuhá** (grafit, $\\text{MoS}_2$) a **plynná** (vzduch/$\\text{CO}_2$ pro extrémní otáčky). Těsnění bezdotykové (štěrbinové, labyrintové) a dotykové (gufero, plst, O-kroužek). Při montáži působit silou vždy pouze na nalisovávaný kroužek!'
           }
         ],
         zasady: [
@@ -350,9 +350,9 @@ window.SPS_DATA = [
             popis: '$C$ dynamická únosnost, $P$ ekvivalentní zatížení, $n$ otáčky ($\\text{s}^{-1}$); $p = 3$ (kuličková) nebo $p = 10/3$ (válečková, kuželíková, soudečková).'
           },
           {
-            nazev: 'Ekvivalentní dynamické a statické zatížení',
-            latex: 'P_r = X\\,F_r + Y\\,F_a, \\qquad P_{0r} = X_0 F_r + Y_0 F_a, \\qquad s_0 = \\frac{C_{0r}}{P_{0r}} = 1\\text{–}1{,}5',
-            popis: '$X, Y$ součinitele radiálního a axiálního zatížení z tabulek dle poměru $F_a/F_r$ a meze $e$.'
+            nazev: 'Ekvivalentní radiální, axiální a statické zatížení',
+            latex: 'P_r = X\\,F_r + Y\\,F_a, \\qquad P_a = F_a \\;(\\text{kuličkové}), \\quad P_a = F_a + 1{,}2 F_r \\;(\\text{soudečkové}), \\qquad s_0 = \\frac{C_{0r}}{P_{0r}} = 1\\text{–}1{,}5',
+            popis: '$P_{0r} = X_0 F_r + Y_0 F_a$; u soudečkových axiálních platí pro $F_r \\le 0{,}55 F_a$; plocha segmentového kluzného ložiska $A = i\\,l\\,b \\approx 0{,}8\\pi d_s b$.'
           },
           {
             nazev: 'Tření a kontrola axiálního kluzného ložiska',
@@ -388,7 +388,7 @@ window.SPS_DATA = [
           },
           {
             nazev: 'Rozdělení hřídelů',
-            popis: 'Nosné (nepohyblivé i otočné – namáhány jen ohybem) a hybné (namáhány krutem, případně krutem a ohybem). Podle tvaru hladké, stupňovité (blízké tvaru stálé pevnosti), duté, drážkované, klikové, kloubové, ohebné.'
+            popis: 'Nosné (nepohyblivé i otočné – jen ohyb; ideální tvar stálé pevnosti je kubická parabola) a hybné (krut, příp. krut + ohyb). Podle tvaru hladké, stupňovité, duté, drážkované, klikové, kloubové, ohebné.'
           },
           {
             nazev: 'Duté hřídele a kritické otáčky',
@@ -407,8 +407,8 @@ window.SPS_DATA = [
             popis: '$P$ výkon ($\\text{W}$), $n$ otáčky ($\\text{s}^{-1}$), $\\vartheta_D$ dovolené poměrné zkroucení ($^\\circ/\\text{m}$).'
           },
           {
-            nazev: 'Kombinované namáhání (ohyb + krut, teorie HMH)',
-            latex: 'M_{o,\\text{red}} = \\sqrt{M_{o,\\max}^2 + 0{,}75(\\alpha_B M_k)^2}, \\qquad d \\ge \\sqrt[3]{\\frac{32 M_{o,\\text{red}}}{\\pi \\sigma_{o,D}}}',
+            nazev: 'Nosný hřídel (ohyb) a kombinované namáhání (ohyb + krut, HMH)',
+            latex: 'd_{\\text{nos}} \\ge \\sqrt[3]{\\frac{32 M_{o,\\max}}{\\pi \\sigma_{o,D}}}, \\qquad M_{o,\\text{red}} = \\sqrt{M_{o,\\max}^2 + 0{,}75(\\alpha_B M_k)^2}, \\qquad d \\ge \\sqrt[3]{\\frac{32 M_{o,\\text{red}}}{\\pi \\sigma_{o,D}}}',
             popis: 'Bachův opravný součinitel $\\alpha_B = \\frac{\\sigma_{o,D}}{\\sqrt{3}\\,\\tau_{k,D}}$ zohledňuje rozdílný charakter ohybu (střídavý) a krutu (míjivý).'
           },
           {
@@ -441,7 +441,7 @@ window.SPS_DATA = [
         body: [
           {
             nazev: 'Mechanicky neovládané (rozpojení jen za klidu)',
-            popis: 'Pevné nepružné (trubková, korýtková, kotoučová, Hirthova), vyrovnávací (Oldhamova pro přesazení os, Hookeův kloub do $45^\\circ$, zubová) a pružné (čepová s pryžovými vložkami, Bibby s hadovitou pružinou).'
+            popis: 'Pevné nepružné (trubková, **korýtková** – bez axiálního posuvu hřídelů při montáži, **kotoučová** – vyžaduje axiální posuv, při rázech lícované šrouby, Hirthova), vyrovnávací (Oldhamova, Hookeův kloub do $45^\\circ$, zubová) a pružné (čepová s pryžovými vložkami, Bibby).'
           },
           {
             nazev: 'Mechanicky ovládané (za klidu i za chodu)',
@@ -449,7 +449,7 @@ window.SPS_DATA = [
           },
           {
             nazev: 'Samočinné spojky',
-            popis: 'Rozběhové (odstředivé – odlehčují rozběh motoru), volnoběžné (přenos v jednom směru – válečkové, západkové) a pojistné (prokluzové lamelové, kuličkové nebo s destrukčním střižným kolíkem).'
+            popis: 'Rozběhové (odstředivé), volnoběžné (válečkové, západkové) a **pojistné**: s porušitelnými prvky (střižné kolíky, trhací tyčky), vysmekovací (kuličkové, západkové, válečkové, zubové) a prokluzovací (kotoučové, lamelové, kuželové).'
           },
           {
             nazev: 'Ostatní typy',
@@ -515,7 +515,7 @@ window.SPS_DATA = [
         ],
         zasady: [
           'U diferenciální pásové brzdy dodržet podmínku proti samosvornému zablokování: $a > b\\,e^{\\mu\\alpha}$ (v praxi $a \\ge 2{,}5 b$ pro ocel, $a \\ge 4 b$ s obložením).',
-          'Součtová pásová brzda s rameny $a = b$ brzdí stejnou silou v obou směrech otáčení.',
+          'U jednoduché pásové brzdy vzroste při opačném smyslu otáčení ovládací síla $e^{\\mu\\alpha}$-krát ($F\' = F\\cdot e^{\\mu\\alpha}$); ocelový pás má tloušťku $2\\text{–}4\\,\\text{mm}$, šířku $40\\text{–}140\\,\\text{mm}$ ($\\sigma_{t,D} = 30\\text{–}50\\,\\text{MPa}$). Součtová brzda ($a = b$) brzdí stejně v obou směrech.',
           'U vozidel používat dvouokruhové systémy, hlídat odvzdušnění, mrtvý chod a tepelné namáhání obložení (ferodo $0{,}3\\text{–}0{,}5\\,\\text{W/mm}^2$, kovokeramika $3\\text{–}5\\,\\text{W/mm}^2$).'
         ],
         vzorce: [
@@ -562,8 +562,8 @@ window.SPS_DATA = [
             popis: 'Jmenovitá světlost $DN$ (vnitřní průměr v mm), jmenovitý tlak $PN$ (pracovní přetlak při $20\\,{}^\\circ\\text{C}$, $10 \\times p_{p,\\max}$ v MPa), pracovní teplota a zkušební přetlak $p_z \\approx 1{,}5\\,p_{p,\\max}$.'
           },
           {
-            nazev: 'Druhy trubek a spojů',
-            popis: 'Trubky přírubové, hrdlové, závitové (fitinky, šroubení) a hladké; materiály: ocel (pro vysoké teploty legované oceli řady 15), litina, měď, hliník, plasty, sklo.'
+            nazev: 'Druhy trubek, spojů a dna tlakových nádob',
+            popis: 'Spoje: **přírubové** (hrdla, závitové s krkem, přivařovací ploché/s krkem, točivé), **hrdlové** (temované, svařované, tužené, lepené), závitové (fitinky) a svařované. **Dna tlakových nádob:** půlkulové, vrchlíkové, kuželové, deskové (tvarový součinitel $\\beta = 1{,}1\\text{–}4{,}3$).'
           },
           {
             nazev: 'Uzavírací a pojistné armatury',
@@ -586,9 +586,9 @@ window.SPS_DATA = [
             popis: '$Q$ objemový průtok, $Q_m$ hmotnostní průtok, $v$ směrná rychlost proudění z tabulek.'
           },
           {
-            nazev: 'Tloušťka stěny trubky při vnitřním přetlaku',
-            latex: 's \\ge \\frac{p_p D}{2\\sigma_{t,D} v} + c \\;(\\text{do }120\\,{}^\\circ\\text{C}), \\qquad s \\ge \\frac{p_p D}{2\\sigma_{t,D} v + p_p} + c \\;(120\\text{–}600\\,{}^\\circ\\text{C})',
-            popis: '$D$ vnější průměr, $v$ součinitel zeslabení svarem ($1$ bezešvé, $0{,}5\\text{–}0{,}8$ svařované), $c$ přídavek na korozi a tolerance.'
+            nazev: 'Tloušťka stěny trubky a hluboce klenutého dna ($H/D = 0{,}25$)',
+            latex: 's \\ge \\frac{p_p D}{2\\sigma_{t,D} v} + c \\;(\\text{do }120\\,{}^\\circ\\text{C}), \\quad s \\ge \\frac{p_p D}{2\\sigma_{t,D} v + p_p} + c \\;(120\\text{–}600\\,{}^\\circ\\text{C}), \\quad s_{\\text{dno}} = \\frac{p_p D \\beta}{4\\sigma_{t,D}} + c',
+            popis: '$D$ vnější průměr, $v$ součinitel zeslabení svarem ($1$ bezešvé, $0{,}5\\text{–}0{,}8$ svařované), $c$ přídavek na korozi.'
           }
         ],
         maturita: [
@@ -626,7 +626,7 @@ window.SPS_DATA = [
           },
           {
             nazev: 'Řemenové převody',
-            popis: 'Opásaný převod pro větší osové vzdálenosti: otevřený, zkřížený (opačný smysl), polozkřížený (mimoběžné osy), s napínací kladkou. Řemeny ploché, klínové (klasické, úzké, široké variátorové, násobné) a kruhové.'
+            popis: 'Opásaný převod pro větší osové vzdálenosti: otevřený, zkřížený (opačný smysl), polozkřížený (mimoběžné osy), s napínací kladkou. Řemeny ploché (spojování: lepení, drátěná, háčková, drápková spojka), klínové (klasické, úzké, variátorové, násobné) a kruhové. Náboj řemenice: $d_1 = 2d$ (litina), $1{,}6 d$ (ocel).'
           },
           {
             nazev: 'Napínání řemenů',
@@ -647,9 +647,9 @@ window.SPS_DATA = [
         ],
         vzorce: [
           {
-            nazev: 'Převodový poměr, skluz a účinnost převodu',
-            latex: 'i_{1,2} = \\frac{n_1}{n_2} = \\frac{D_2}{D_1} = \\frac{z_2}{z_1}, \\qquad i_{1,2\\text{sk}} = \\frac{i_{1,2}}{\\psi}, \\qquad \\eta_{1,2} = \\eta_{l1}\\,\\eta_p\\,\\eta_{l2}',
-            popis: '$\\psi \\in (0{,}95; 0{,}99)$ součinitel skluzu; $P_2 = P_1\\eta_{1,2}$, $M_{k2\\text{sk}} = M_{k2}\\eta_{1,2}$.'
+            nazev: 'Převodový poměr, složený převod, skluz a účinnost',
+            latex: 'i_{1,2} = \\frac{n_1}{n_2} = \\frac{D_2}{D_1}, \\quad i_c = i_{1,2}\\cdot i_{3,4}\\cdots, \\quad \\eta_c = \\eta_{1,2}\\cdot\\eta_{3,4}\\cdots, \\quad n_{2\\text{sk}} = n_2\\psi',
+            popis: '$\\psi \\in (0{,}95; 0{,}99)$ součinitel skluzu ($i_{1,2\\text{sk}} = i_{1,2}/\\psi$); $P_2 = P_1\\eta$, $M_{k2\\text{sk}} = M_{k2}\\eta$.'
           },
           {
             nazev: 'Obvodová síla a rychlost',
@@ -723,8 +723,8 @@ window.SPS_DATA = [
           },
           {
             nazev: 'Síly v řetězu a pevnostní kontrola',
-            latex: 'F_1 = F_o + F_c + F_m \\;\\left(F_c = m_1 v^2\\right), \\qquad k_s = \\frac{F_{pt}}{F_1} \\ge 7, \\qquad p = \\frac{F_1}{A} \\le p_D',
-            popis: '$F_o$ obvodová, $F_c$ odstředivá, $F_m$ tíhová síla, $F_{pt}$ síla při přetržení, $A$ plocha kloubu.'
+            latex: 'F_1 = F_o + F_c + F_m \\;\\left(F_c = m_1 v^2\\right), \\qquad k_s = \\frac{F_{pt}}{F_1} \\ge 7, \\qquad k_d \\ge 5, \\qquad p = \\frac{F_1}{A} \\le p_D',
+            popis: '$F_o$ obvodová, $F_c$ odstředivá, $F_m$ tíhová síla, $k_s/k_d$ statická/dynamická bezpečnost, $A$ plocha kloubu.'
           },
           {
             nazev: 'Počet článků řetězu',
@@ -759,12 +759,12 @@ window.SPS_DATA = [
             popis: 'Evolventa vzniká odvalováním přímky po základní kružnici; základní zákon ozubení vyžaduje, aby společná normála v bodě dotyku vždy procházela valivým bodem $V$. Úhel záběru $\\alpha = 20^\\circ$, hlavová vůle $c = 0{,}25 m$, plynulost záběru $\\varepsilon > 1{,}4$.'
           },
           {
-            nazev: 'Rozdělení ozubených soukolí',
-            popis: 'Rovnoběžné osy: čelní (přímé, šikmé, šípové). Různoběžné osy: kuželová (přímé, šikmé, zakřivené Gleason/Klingenberg). Mimoběžné osy: šroubová a šneková (velké $i$ až $70$ v jednom stupni, možnost samosvornosti, ale nižší účinnost $45\\text{–}90\\,\\%$).'
+            nazev: 'Rozdělení ozubených soukolí a šnekový převod',
+            popis: 'Rovnoběžné osy: čelní (přímé, šikmé – normálový řez odpovídá porovnávacímu přímému kolu $z_n$, šípové). Různoběžné osy: kuželová (přímé, šikmé, Gleason/Klingenberg). Mimoběžné osy: šroubová a **šneková** (typy šneků ZA, ZN, ZI, ZK + globoidní kolo; $i$ až $70$, $\\eta = 45\\text{–}90\\,\\%$; 6 kontrol: modul, pitting, opotřebení, únavový lom, **oteplení** a **průhyb šneku**).'
           },
           {
-            nazev: 'Podřezání paty zubu a korekce',
-            popis: 'Pro $\\alpha = 20^\\circ$ je teoretický mezní počet zubů $z_t = 17$ (praktický $z_p = 14$). Kladná korekce $+V$ (posunutí profilu o $x\\cdot m$) zabraňuje podřezání, zesiluje patu zubu a upravuje osovou vzdálenost.'
+            nazev: 'Podřezání paty zubu a typy korekcí (N, V0, V)',
+            popis: 'Pro $\\alpha = 20^\\circ$ je $z_t = 17$ ($z_p = 14$). Druhy korekcí posunutím profilu ($x\\cdot m$): **nekorigované `N`** ($x_1 = x_2 = 0$), **nulové `V0`** ($x_1 = -x_2$, nemění osovou vzdálenost – např. Merrittova) a **obecné `V`** ($x_1 + x_2 \\ne 0$, mění osovou vzdálenost $a_v$ a zabraňuje podřezání).'
           },
           {
             nazev: 'Konstrukce a mazání převodovek',
@@ -787,14 +787,14 @@ window.SPS_DATA = [
             popis: 'Platí pro standardní úhel záběru $\\alpha = 20^\\circ$.'
           },
           {
-            nazev: 'Síly na čelních kolech (přímé a šikmé zuby)',
-            latex: 'F = \\frac{2M_k}{d}, \\qquad F_r = F\\tan\\alpha \\;(\\text{přímé}), \\qquad F_a = F\\tan\\beta, \\quad F_r = \\frac{F\\tan\\alpha_n}{\\cos\\beta} \\;(\\text{šikmé})',
-            popis: '$\\beta$ úhel sklonu zubů; u šikmých kol roste počet zubů v záběru a chod je tišší.'
+            nazev: 'Šikmá čelní kola (porovnávací kolo) a síly na čelních kolech',
+            latex: 'm_t = \\frac{m_n}{\\cos\\beta}, \\quad d = \\frac{z m_n}{\\cos\\beta}, \\quad z_n = \\frac{z}{\\cos^3\\beta}, \\qquad F_a = F\\tan\\beta, \\quad F_r = \\frac{F\\tan\\alpha_n}{\\cos\\beta}, \\quad F_n = \\frac{F}{\\cos\\alpha_n\\cos\\beta}',
+            popis: 'Pro přímé zuby ($\\beta=0$): $F = 2M_k/d$, $F_r = F\\tan\\alpha$; $z_n$ umožňuje vyrábět šikmá kola nástrojem pro přímá.'
           },
           {
-            nazev: 'Síly na kuželovém soukolí (střední rovina)',
-            latex: 'F_{tm1} = \\frac{2M_{k1}}{d_{m1}}, \\qquad F_{am1,2} = F_{tm1,2}\\tan\\alpha\\sin\\delta_{1,2}, \\qquad F_{rm1,2} = F_{tm1,2}\\tan\\alpha\\cos\\delta_{1,2}',
-            popis: '$\\delta_1, \\delta_2$ vrcholové úhly roztečných kuželů pastorku a kola.'
+            nazev: 'Síly na kuželovém a šnekovém soukolí',
+            latex: '\\text{Kuž.: } F_{am} = F_{tm}\\tan\\alpha\\sin\\delta, \\; F_{rm} = F_{tm}\\tan\\alpha\\cos\\delta \\qquad \\text{Šnek: } i = \\frac{z_2}{z_1}, \\; F_{a2}=-F_{t1}, \\; F_{r1,2} = F_{t1}\\frac{\\tan\\alpha_n}{\\sin(\\gamma+\\rho_z)}',
+            popis: '$\\delta$ vrcholový úhel kuželu; u šnekového soukolí $F_{tw2} = 2M_{k2}/d_{w2}$, $\\gamma$ úhel stoupání šneku.'
           }
         ],
         maturita: [
@@ -820,8 +820,8 @@ window.SPS_DATA = [
         definice: 'Kinematický mechanismus je soustava pohyblivě spojených členů (kinematických dvojic) konající nerovnoměrný periodický pohyb za účelem přeměny druhu, směru a velikosti pohybu nebo síly.',
         body: [
           {
-            nazev: 'Šroubový a pákový mechanismus',
-            popis: 'Šroubový mění rotační pohyb na posuvný (lichoběžníkový/oblý závit, kuličkový šroub s $\\eta$ až 93 % bez vůle). Pákový (jednozvratná/dvouzvratná páka, nůžky) mění sílu a dráhu.'
+            nazev: 'Kinematické dvojice, šroubový a pákový mechanismus',
+            popis: 'Dvojice dle stupňů volnosti: $i=1$ (posuvný, otočný), $i=2$ (křížový, kulisový, valivý, otočně-posuvný), $i=3$ (kulový, dvojice desek); rám se značí `1`. **Šroubový** (Tr, oblý, kuličkový $\\eta$ až 93 %); **pákový** (3 druhy pák – převod síly a dráhy).'
           },
           {
             nazev: 'Klikový a výstředníkový mechanismus',
@@ -856,13 +856,13 @@ window.SPS_DATA = [
           },
           {
             nazev: 'Silové poměry klikového mechanismu a ojnice',
-            latex: 'F_p = p\\frac{\\pi D^2}{4}, \\quad F_r = F\\tan\\beta, \\quad F_o = \\frac{F}{\\cos\\beta}, \\quad M_{o,\\max} = 0{,}064 A l^2 \\rho r \\omega^2',
-            popis: '$F_r$ boční tlak pístu na válec, $F_o$ síla v ojnici, $M_{o,\\max}$ ohyb ojnice od odstředivé síly.'
+            latex: 'F_p = p\\frac{\\pi D^2}{4}, \\quad F_s = m_s r\\omega^2(\\cos\\alpha \\pm \\lambda\\cos 2\\alpha), \\quad F_r = F\\tan\\beta, \\quad F_o = \\frac{F}{\\cos\\beta}',
+            popis: '$F_s$ setrvačná síla posuvných hmot (namáhá víko ojniční hlavy a ojniční šrouby v HÚ); $M_{o,\\max} = 0{,}064 A l^2 \\rho r \\omega^2$.'
           },
           {
-            nazev: 'Vzpěr šroubu / ojnice (Euler) a otáčivá kulisa',
-            latex: 'F_{kr} = \\frac{\\pi^2 E J}{(\\mu l)^2}, \\qquad i_{\\text{kul}} = \\frac{r+e}{r-e}',
-            popis: '$i_{\\text{kul}}$ poměr doby pracovního a zpětného zdvihu kulisového mechanismu.'
+            nazev: 'Vzpěr šroubu / ojnice (Tetmajer a Euler) a otáčivá kulisa',
+            latex: '\\lambda = \\frac{4\\mu l_{\\max}}{d_3}, \\quad \\sigma_{TET} \\approx 350 - 1{,}7\\lambda\\;[\\text{MPa}], \\quad F_{kr} = \\frac{\\pi^2 E J}{(\\mu l)^2}, \\qquad i_{\\text{kul}} = \\frac{r+e}{r-e}',
+            popis: 'Tetmajer pro nepružný vzpěr ($\\lambda < 90$, $k_T = \\sigma_{TET}/\\sigma_{vz} \\ge 2{,}5\\text{–}4$), Euler pro $\\lambda \\ge 90$.'
           }
         ],
         maturita: [
@@ -888,8 +888,8 @@ window.SPS_DATA = [
         definice: 'Tekutinové mechanismy přenášejí energii mezi generátorem a motorem pomocí kapaliny (hydraulika) nebo stlačeného vzduchu (pneumatika). Hydrostatické a pneumostatické pracují s tlakovou energií (Pascalův zákon), hydrodynamické s pohybovou energií.',
         body: [
           {
-            nazev: 'Hydrostatické prvky (tlaky desítky MPa)',
-            popis: 'Hydrogenerátory: zubové ($3\\text{–}30\\,\\text{MPa}$), lamelové, šroubové, pístové (radiální, axiální s naklápěcí deskou/blokem až $60+\\,\\text{MPa}$). Hydromotory: přímočaré válce, rotační a kyvné. Řízení: pojistné/přepouštěcí/redukční ventily, škrticí ventily a regulátory průtoku, rozváděče, akumulátory, filtry.'
+            nazev: 'Hydrostatické prvky a obvody (tlaky desítky MPa)',
+            popis: 'Obvod **otevřený** (návrat do nádrže s přepážkami, dýchacím filtrem a magnetickými zátkami) vs. **uzavřený** (smyčka s reverzačním generátorem). Generátory: zubové, lamelové, šroubové, pístové ($60+\\,\\text{MPa}$). Řízení: pojistné/redukční/škrticí ventily, regulátory a **děliče průtoku** (synchronizace 2 válců), **multiplikátory tlaku**, akumulátory (závažové, pružinové, plynové), filtry (štěrbinové vs. průlinčité).'
           },
           {
             nazev: 'Hydrodynamické mechanismy',
@@ -897,7 +897,7 @@ window.SPS_DATA = [
           },
           {
             nazev: 'Pneumatické a hydropneumatické mechanismy',
-            popis: 'Pracovní tlak do $1\\,\\text{MPa}$; kompresor, vzdušník ($20\\text{–}50\\times$ zdvihový objem), jednotka úpravy vzduchu (cyklónový odlučovač kondenzátu, filtr, maznice olejové mlhy), tlumiče výfuku. Hydropneumatické spojuje rychlost vzduchu s přesností oleje.'
+            popis: 'Pracovní tlak do $1\\,\\text{MPa}$; kompresor, vzdušník ($20\\text{–}50\\times$ zdvihový objem), jednotka úpravy vzduchu (cyklónový odlučovač, filtr, maznice), pneumatické motory (pístové, lamelové, zubové, nárazové, příklepové) a tlumiče výfuku. Hydropneumatické spojuje rychlost vzduchu s přesností oleje.'
           }
         ],
         zasady: [
@@ -925,9 +925,9 @@ window.SPS_DATA = [
             popis: '$p$ tlak, $Q$ objemový průtok, $V_g$ geometrický objem na 1 otáčku.'
           },
           {
-            nazev: 'Hydrodynamický měnič momentu',
-            latex: 'M_2 = M_1 \\pm M_R, \\qquad m = \\frac{M_2}{M_1} = 2\\text{ až }2{,}5',
-            popis: '$M_R$ reakční moment reaktoru (rozváděče) – při zrychlení se reaktor uvolní na volnoběžce a měnič pracuje jako spojka.'
+            nazev: 'Hydrodynamický měnič momentu a multiplikátor tlaku',
+            latex: 'M_2 = M_1 \\pm M_R, \\qquad m = \\frac{M_2}{M_1} = 2\\text{ až }2{,}5, \\qquad p_2 = p_1\\left(\\frac{D_1}{D_2}\\right)^2',
+            popis: '$M_R$ reakční moment reaktoru; $p_2$ zesílený tlak přímočarého multiplikátoru (bez ztrát).'
           }
         ],
         maturita: [
@@ -961,15 +961,15 @@ window.SPS_DATA = [
         body: [
           {
             nazev: 'Zdvihadla, jeřáby, lana a bubny',
-            popis: 'Jeřáby se dělí do únavových skupin 0–IV (mostové, portálové, věžové, konzolové, automobilové). Ocelová lana ($R_m = 1300\\text{–}2000\\,\\text{MPa}$) s textilní mazací vložkou; rýhované bubny mají $z_0 = 2\\text{–}3$ pojistné závity a max. úhel odklonu $4^\\circ$. Brzdy ($M_b = 1{,}2\\text{–}2 M_k$) a zdrže (rohatka se západkou).'
+            popis: 'Jeřáby (únavové skupiny 0–IV: mostové, portálové, věžové, konzolové, automobilové). Ocelová lana ($R_m = 1300\\text{–}2000\\,\\text{MPa}$, značení např. `6×(1+6+12)+v` = 6 pramenů + textilní mazací vložka, vinutí protisměrné vs. stejnosměrné, konce: zapletené oko/klín/svorky; lehčí a tišší než řetězy, ty zas odolnější proti otěru a žáru). Bubny: $z_0 = 2\\text{–}3$ pojistné závity, odklon $\\le 4^\\circ$.'
           },
           {
             nazev: 'Zvedáky, kladkostroje a výtahy',
             popis: 'Zvedáky: šroubový (samosvorný), hřebenový (nutná zdrž), hydraulický (až $200\\,\\text{t}$), pneumatický. Kladkostroje: násobný, diferenciální (samosvorný), šroubový. Výtahy: vyvažovací závaží = klec $+ \\frac{1}{2}$ nosnosti; klínový zachycovač zasáhne při překročení rychlosti o 40 %.'
           },
           {
-            nazev: 'Dopravníky a manipulace',
-            popis: 'Pásové dopravníky (sklon $\\varepsilon < \\Psi$ sypný úhel), vibrační (menší zrychlení vpřed, větší vzad), šnekové, korečkové elevátory. Paletizace (europaleta $800\\times 1200\\,\\text{mm}$) a kontejnerizace (ISO kontejnery).'
+            nazev: 'Dopravníky a manipulační prostředky',
+            popis: 'Pásové dopravníky ($\\varepsilon < \\Psi$), vibrační, šnekové, korečkové elevátory. Manipulace: ruční a vysokozdvižné vozíky, tahače, paletizace (europaleta $800\\times 1200\\,\\text{mm}$) a kontejnerizace (ISO).'
           },
           {
             nazev: 'Silniční motorová vozidla',
@@ -1028,8 +1028,8 @@ window.SPS_DATA = [
             popis: 'Vývěvy ($<0{,}1\\,\\text{MPa}$), dmýchadla ($0{,}1\\text{–}0{,}3\\,\\text{MPa}$), kompresory ($>0{,}3\\,\\text{MPa}$). Oběh: sání → adiabatická komprese → výtlak → expanze ze škodlivého prostoru $V_{\\text{š}}$. Při velkém kompresním poměru $K$ se používá vícestupňová komprese s mezichladiči.'
           },
           {
-            nazev: 'Pístové spalovací motory (zážehové vs. vznětové)',
-            popis: 'Čtyřdobé (4T – nižší spotřeba o ~30 %, tišší) a dvoudobé (2T – jednodušší, vyšší měrný výkon). Zážehové zapalují směs ($1:15$) jiskrou (oktanové číslo); vznětové stlačují čistý vzduch a vstřikují naftu pod tlakem $20\\text{–}30\\,\\text{MPa}$ (přímý/komůrkový vstřik).'
+            nazev: 'Pístové spalovací motory a paliva (zážehové vs. vznětové)',
+            popis: 'Čtyřdobé (4T – nižší spotřeba o ~30 %) vs. dvoudobé (2T). **Zážehové:** směs ($1:15$, karburátor s difuzorem/vstřik), komprese $K \\approx 7\\text{–}11$, jiskra (tepelná hodnota svíčky), benzin (**oktanové číslo** – odolnost proti detonacím), LPG/CNG. **Vznětové:** stlačení vzduchu ($K \\approx 20$), vstřik nafty ($20\\text{–}30\\,\\text{MPa}$, **cetanové číslo** – vznětlivost).'
           },
           {
             nazev: 'Rozvody, přeplňování, chlazení a mazání',
@@ -1047,8 +1047,8 @@ window.SPS_DATA = [
             popis: '$D$ průměr válce, $d$ průměr pístní tyče, $L$ zdvih, $\\eta_v$ objemová účinnost.'
           },
           {
-            nazev: 'Pístový kompresor (objemová účinnost a průměr válce)',
-            latex: '\\eta_v = 1 - \\varepsilon\\!\\left[\\left(\\frac{p_v}{p_s}\\right)^{\\frac{1}{\\chi}} - 1\\right], \\qquad D = \\sqrt{\\frac{8 Q_v}{i\\,\\pi\\,c_s\\,\\eta_d}}, \\qquad c_s = 2 L n',
+            nazev: 'Pístový kompresor (kompresní poměr, objemová účinnost, průměr válce)',
+            latex: 'K = \\frac{p_v}{p_s}, \\qquad \\eta_v = \\frac{V_s}{V_z} = 1 - \\varepsilon\\!\\left[K^{\\frac{1}{\\chi}} - 1\\right], \\qquad D = \\sqrt{\\frac{8 Q_v}{i\\,\\pi\\,c_s\\,\\eta_d}}, \\qquad c_s = 2 L n',
             popis: '$\\varepsilon = V_{\\text{š}}/V_z = 0{,}05\\text{–}0{,}15$ poměrný škodlivý prostor, $\\chi$ exponent adiabaty, $i$ počet válců.'
           }
         ],
@@ -1080,7 +1080,7 @@ window.SPS_DATA = [
           },
           {
             nazev: 'Hydrodynamická čerpadla, ventilátory a turbokompresory',
-            popis: 'Čerpadla radiální/odstředivá (větší $H$, článková), axiální/vrtulová (velké $Q$, malé $H$) a diagonální. Ventilátory radiální a axiální (s difuzorem). Turbokompresory jsou vícestupňové s mezichladiči a ochranou proti pumpování.'
+            popis: 'Čerpadla radiální (spirální skříň pro rovnoměrné zatížení kola, větší $H$), axiální (velké $Q$) a diagonální. Ventilátory radiální a axiální (difuzor). **Turbokompresory:** vícestupňové s mezichladiči; riziko **pumpování** (spouštění: zavřený výtlak, přivřené sání, otevřený přepouštěcí ventil).'
           },
           {
             nazev: 'Vodní turbíny (výběr podle spádu)',
@@ -1088,7 +1088,7 @@ window.SPS_DATA = [
           },
           {
             nazev: 'Parní a plynové turbíny',
-            popis: 'Parní rovnotlaká/akční (de Laval: expanze jen v rozvaděči, $p_2=p_1$, větší vůle, VT část) vs. přetlaková/reakční (Parsons: pokles tlaku i v oběžném kole, malé vůle, NT část); Curtisovo kolo a vícetělesové turbíny. Plynové: otevřený oběh ($\\eta \\approx 0{,}2$) vs. uzavřený ($0{,}3\\text{–}0{,}35$), teploty $650\\text{–}850\\,{}^\\circ\\text{C}$.'
+            popis: 'Velké parní turbíny jsou kombinované: **VT část rovnotlaká/akční** (de Laval, $p_2=p_1$, větší vůle, parciální ostřik) + **NT část přetlaková/reakční** (Parsons, pokles tlaku i v oběžném kole, malé vůle, úplný ostřik). **Plynové turbíny** ($650\\text{–}850\\,{}^\\circ\\text{C}$, otevřený oběh $\\eta \\approx 0{,}2$ vs. uzavřený $0{,}3\\text{–}0{,}35$): špičkové elektrárny, kompresorové stanice, lodní pohony a **turbodmychadla motorů**.'
           }
         ],
         zasady: [
@@ -1103,13 +1103,13 @@ window.SPS_DATA = [
         ],
         vzorce: [
           {
-            nazev: 'Rychlostní trojúhelníky a obvodová rychlost',
-            latex: '\\vec{c}_1 = \\vec{w}_1 + \\vec{u}_1, \\qquad \\vec{c}_2 = \\vec{w}_2 + \\vec{u}_2, \\qquad u = \\pi D n',
-            popis: '$u$ unášivá (obvodová), $w$ relativní (vůči lopatce), $c$ absolutní rychlost tekutiny.'
+            nazev: 'Eulerova rovnice lopatkových strojů, výkon a příkon',
+            latex: 'Y_{\\text{turb}} = u_1 c_{1u} - u_2 c_{2u}, \\qquad Y_{\\text{čerp}} = u_2 c_{2u} - u_1 c_{1u}, \\qquad P_{\\text{mot}} = Q_m Y\\eta, \\qquad P_{\\text{prac}} = \\frac{Q_m Y}{\\eta}',
+            popis: '$Q_m = \\rho Q$ hmotnostní průtok; pro parní/plynové turbíny $Y = i_1 - i_2$ (entalpie), pro ventilátory $Y = \\Delta p / \\rho$.'
           },
           {
-            nazev: 'Stupeň reakce a přírůstek tlaku v difuzoru ventilátoru',
-            latex: '\\rho_R = \\frac{\\Delta p_{st}}{\\Delta p}, \\qquad \\Delta p_{df} = \\frac{1}{2}\\rho(c_2^2 - c_3^2)',
+            nazev: 'Rychlostní trojúhelníky, stupeň reakce a difuzor',
+            latex: '\\vec{c} = \\vec{w} + \\vec{u} \\;(u = \\pi D n), \\qquad \\rho_R = \\frac{\\Delta p_{st}}{\\Delta p}, \\qquad \\Delta p_{df} = \\frac{1}{2}\\rho(c_2^2 - c_3^2)',
             popis: 'Lopatky zahnuté dozadu mají $\\rho_R > 0{,}5$, radiální $0{,}5$, zahnuté dopředu $< 0{,}5$.'
           },
           {
@@ -1149,12 +1149,12 @@ window.SPS_DATA = [
             popis: 'Nízkotlaké ($\\le 0{,}15\\,\\text{MPa}$) a vysokotlaké (parametry $10\\text{–}20\\,\\text{MPa}$, přehřátá pára $500\\text{–}600\\,{}^\\circ\\text{C}$). Typy: žárotrubný (spaliny v trubkách), vodotrubný (voda v trubkách, rychlý náběh), průtočný. Součásti: ohřívák vody, výparník, přehřívák, úpravna vody proti kotelnímu kameni, ohniště (roštové, práškové, fluidní).'
           },
           {
-            nazev: 'Jaderné reaktory a elektrárny',
-            popis: 'Štěpení $^{235}\\text{U}$ nebo $^{239}\\text{Pu}$ neutrony. Tepelné reaktory s moderátorem (PWR – tlakovodní) vs. rychlé množivé bez moderátoru (FBR). Dvouokruhová elektrárna odděluje radioaktivní primární okruh od turbíny. Vyhořelé palivo: reaktor (~3 roky) → bazén → mezisklad (~50 let) → hlubinné úložiště.'
+            nazev: 'Jaderné reaktory, fúze a obnovitelné zdroje (OZE)',
+            popis: 'Štěpení $^{235}\\text{U}/^{239}\\text{Pu}$: tepelné (PWR s moderátorem), rychlé množivé (FBR) a **ADTT** (transmutace vyhořelého paliva pomocí urychlovače). **Termojaderná fúze:** syntéza deuteria a tritia $\\to \\text{He} + n$ (miliony K). **OZE:** geotermální, solární (termická, fotovoltaická) a větrná energie.'
           },
           {
-            nazev: 'Vytápění, chlazení a tepelné čerpadlo',
-            popis: 'Kompresní chlazení (výparník → kompresor → kondenzátor → škrticí ventil) využívá výparné teplo chladiva (čpavek, $\\text{CO}_2$, propan); absorpční nahrazuje kompresor absorbérem a varníkem. Tepelné čerpadlo využívá stejný oběh pro vytápění (užitečné teplo z kondenzátoru).'
+            nazev: 'Vytápění, větrání/klimatizace, chlazení a tepelné čerpadlo',
+            popis: '**Vytápění:** lokální, etážové, ústřední (samotížné se spádem vs. nucené s oběhovým čerpadlem a expanzní nádobou). **Klimatizace** (na rozdíl od větrání) upravuje teplotu, vlhkost i čistotu vzduchu. **Kompresní chlazení** (přímé vs. dvouokruhové nepřímé; výparník → kompresor → kondenzátor → škrticí ventil) a absorpční; **tepelné čerpadlo** využívá teplo z kondenzátoru.'
           }
         ],
         zasady: [

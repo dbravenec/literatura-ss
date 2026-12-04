@@ -24,11 +24,11 @@ window.AUTOMATIZACE_DATA = [
           },
           {
             nazev: 'Převody mezi soustavami',
-            popis: 'Z desítkové do soustavy $z$: metoda postupného dělení základem $z$ (zbytky čteme odzadu/zespodu) nebo metoda mocnin. Ze soustavy $z$ do desítkové: rozpis součtu číslic krát jejich váhy $z^i$. Mezi dvojkovou a šestnáctkovou ($16 = 2^4$): seskupování po 4 bitech od řádové čárky.'
+            popis: 'Z desítkové do soustavy $z$: metoda postupného dělení základem $z$ (zbytky čteme odzadu/zespodu) nebo metoda mocnin. Ze soustavy $z$ do desítkové: rozpis součtu číslic krát jejich váhy $z^i$ (příp. **Hornerovo schéma**). Blokové převody: $2 \\leftrightarrow 8$ ($8 = 2^3$) po **3 bitech**, $2 \\leftrightarrow 16$ ($16 = 2^4$) po **4 bitech** od řádové čárky.'
           },
           {
             nazev: 'MSB, LSB a praktické dekódování (RC-2000)',
-            popis: 'MSB (Most Significant Bit) je bit s největší váhou vlevo, LSB (Least Significant Bit) má nejmenší váhu vpravo. 4bitové binární slovo lze přímo dekódovat na jeden hexadecimální znak $0\\text{–F}$.'
+            popis: 'MSB (Most Significant Bit) je bit s největší váhou vlevo, LSB (Least Significant Bit) má nejmenší váhu vpravo. 4bitové slovo se dekóduje na 1 HEX znak: `A=10 (1010)`, `B=11 (1011)`, `C=12 (1100)`, `D=13 (1101)`, `E=14 (1110)`, `F=15 (1111)`.'
           }
         ],
         vyhody: [
@@ -76,11 +76,11 @@ window.AUTOMATIZACE_DATA = [
           },
           {
             nazev: 'Znaménková celá a desetinná čísla',
-            popis: '`INT` (16 bitů: $-32\\,768$ až $+32\\,767$), `DINT` (32 bitů: cca $\\pm 2{,}1\\text{ mld.}$). Pro spojité fyzikální veličiny (teplota, tlak, průtok): `REAL` (32 bitů, plovoucí řádová čárka) a `LREAL` (64 bitů).'
+            popis: '`INT` (16 bitů: $-32\\,768$ až $+32\\,767$), `DINT` (32 bitů: cca $\\pm 2{,}1\\text{ mld.}$). Pro spojité fyzikální veličiny (teplota, tlak, průtok): `REAL` (32 bitů, IEEE 754, rozsah $\\pm 1{,}18\\cdot 10^{-38}$ až $\\pm 3{,}40\\cdot 10^{38}$) a `LREAL` (64 bitů).'
           },
           {
-            nazev: 'Textové a časové typy',
-            popis: '`CHAR` (1 znak), `STRING` (řetězec znaků pro HMI hlášení a komunikaci), `TIME` (doba s krokem $1\\,\\text{ms}$, např. `T#5s`), `DATE`, `TIME_OF_DAY` a `DATE_AND_TIME`.'
+            nazev: 'Textové, časové typy a zápis konstant (TIA Portal)',
+            popis: '`CHAR` (1 znak), `STRING[n]` (řetězec o max. délce $n$, např. `STRING[20]`). Čas: `TIME` (32b DWord, krok $1\\,\\text{ms}$, cca $\\pm 24\\text{ d }20\\text{ h }31\\text{ m}$, např. `T#5s`), `S5TIME` (`S5T#...`, 16b, krok $10\\,\\text{ms}$), `DATE` (`D#1990-1-1`), `TIME_OF_DAY` (`TOD#0:0:0.0`). Literály: binárně `2#0000_0000`, HEX `B#16#FF` / `W#16#FFFF` / `DW#16#FFFF_FFFF`, BCD `C#0`–`C#999`.'
           }
         ],
         vzorce: [
@@ -124,8 +124,8 @@ window.AUTOMATIZACE_DATA = [
             popis: 'OR ($a+b$: výstup $1$, je-li alespoň jeden vstup $1$), AND ($a\\cdot b$: výstup $1$, jsou-li všechny vstupy $1$), NOT ($\\overline{a}$: negace). Univerzální hradla NAND ($\\overline{a\\cdot b}$) a NOR ($\\overline{a+b}$) – každým z nich samotným lze realizovat libovolný kombinační obvod. XOR ($a\\oplus b$: výstup $1$, pokud se vstupy liší).'
           },
           {
-            nazev: 'Zákony Booleovy algebry',
-            popis: 'Pravidla doplňku, neutrálnosti ($a+0=a, a\\cdot 1=a$), agresivnosti ($a+1=1, a\\cdot 0=0$), dvojité negace, absorpce ($a+ab=a$), distributivity a De Morganovy zákony (klíčové pro převod na hradla NAND nebo NOR).'
+            nazev: 'Zákony Booleovy algebry a vyjádření funkcí',
+            popis: 'Kombinační funkci lze vyjádřit 4 způsoby: **pravdivostní tabulkou** (se stavovým indexem $N$), **algebraickým výrazem**, **K-mapou** nebo **logickým schématem**. Zákony: doplněk, neutrálnost ($a+0=a, a\\cdot 1=a$), agresivnost ($a+1=1, a\\cdot 0=0$), dvojitá negace, absorpce ($a+ab=a$), distributivita a De Morganovy zákony (převod na čisté NAND nebo NOR).'
           }
         ],
         vzorce: [
@@ -135,9 +135,9 @@ window.AUTOMATIZACE_DATA = [
             popis: 'Pomůcka: „roztrhni pruh negace a změň znaménko ($+ \\leftrightarrow \\cdot$)“.'
           },
           {
-            nazev: 'Základní pravidla a funkce XOR',
-            latex: 'a + \\overline{a} = 1, \\quad a\\cdot\\overline{a} = 0, \\quad a + a\\cdot b = a, \\qquad a \\oplus b = \\overline{a}\\cdot b + a\\cdot\\overline{b}',
-            popis: 'Pro $n$ vstupů má pravdivostní tabulka přesně $2^n$ řádků.'
+            nazev: 'Realizace základních funkcí z univerzálních hradel NAND / NOR',
+            latex: '\\text{NAND: } \\overline{a}=\\overline{a\\cdot a},\\; a\\cdot b=\\overline{\\overline{a\\cdot b}},\\; a+b=\\overline{\\overline{a}\\cdot\\overline{b}} \\qquad \\text{NOR: } \\overline{a}=\\overline{a+a},\\; a+b=\\overline{\\overline{a+b}},\\; a\\cdot b=\\overline{\\overline{a}+\\overline{b}}',
+            popis: 'Pro $n$ vstupů má pravdivostní tabulka $2^n$ řádků; $a\\oplus b = \\overline{a}\\cdot b + a\\cdot\\overline{b}$.'
           }
         ],
         maturita: [
@@ -162,8 +162,8 @@ window.AUTOMATIZACE_DATA = [
         definice: 'Karnaughova mapa (K-mapa) je grafická metoda zápisu a minimalizace kombinačních logických funkcí (prakticky do 4 proměnných, tj. $2^4 = 16$ políček), která zjednodušuje logický obvod bez zdlouhavých algebraických úprav.',
         body: [
           {
-            nazev: 'Úplná DNF a KNF',
-            popis: 'DNF (součtový tvar – součet součinů): vypisuje se z řádků tabulky s výstupem $y = 1$ ($1$ přímá, $0$ negovaná). KNF (součinový tvar – součin součtů): vypisuje se z řádků s $y = 0$ ($0$ přímá, $1$ negovaná).'
+            nazev: 'Úplná DNF, KNF a sekvenční K-mapa',
+            popis: 'DNF (součet součinů): vypisuje se z řádků s $y = 1$ ($1$ přímá, $0$ negovaná; např. XOR: $\\overline{a}b + a\\overline{b}$). KNF (součin součtů): z řádků s $y = 0$ ($0$ přímá, $1$ negovaná; XOR: $(a+b)(\\overline{a}+\\overline{b})$). Pro **sekvenční úlohy** (např. řízení hladiny) se do vstupů K-mapy přidá předchozí stav $Y_n$ a minimalizuje se nový stav $Y_{n+1}$.'
           },
           {
             nazev: 'Pravidlo sousednosti a neurčité stavy X',
@@ -209,11 +209,11 @@ window.AUTOMATIZACE_DATA = [
           },
           {
             nazev: 'Klopné obvody RS, RST a synchronní D',
-            popis: 'RS: $S$ nastavuje $Q=1$, $R$ nuluje $Q=0$, $R=S=0$ paměť, $R=S=1$ zakázaný hazardní stav. RST přidává hodinový vstup $C$. Synchronní D (např. `MH 7474`) vkládá invertor mezi $S$ a $R$, čímž úplně odstraňuje zakázaný stav $RS=11$; při aktivní hraně přepíše $Q_{n+1} = D$.'
+            popis: '**RS:** `S=0, R=0` → $Q_n$ (paměť), `S=1, R=0` → `1`, `S=0, R=1` → `0`, `S=1, R=1` → zakázaný/hazardní (`X`). **RST:** při $C=0$ odpojí vstupy (paměť), ale **při $C=1$ se chová jako RS a hazard $R=S=1$ neodstraňuje**. Teprve **KO D** (invertor mezi $S$ a $R$, např. IO `MH 7474` s přídavnými asynchronními vstupy $R, S$) vyloučí $RS=00$ i $RS=11$; při aktivní hraně přepíše $Q_{n+1} = D$ (asynchronní D funguje jako zpožďovací člen ~20 ns).'
           },
           {
             nazev: 'Aplikace KO D a sekvenční funkce v PLC',
-            popis: 'KO D tvoří 1bitový registr, kaskádou vzniká posuvný registr a zpětnou vazbou $\\overline{Q} \\to D$ vzniká bistabilní KO / dělička kmitočtu dvěma (funkce T). V PLC se používají bloky `TON`, `TOF`, `TP`, detekce hran, `SR/RS` a čítače.'
+            popis: 'KO D tvoří 1bitový registr, kaskádou vzniká posuvný registr a zpětnou vazbou $\\overline{Q} \\to D$ vzniká dělička kmitočtu dvěma (T). Typické PLC aplikace: `TON` (zpožděný start ventilátoru VZT po nahřátí výměníku / rozložení rozběhu zátěží), `TOF` (doběh oběhového čerpadla / ventilátoru), `TP` (schodišťový automat).'
           }
         ],
         vzorce: [
@@ -253,8 +253,8 @@ window.AUTOMATIZACE_DATA = [
         definice: 'PLC (Programmable Logic Controller) je průmyslový počítač pro řízení technologických procesů v reálném čase, který pracuje v rychlých opakujících se cyklech (řádově milisekundy).',
         body: [
           {
-            nazev: 'Rozdělení PLC podle konstrukce',
-            popis: 'Mikro PLC (vše v jednom těle, do ~16 I/O, bez rozšíření), kompaktní PLC (integrovaný základ s omezeným rozšířením, např. SIMATIC S7-1200) a modulární PLC (skládání modulů na sběrnici pro velké procesy, např. SIMATIC S7-1500).'
+            nazev: 'Rozdělení, odolnost a komponenty PLC',
+            popis: 'Teoretickým základem je **technická kybernetika** (N. Wiener); první PLC byl **MODICON 084**. Oproti řídicím PC má PLC velký podíl binárních I/O a průmyslovou odolnost ($0\\text{–}55\\,{}^\\circ\\text{C}$, spec. $-25\\text{–}60\\,{}^\\circ\\text{C}$, vibrace, EMC, krytí až IP65, Ex). Stavba: sběrnice, zdroj, CPU, paměť, V/V moduly (po 8/16, stavové LED, výstupy reléové vs. tranzistorové), komunikační modul. Dělení: **mikro** (Mitsubishi Alpha 2, do ~16 I/O), **kompaktní** (S7-200, SIMATIC S7-1200) a **modulární** (SIMATIC S7-1500 – ns operace, failsafe `S7-1500F`, redundance).'
           },
           {
             nazev: '4 fáze pracovního cyklu PLC (Scan)',
@@ -262,7 +262,7 @@ window.AUTOMATIZACE_DATA = [
           },
           {
             nazev: 'Standardní jazyky dle normy IEC',
-            popis: 'Grafické: LAD (příčkový/kontaktní diagram), FBD (funkční bloky), SFC/GRAFCET (sekvenční krokové schéma). Textové: IL/STL (seznam instrukcí) a ST/SCL (strukturovaný text).'
+            popis: 'Grafické: LAD (příčkový/kontaktní diagram), FBD (funkční bloky), SFC/GRAFCET (sekvenční krokové schéma – prvky: **kroky**, **přechodové podmínky**, **akce**). Textové: IL/STL (seznam instrukcí) a ST/SCL (strukturovaný text).'
           }
         ],
         vyhody: [
@@ -298,12 +298,12 @@ window.AUTOMATIZACE_DATA = [
         definice: 'SIMATIC S7-1200 je kompaktní modulární PLC řada Siemens s integrovaným napájením, portem PROFINET, digitálními V/V i 2 analogovými vstupy přímo na CPU, rozšiřitelná signálovými a komunikačními moduly.',
         body: [
           {
-            nazev: 'Sestava hardwarových modulů S7-1200',
-            popis: 'CPU (1211C: 0 SM; 1212C: max. 2 SM; 1214C: max. 8 SM; bez HW přepínače RUN/STOP – ovládání z TIA Portal), SM (Signal Module – vpravo od CPU, DI/DO/AI/AQ), SB (Signal Board – max. 1 ks přímo na přední stranu CPU, nezvětšuje šířku), CM (Communication Module – max. 3 ks vlevo od CPU, např. RS485/RS232).'
+            nazev: 'Sestava hardwarových modulů a modely CPU S7-1200',
+            popis: '**CPU 1211C** (6 DI / 4 DO / 2 AI, 25 kB RAM, 0 SM, 3 HSC), **1212C** (8/6/2, 25 kB, max. 2 SM, 4 HSC), **1214C** (14/10/2, 50 kB, max. 8 SM, 6 HSC); všechny mají napájení 24 V DC ($20{,}4\\text{–}28{,}8\\,\\text{V}$), 2× PWM (jen DC výstupy), 2 kB remanence, RTC (~10 dnů) a slot MC. Rozšíření: **CM** (max. 3 vlevo – RS232/485), **SB** (max. 1 na čele), **SM** (vpravo). Režimy **RUN** (zelená) / **STOP** (žlutá) a reset paměti **MRES** se ovládají v TIA Portal (bez HW přepínače).'
           },
           {
-            nazev: 'Paměťové oblasti a bajtové adresování',
-            popis: 'Jednotky: Bit (1 b), Byte (8 b), Word (16 b), Double Word (32 b). Oblasti: `I` (obraz vstupů), `Q` (obraz výstupů), `PI/PQ` (přímý periferní přístup), `M` (merkery – vnitřní RAM, vybranou část lze nastavit jako remanentní), `DB/DI` (datové bloky), `L` (lokální data).'
+            nazev: 'Paměťové oblasti, systémové bity a bajtové adresování',
+            popis: 'Jednotky: Bit (1 b), Byte (8 b), Word (16 b), DWord (32 b). Oblasti: `I/Q` (`I x.y, IB, IW, ID`), `PI/PQ` (periferie, jen `PIB/PIW/PID` – ne bitově!), `M` (`M x.y, MB, MW, MD`; remanentní uloženy do EEPROM/MMC), `DB/DI` (`DBX/DBB/DBW/DBD`), `L` (lokální). V konfiguraci CPU lze povolit **System Memory** (`FirstScan`, `AlwaysTRUE`, `AlwaysFALSE`) a **Clock Memory (CMB)** (periodické pulsy v merkerovém bajtu).'
           }
         ],
         zasady: [
@@ -341,15 +341,15 @@ window.AUTOMATIZACE_DATA = [
         body: [
           {
             nazev: 'Grafické jazyky LAD a FBD',
-            popis: 'LAD (Ladder Diagram): kontaktní schéma s levou napájecí lištou, kontakty NO/NC a cívkami (intuitivní pro elektrotechniky; XOR se skládá z kombinace NO a NC). FBD (Function Block Diagram): propojené funkční bloky (`AND`, `OR`, časovače, čítače).'
+            popis: 'LAD (Ladder Diagram): kontaktní schéma s levou napájecí lištou, kontakty NO/NC, negací `NOT` (invertuje RLO) a cívkami (včetně samostatných `S`/`R`; XOR se skládá z NO a NC). FBD (Function Block Diagram): propojené funkční bloky (`AND`, `OR`, časovače, čítače).'
           },
           {
             nazev: 'Programové bloky (OB, DB, FB, FC)',
-            popis: '`OB` (Organization Block) je rozhraní operačního systému PLC a programu – povinný `Main [OB1]` se volá 1× za cyklus (další OB slouží pro start, přerušení a chyby). `DB` (Data Block) ukládá strukturovaná data – standardní globální DB vs. instanční DB (IDB) pevně svázaný s funkčním blokem `FB`. `FC` a `FB` slouží k modulárnímu členění programu.'
+            popis: '`OB` (Organization Block) je rozhraní OS a programu – povinný `Main [OB1]` běží 1× za cyklus. `FC` (Function) nemá vlastní instanční paměť; `FB` (Function Block) má vlastní instanční `IDB` uchovávající statické proměnné mezi cykly. Globální `DB` ukládá sdílená data.'
           },
           {
-            nazev: 'Ladění a práce s projektem',
-            popis: '`PLC Tags` (symbolické názvy adres), `Compile`, `Download to device` (PC → PLC), `Upload` (PLC → PC), `Watch table` (sledování a nucení hodnot), `Cross-references` (`F8`) a Online monitoring (zelená plná = `1`, modrá čárkovaná = `0`).'
+            nazev: 'Pohledy TIA Portal, ladění a simulace',
+            popis: 'Dva pohledy: **Portálový** (dle úloh) a **Projektový** (strom projektu, pracovní plocha, inspektor). Nástroje: `PLC Tags`, `Download` (PC → PLC) vs. `Upload` (PLC → PC, nemusí stáhnout HW konfiguraci), `Watch table`, `Cross-references` (`F8`), Online monitoring (zelená = `1`, modrá čárkovaná = `0`). V simulaci PLCSIM nelze přímo měnit fyzické vstupy `I` (testuje se přes `M` / Force table).'
           }
         ],
         vzorce: [
@@ -376,8 +376,8 @@ window.AUTOMATIZACE_DATA = [
       },
       {
         id: 'aut3-instrukce',
-        nazev: 'Standardní instrukce PLC: časovače, čítače, SR/RS a hrany',
-        podnazev: 'AUT 3.4 · TP, TON, TOF, čítače CU/CD/CUD, SR/RS a detekce hran (P)/(N)',
+        nazev: 'Standardní instrukce PLC: časovače, čítače, SR/RS, MOVE a matematika',
+        podnazev: 'AUT 3.4 · TP/TON/TOF, CU/CD, SR/RS, hrany (P)/(N), MOVE, komparátory a matematika',
         definice: 'Standardní instrukce realizují časové zpoždění, čítání událostí, paměťové klopné funkce s definovanou prioritou a jednocylkovou detekci změny logického stavu.',
         body: [
           {
@@ -390,7 +390,11 @@ window.AUTOMATIZACE_DATA = [
           },
           {
             nazev: 'Klopné obvody SR/RS a detekce hran (P)/(N)',
-            popis: '`SR` (Set-Reset) vyhodnocuje `R` jako poslední → při `S=R=1` má prioritu **Reset** ($Q=0$). `RS` (Reset-Set) vyhodnocuje `S` jako poslední → při `S=R=1` má prioritu **Set** ($Q=1$). Detekce náběžné `(P)` ($0\\to 1$) a sestupné `(N)` ($1\\to 0$) hrany trvá přesně 1 cyklus PLC a vyžaduje vlastní pomocný paměťový bit (merker `M`).'
+            popis: '`SR` (Set-Reset) vyhodnocuje `R` jako poslední → při `S=R=1` má prioritu **Reset** ($Q=0$). `RS` (Reset-Set) vyhodnocuje `S` jako poslední → při `S=R=1` má prioritu **Set** ($Q=1$). Detekce náběžné `(P)` ($0\\to 1$) a sestupné `(N)` ($1\\to 0$) hrany trvá přesně 1 cyklus PLC a pomocný bit je nutné ukládat do merkeru `M` (bit v globálním DB může selhávat).'
+          },
+          {
+            nazev: 'Přesun dat (MOVE), komparátory a matematické instrukce',
+            popis: '**`MOVE`**: kopíruje `BYTE/WORD/DWORD` mezi operandy shodného typu. **Komparátory**: `==`, `<>`, `>`, `<`, `>=`, `<=` nad shodnými typy `INT`/`DINT`/`REAL` (při splnění `RLO = 1`). **Matematika**: `ADD`, `SUB`, `MUL`, `DIV` (`INT/DINT/REAL`), dále `MOD` (zbytek, `DINT`), `ABS`, `SQRT` a goniometrické `SIN/COS/TAN` + `ASIN/ACOS/ATAN` (`REAL`, **úhly v radiánech**). Typické úlohy: rozběh motoru $Y/\\Delta$, pulzní generátor, semafor.'
           }
         ],
         zasady: [
@@ -427,12 +431,12 @@ window.AUTOMATIZACE_DATA = [
         definice: 'SIMATIC S7-1200 zpracovává spojité analogové signály přes integrované vstupy AI či moduly SM/SB a komunikuje s programovacím PC, dalšími PLC i dotykovými operátorskými panely HMI přes jednotné rozhraní PROFINET/LAN.',
         body: [
           {
-            nazev: 'Analogové vstupy a jejich konfigurace',
-            popis: 'Každá CPU S7-1200 (1211C–1214C) má 2 integrované analogové vstupy AI; další kanály (AI/AQ) přidávají moduly SM a deska SB. V HW konfiguraci TIA Portal lze nastavit filtraci rušení AI, dobu vzorkování a adresní rozsah.'
+            nazev: 'Analogové signály, škálování a funkce HSC / PWM',
+            popis: 'Standardní průmyslové signály jsou $0\\text{–}10\\,\\text{V}$ (2 integrované AI na CPU S7-1200) a $4\\text{–}20\\,\\text{mA}$; surová hodnota ($0\\text{–}27\\,648$) se převádí na fyzikální veličinu bloky **`NORM_X`** a **`SCALE_X`**. Vestavěné technologické funkce: **HSC** (rychlý čítač až 100 kHz pro enkodéry nezávisle na cyklu PLC) a **PWM** (2 generátory s nastavitelnou střídou u CPU s DC výstupy).'
           },
           {
-            nazev: 'Síťová komunikace PROFINET/LAN',
-            popis: 'Integrovaný Ethernet/PROFINET port slouží pro programování, diagnostiku, propojení s HMI i výměnu dat mezi CPU (přes moduly CM RS232/RS485 navíc PtP, USS, Modbus). V `Devices & Networks` se nastavuje IP adresa a maska podsítě; dostupné stanice najde `Accessible devices`.'
+            nazev: 'Síťová komunikace PROFINET/LAN a sériové protokoly',
+            popis: 'Integrovaný Ethernet/PROFINET port slouží pro programování, diagnostiku, HMI i výměnu dat mezi CPU (**T-bloky**: TCP/IP, ISO-on-TCP). Přes moduly `CM 1241` (RS232/RS485) podporuje **PtP**, **USS** (měniče Siemens) a **Modbus RTU** (Master/Slave). V `Devices & Networks` se nastavuje IP adresa a maska podsítě (`Accessible devices`).'
           },
           {
             nazev: 'Operátorské panely SIMATIC HMI Basic PN',
