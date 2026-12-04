@@ -1123,47 +1123,83 @@ window.ELEKTROTECHNIKA_DATA = [
       },
       {
         id: 'elt6-va-charakteristiky',
-        nazev: 'Teorie měření voltampérových (VA) charakteristik',
-        podnazev: 'ELM 4 · Teorie: rezistor, žárovka, Si/Schottkyho/Zenerova dioda a LED',
-        definice: 'Voltampérová charakteristika je grafická závislost proudu protékajícího dvojpólem na přiloženém napětí $I = f(U)$. Při měření bod po bodu za ustálených ss podmínek získáváme statickou VA charakteristiku.',
+        nazev: 'Teorie měření VA charakteristik a polovodičové diody',
+        podnazev: 'ELM 4 · PN přechod, parametry diod, Si/Ge, Schottky, Zener, LED, fotodioda, varikap',
+        definice: 'Voltampérová charakteristika je grafická závislost proudu dvojpólem na přiloženém napětí $I = f(U)$ (při ustáleném ss měření bod po bodu jde o statickou VA charakteristiku). Polovodičová dioda je nelineární dvojpól s jedním PN přechodem (anoda A = polovodič P, katoda K = polovodič N), který vede proud jednosměrně.',
         body: [
           {
             nazev: 'Lineární rezistor vs. nelineární žárovka',
             popis: 'Lineární rezistor má přímkovou charakteristiku procházející počátkem se strmostí $1/R$. U žárovky roste teplota wolframového vlákna a s ní odpor ($11\\text{–}13\\times$ vyšší než za studena) → křivka se ohýbá a její strmost s napětím klesá.'
           },
           {
-            nazev: 'Polovodičová dioda (propustný a závěrný směr)',
-            popis: 'Jeden PN přechod (anoda A = P, katoda K = N). V propustném směru ($+$ na A) po překročení prahového napětí ($U_T \\approx 0{,}65\\,\\text{V}$ u Si, nižší u Ge) proud strmě roste. V závěrném směru teče jen nepatrný proud minoritních nosičů ($<1\\,\\mu\\text{A}$ u Si). Nesmí se překročit max. závěrné napětí, max. proud a ztrátový výkon.'
+            nazev: 'Princip PN přechodu a hradlové vrstvy',
+            popis: 'Na rozhraní polovodičů typu P (díry) a N (elektrony) vzniká difúzí vyprázdněná **hradlová vrstva** bez volných nosičů. V **propustném směru** ($+$ na A, $-$ na K) se hradlová vrstva zužuje a po překročení prahového (difuzního) napětí $U_T$ proud strmě roste. V **závěrném směru** ($-$ na A, $+$ na K) se hradlová vrstva rozšiřuje a teče jen zanedbatelný proud minoritních nosičů $I_R$ až do průrazného napětí.'
           },
           {
-            nazev: 'Speciální diody: Schottkyho, Zenerova a LED',
-            popis: 'Schottkyho dioda (kov–polovodič): rychlá (spínané zdroje), nižší úbytek napětí než Si, ale větší závěrný proud a menší závěrné napětí. Zenerova dioda: využívá nedestruktivní průraz v závěrném směru při Zenerově napětí $U_Z$ → stabilizace napětí. LED: vyzařuje světlo, vyšší prahové napětí ($1{,}6\\,\\text{V}$ červená, $3{,}3\\text{–}3{,}6\\,\\text{V}$ bílá), nízká závěrná odolnost, musí se napájet přes proudové omezení.'
+            nazev: 'Katalogové a mezní parametry diod',
+            popis: '`U_F` (úbytek napětí v propustném směru), `I_FAV` (max. střední propustný proud), `I_FSM` (max. jednorázový špičkový nárazový proud), `U_RRM` (max. opakovatelné závěrné napětí), `I_R` (závěrný proud), `P_tot` (max. ztrátový výkon pouzdra bez/s chladičem) a `t_rr` (zotavovací doba – rychlost přechodu z vodivého do závěrného stavu).'
+          },
+          {
+            nazev: 'Usměrňovací a univerzální diody (Si vs. Ge)',
+            popis: 'Křemíkové (Si): prahové napětí $U_T \\approx 0{,}65\\text{–}0{,}7\\,\\text{V}$, velmi malý závěrný proud ($I_R < 1\\,\\mu\\text{A}$), vysoké $U_{RRM}$ (stovky až tisíce V) a teplotní odolnost (do $150\\text{–}175\\,{}^\\circ\\text{C}$). Germaniové (Ge): nižší $U_T \\approx 0{,}2\\text{–}0{,}3\\,\\text{V}$, ale výrazně větší $I_R$ (desítky $\\mu\\text{A}$) a nízká teplotní odolnost (dnes jen speciální VF/detekční účely).'
+          },
+          {
+            nazev: 'Schottkyho dioda (přechod kov–polovodič)',
+            popis: 'Využívá přechod kov–polovodič a vede pouze majoritními nosiči → nemá akumulaci minoritního náboje, má extrémně krátkou zotavovací dobu $t_{rr}$ (ideální pro rychlé spínané zdroje a DC-DC měniče) a nízký úbytek $U_F \\approx 0{,}2\\text{–}0{,}4\\,\\text{V}$. Nevýhodou je větší závěrný proud $I_R$ a nižší max. závěrné napětí $U_{RRM}$ (typicky $20\\text{–}100\\,\\text{V}$).'
+          },
+          {
+            nazev: 'Zenerova (stabilizační) dioda',
+            popis: 'Plošný PN přechod navržený pro trvalý **nedestruktivní průraz v závěrném směru** (pod cca $5\\,\\text{V}$ Zenerův jev, nad cca $6\\,\\text{V}$ lavinový průraz). Od dosažení Zenerova napětí $U_Z$ roste proud prudce při téměř konstantním napětí → používá se v závěrném směru (vždy se sériovým srážecím rezistorem) pro stabilizaci a tvorbu referenčního napětí.'
+          },
+          {
+            nazev: 'LED (svítivá dioda)',
+            popis: 'Při rekombinaci elektronů a děr v propustném směru vyzařuje světlo (elektroluminiscence); barva a prahové napětí závisí na materiálu polovodiče (IR $\\approx 1{,}2\\,\\text{V}$, červená $1{,}6\\text{–}2{,}0\\,\\text{V}$, zelená $\\approx 2{,}2\\,\\text{V}$, modrá a bílá $3{,}2\\text{–}3{,}6\\,\\text{V}$). Má velmi nízkou závěrnou odolnost (obvykle jen ~$5\\,\\text{V}$) a musí se vždy napájet proudovým zdrojem nebo přes sériový srážecí rezistor.'
+          },
+          {
+            nazev: 'Další speciální diody (fotodioda, varikap, TVS)',
+            popis: '**Fotodioda:** pracuje zpravidla v závěrném směru – fotoproud je přímo úměrný intenzitě dopadajícího světla (optické snímače, optočleny). **Varikap (kapacitní dioda):** využívá závislost kapacity hradlové vrstvy na velikosti závěrného napětí k elektronickému ladění oscilačních obvodů. **TVS / Transil:** rychlá ochranná dioda ořezávající přepěťové špičky a ESD impulsy.'
+          },
+          {
+            nazev: 'Značení vývodů a testování diody multimetrem',
+            popis: 'Katoda (K) je na pouzdře klasické diody označena barevným proužkem; u LED je katoda kratší vývod a zploštělá hrana pouzdra. V režimu testu diod na multimetru zobrazí dobrá Si dioda v propustném směru ($+$ na A) hodnotu cca `0.55–0.70 V` a v závěrném `OL` (nekonečno).'
           }
         ],
         zasady: [
-          'Měření vychází z nepřímé Ohmovy metody (nastavitelný ss zdroj + voltmetr + ampérmetr).',
-          'Při měření nelineárních prvků se strmým nárůstem proudu (diody, LED, Zenerova dioda) je nutný omezovací sériový rezistor nebo zdroj proudu, jinak dojde ke zničení součástky.'
+          'Měření VA charakteristiky vychází z nepřímé Ohmovy metody (nastavitelný ss zdroj + voltmetr + ampérmetr).',
+          'Při měření a provozu diod (zejména LED a Zenerovy diody) je nezbytné proudové omezení (sériový rezistor nebo zdroj proudu), protože malý nárůst napětí nad $U_T$ způsobí strmý, destrukční nárůst proudu.',
+          'U výkonových diod kontrolovat ztrátový výkon $P = U_F \\cdot I_F$ a podle potřeby zajistit chlazení.'
+        ],
+        vyhody: [
+          'Polovodičové diody mají malé rozměry, dlouhou životnost bez pohyblivých částí, rychlé spínání (Schottky) a vysokou účinnost (LED)'
+        ],
+        nevyhody: [
+          'Úbytek napětí $U_F$ způsobuje ztrátový výkon a zahřívání; citlivost na překročení mezního proudu $I_{FAV}$, závěrného napětí $U_{RRM}$ a teploty přechodu'
         ],
         vzorce: [
           {
-            nazev: 'Lineární charakteristika a ztrátový výkon dvojpólu',
-            latex: 'I = \\frac{1}{R}\\cdot U, \\qquad P = U\\cdot I',
-            popis: 'Strmost přímky rezistoru je $1/R$; u diod hlídáme mezní ztrátový výkon pouzdra $P_{\\max}$.'
+            nazev: 'Statický a dynamický odpor diody, ztrátový výkon',
+            latex: 'R_S = \\frac{U_F}{I_F}, \\qquad r_d = \\frac{\\Delta U_F}{\\Delta I_F}, \\qquad P_D = U_F\\cdot I_F \\le P_{\\text{tot}}',
+            popis: 'Statický odpor $R_S$ platí pro daný pracovní bod; dynamický odpor $r_d$ vyjadřuje sklon tečny k VA charakteristice.'
+          },
+          {
+            nazev: 'Výpočet srážecího rezistoru pro LED a Zenerovu diodu',
+            latex: 'R_{\\text{LED}} = \\frac{U - U_F}{I_F}, \\qquad R_Z = \\frac{U_{\\text{vst}} - U_Z}{I_Z + I_{\\text{zát}}}',
+            popis: '$U$ napájecí napětí, $U_F$ propustné napětí LED, $I_F$ požadovaný proud (běžně $10\\text{–}20\\,\\text{mA}$); u Zenerovy diody $I_Z$ proud diodou a $I_{\\text{zát}}$ proud zátěží.'
           }
         ],
         maturita: [
           {
             id: 'mat-elm-va',
-            nazev: 'Voltampérové charakteristiky pasivních a polovodičových prvků',
+            nazev: 'Polovodičové diody – princip PN přechodu, druhy a VA charakteristiky',
             okruh: 'ELT 6 · Elektrotechnická měření',
-            shrnuti: 'Tvary statických VA charakteristik rezistoru, žárovky, Si, Schottkyho, Zenerovy a LED diody a zásady jejich měření.',
+            shrnuti: 'Detailní rozbor PN přechodu, katalogových parametrů diod, rozdílů mezi jednotlivými druhy diod a měření jejich VA charakteristik.',
             osnova: [
-              'Definice statické VA charakteristiky $I = f(U)$ a zásada proudové ochrany při měření diod.',
-              'Rezistor (přímka se strmostí $1/R$) vs. žárovka (ohřev wolframu, zakřivení).',
-              'Křemíková dioda: propustný směr ($U_T \\approx 0{,}65\\,\\text{V}$), závěrný směr, mezní hodnoty.',
-              'Porovnání Schottkyho diody (rychlá, nízký úbytek), Zenerovy diody (stabilizace v III. kvadrantu) a LED.'
+              'Princip PN přechodu a chování hradlové vrstvy v propustném a závěrném směru.',
+              'Statická VA charakteristika rezistoru, žárovky a diody; statický ($R_S$) vs. dynamický ($r_d$) odpor a mezní parametry (`U_RRM`, `I_FAV`, `P_tot`, `t_rr`).',
+              'Srovnání diod: Si vs. Ge, Schottkyho (kov–polovodič, rychlá, nízký $U_F$), Zenerova (průraz v III. kvadrantu, stabilizace $U_Z$), LED (výpočet srážecího rezistoru), fotodioda, varikap, TVS.',
+              'Značení katody na pouzdře, test diody multimetrem a zásada proudového omezení při měření.'
             ],
-            tip: 'Uměj načrtnout do jednoho grafu všechny 4 diody – zejména Zenerovu diodu se strmým zlomem v III. kvadrantu při $U_Z$ a vyšší prahové napětí LED v I. kvadrantu.'
+            tip: 'Uměj nakreslit do jednoho grafu křivku Si diody ($U_T \\approx 0{,}65\\,\\text{V}$), Schottkyho diody (nižší $U_T \\approx 0{,}3\\,\\text{V}$, vyšší $I_R$), LED ($1{,}6\\text{–}3{,}6\\,\\text{V}$) a Zenerovy diody (strmý zlom v III. kvadrantu při $U_Z$) a z hlavy spočítat rezistor k LED ($R = (U - U_F)/I_F$).'
           }
         ]
       },
