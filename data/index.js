@@ -29,16 +29,6 @@ window.PORTAL_SUBJECTS = [
     stav: 'ready'
   },
   {
-    id: 'mechanika',
-    zkratka: 'MEC',
-    navLabel: 'Mechanika',
-    nazev: 'Mechanika',
-    podnazev: 'Statika · Pružnost a pevnost · Kinematika · Dynamika',
-    popis: 'Soustavy sil, nosníky, vnitřní silové účinky, tah/tlak/smyk/ohyb/krut, vzpěr, pohyb těles a mechanické kmitání.',
-    zdroj: 'Připravuje se',
-    stav: 'planned'
-  },
-  {
     id: 'elektrotechnika',
     zkratka: 'ELT',
     navLabel: 'Elektrotechnika',
@@ -57,5 +47,16 @@ window.PORTAL_SUBJECTS = [
     popis: 'Kompletní zpracování 3 okruhů: číselné soustavy a datové typy, Booleova algebra, Karnaughovy mapy, sekvenční obvody, pracovní cyklus PLC, SIMATIC S7-1200, TIA Portal, časovače, čítače, PROFINET a HMI.',
     zdroj: 'Školní podklady AUT + SIMATIC S7-1200 (3 okruhy)',
     stav: 'ready'
+  },
+  {
+    id: 'stt',
+    zkratka: 'STT',
+    navLabel: 'STT',
+    nazev: 'Strojírenská technologie',
+    podnazev: 'Materiály · Slévání · Tváření · Obrábění · Svařování',
+    popis: 'Externí studijní web pro předmět Strojírenská technologie (STT) od Miroslava Slaiše.',
+    zdroj: 'miroslavslais.github.io/stt',
+    url: 'https://miroslavslais.github.io/stt',
+    stav: 'external'
   }
 ];

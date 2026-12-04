@@ -2944,10 +2944,16 @@ body[data-route="feedback"] {
   --card-accent-bg: #172536;
 }
 
-.hub-card[data-subject-id="mechanika"] {
+.hub-card[data-subject-id="mechanika"],
+.hub-card[data-subject-id="stt"] {
   --card-accent: #8c7ae6;
   --card-accent-text: #aea0f5;
   --card-accent-bg: #221f33;
+}
+
+a.hub-card {
+  text-decoration: none;
+  color: inherit;
 }
 
 .hub-card[data-subject-id="automatizace"] {
@@ -2978,7 +2984,9 @@ body[data-route="feedback"] {
 }
 
 [data-theme="light"] .hub-card[data-subject-id="mechanika"],
-[data-theme="sepia"] .hub-card[data-subject-id="mechanika"] {
+[data-theme="sepia"] .hub-card[data-subject-id="mechanika"],
+[data-theme="light"] .hub-card[data-subject-id="stt"],
+[data-theme="sepia"] .hub-card[data-subject-id="stt"] {
   --card-accent: #634cc7;
   --card-accent-text: #4c37a8;
   --card-accent-bg: #efecfc;

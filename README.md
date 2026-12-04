@@ -21,8 +21,8 @@ Víceoborový studijní a maturitní portál pro studenty oboru **Mechatronika**
   - 3 ucelené okruhy: číselné soustavy a datové typy, Booleova algebra, Karnaughovy mapy, sekvenční obvody, pracovní cyklus PLC, SIMATIC S7-1200, TIA Portal (LAD/FBD), časovače, čítače, PROFINET a HMI
 - **Technické SVG vizualizace** (`visuals.js`)
   - 21 vektorových schémat, fázorových a časových diagramů pro SPS, Elektrotechniku a Automatizaci přizpůsobených tmavému, světlému i sépiovému motivu
-- **Připravované předměty** (`data/index.js`)
-  - Mechanika
+- **Externí předměty** (`data/index.js`)
+  - **Strojírenská technologie (STT)** → https://miroslavslais.github.io/stt
 
 ## Zpětná vazba
 

@@ -670,14 +670,20 @@
     const autStats = autCtrl ? autCtrl.getStats() : { done: 0, total: 0, maturitaCards: 0 };
 
     const readySubjects = SUBJECTS.filter((s) => s.stav === 'ready');
-    const plannedSubjects = SUBJECTS.filter((s) => s.stav !== 'ready');
+    const secondarySubjects = SUBJECTS.filter((s) => s.stav !== 'ready');
 
     if (els.hubSummary) {
-      els.hubSummary.textContent = `${readySubjects.length} aktivní předměty · ${plannedSubjects.length} připravujeme`;
+      const extCount = secondarySubjects.filter((s) => s.stav === 'external').length;
+      const planCount = secondarySubjects.length - extCount;
+      const parts = [`${readySubjects.length} aktivní předměty`];
+      if (extCount) parts.push(`${extCount} externí`);
+      if (planCount) parts.push(`${planCount} připravujeme`);
+      els.hubSummary.textContent = parts.join(' · ');
     }
 
     const renderCard = (subj) => {
       const isReady = subj.stav === 'ready';
+      const isExternal = subj.stav === 'external' && subj.url;
       let statsHtml = '';
 
       if (subj.id === 'literatura') {
@@ -729,6 +735,23 @@
           </article>`;
       }
 
+      if (isExternal) {
+        return `
+          <a class="hub-card hub-card-ready hub-card-external" data-subject-id="${esc(subj.id)}" href="${esc(subj.url)}" target="_blank" rel="noopener noreferrer" aria-label="Otevřít externí web ${esc(subj.nazev)}">
+            <div class="hub-card-head">
+              <span class="hub-code">${esc(subj.zkratka)}</span>
+              <span class="hub-badge hub-badge-ready">Externí web ↗</span>
+            </div>
+            <h3 class="hub-card-title">${esc(subj.nazev)}</h3>
+            <p class="hub-card-sub">${esc(subj.podnazev)}</p>
+            <p class="hub-card-desc">${esc(subj.popis)}</p>
+            <div class="hub-card-foot">
+              <span class="hub-source">${esc(subj.zdroj)}</span>
+              <span class="hub-cta">Přejít na web ↗</span>
+            </div>
+          </a>`;
+      }
+
       return `
         <article class="hub-card hub-card-planned" data-subject-id="${esc(subj.id)}" aria-disabled="true">
           <div class="hub-card-head">
@@ -743,7 +766,7 @@
 
     els.hubSubjects.innerHTML = `
       <div class="hub-grid-ready" data-count="${readySubjects.length}">${readySubjects.map(renderCard).join('')}</div>
-      ${plannedSubjects.length ? `<div class="hub-grid-planned" data-count="${plannedSubjects.length}">${plannedSubjects.map(renderCard).join('')}</div>` : ''}
+      ${secondarySubjects.length ? `<div class="hub-grid-planned" data-count="${secondarySubjects.length}">${secondarySubjects.map(renderCard).join('')}</div>` : ''}
     `;
   }
 
